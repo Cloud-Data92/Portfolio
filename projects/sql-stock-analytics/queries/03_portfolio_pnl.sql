@@ -1,47 +1,47 @@
--- ============================================================
--- Query 3: Portfolio Profit & Loss by Position
--- Skills shown: multi-CTE pipelines, conditional aggregation,
---               joins across 3 tables, derived metrics
--- ============================================================
--- From the raw trade log, compute per-ticker: current shares
--- held, total invested, realized proceeds, average cost basis,
--- current market value, and unrealized P&L vs the latest close.
+-- SQLite demo: moving-average inventory cost for synthetic long-only trades.
+-- Trades must be complete, with no short sales, fees or corporate actions.
+-- This is not tax-lot accounting. Date then trade_id defines execution order.
 
-WITH position AS (
-    SELECT
-        ticker,
-        -- signed share count: buys add, sells subtract
-        SUM(CASE WHEN side = 'BUY'  THEN quantity ELSE -quantity END) AS shares_held,
-        SUM(CASE WHEN side = 'BUY'  THEN quantity * fill_price ELSE 0 END) AS total_bought,
-        SUM(CASE WHEN side = 'SELL' THEN quantity * fill_price ELSE 0 END) AS total_sold,
-        SUM(CASE WHEN side = 'BUY'  THEN quantity ELSE 0 END)             AS shares_bought
+WITH RECURSIVE ordered AS (
+    SELECT *,
+           ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY trade_date, trade_id) AS seq
     FROM trades
-    GROUP BY ticker
+),
+inventory(ticker, seq, shares_held, position_cost) AS (
+    SELECT ticker, 0, 0, 0.0 FROM companies
+    UNION ALL
+    SELECT t.ticker, t.seq,
+           i.shares_held + CASE t.side WHEN 'BUY' THEN t.quantity ELSE -t.quantity END,
+           CASE
+               WHEN t.side = 'BUY' THEN i.position_cost + t.quantity * t.fill_price
+               WHEN t.quantity = i.shares_held THEN 0.0
+               ELSE i.position_cost * (i.shares_held - t.quantity) / NULLIF(i.shares_held, 0)
+           END
+    FROM inventory AS i
+    JOIN ordered AS t ON t.ticker = i.ticker AND t.seq = i.seq + 1
+),
+last_trade AS (
+    SELECT ticker, MAX(seq) AS seq FROM ordered GROUP BY ticker
 ),
 latest AS (
-    -- most recent close per ticker
     SELECT ticker, close AS latest_close
     FROM daily_prices AS p
-    WHERE trade_date = (SELECT MAX(trade_date)
-                        FROM daily_prices
-                        WHERE ticker = p.ticker)
+    WHERE trade_date = (SELECT MAX(trade_date) FROM daily_prices WHERE ticker = p.ticker)
 )
 SELECT
-    pos.ticker,
+    i.ticker,
     c.company_name,
     c.sector,
-    pos.shares_held,
-    ROUND(pos.total_bought / pos.shares_bought, 2)        AS avg_cost_per_share,
-    ROUND(l.latest_close, 2)                              AS latest_close,
-    ROUND(pos.shares_held * l.latest_close, 2)            AS market_value,
-    -- unrealized P&L = current value minus cost basis of remaining shares
-    ROUND(pos.shares_held * (l.latest_close
-          - pos.total_bought / pos.shares_bought), 2)     AS unrealized_pnl,
-    ROUND(100.0 * (l.latest_close
-          - pos.total_bought / pos.shares_bought)
-          / (pos.total_bought / pos.shares_bought), 1)    AS unrealized_pnl_pct
-FROM position AS pos
-JOIN companies AS c ON c.ticker = pos.ticker
-JOIN latest    AS l ON l.ticker = pos.ticker
-WHERE pos.shares_held > 0
-ORDER BY unrealized_pnl DESC;
+    i.shares_held,
+    ROUND(i.position_cost / i.shares_held, 2) AS avg_cost_per_share,
+    ROUND(l.latest_close, 2) AS latest_close,
+    ROUND(i.shares_held * l.latest_close, 2) AS market_value,
+    ROUND(i.shares_held * l.latest_close - i.position_cost, 2) AS unrealized_pnl,
+    ROUND(100.0 * (i.shares_held * l.latest_close - i.position_cost)
+          / NULLIF(i.position_cost, 0), 1) AS unrealized_pnl_pct
+FROM inventory AS i
+JOIN last_trade AS t ON t.ticker = i.ticker AND t.seq = i.seq
+JOIN companies AS c ON c.ticker = i.ticker
+JOIN latest AS l ON l.ticker = i.ticker
+WHERE i.shares_held > 0
+ORDER BY unrealized_pnl DESC, i.ticker;

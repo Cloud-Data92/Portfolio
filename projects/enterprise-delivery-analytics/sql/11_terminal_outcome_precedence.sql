@@ -1,5 +1,5 @@
 -- ============================================================================
--- Case Study 11: Terminal Outcome Precedence & Trailing-28-Day Missed Rate
+-- Case Study 11: Terminal Outcome Precedence & Misses per Delivery Created
 -- Dialect: BigQuery   (runnable: see ../runnable/README.md)
 -- ============================================================================
 -- BUSINESS PROBLEM
@@ -7,7 +7,7 @@
 -- event rows -- sometimes duplicated, sometimes out of order, sometimes
 -- contradictory (MISSED at 2pm, COMPLETED on a redelivery the next morning).
 -- The store scorecard needs ONE outcome per delivery and a missed-delivery
--- rate per store over the trailing 28 complete days.
+-- rate per store across deliveries created in a 28-day cohort.
 --
 -- "Take the latest row" is the tempting answer and it is wrong. The outcome is
 -- decided by a fixed status priority, not by recency. This demo uses the
@@ -22,8 +22,10 @@
 -- The priority order is illustrative. The point is the technique: the order
 -- lives in one small lookup, so changing the rule is a one-line edit.
 --
--- Canceled and pending deliveries stay in the denominator: dropping them
--- flatters every store that cancels its problem orders.
+-- The primary denominator is all deliveries created, including pending and
+-- canceled. The second rate counts only resolved attempted deliveries.
+-- This is a retrospective cohort: terminal events can arrive after the
+-- creation window. It does not reconstruct what was known on June 28.
 --
 -- PROVENANCE: original SQL written for this portfolio against an invented
 -- schema and an illustrative, generic priority order. Not employer code; contains no
@@ -32,7 +34,7 @@
 
 WITH params AS (
     -- Pinned so committed outputs reproduce. In production: CURRENT_DATE().
-    SELECT DATE '2026-06-28' AS as_of_date
+    SELECT DATE '2026-06-28' AS cohort_end_exclusive
 ),
 
 window_deliveries AS (
@@ -47,8 +49,8 @@ window_deliveries AS (
     -- The business day is the STORE's local day, not the UTC day. A 9pm
     -- Pacific order is already "tomorrow" in UTC.
     WHERE DATE(d.created_ts, s.time_zone)
-          BETWEEN DATE_SUB(p.as_of_date, INTERVAL 28 DAY)
-              AND DATE_SUB(p.as_of_date, INTERVAL 1 DAY)
+          BETWEEN DATE_SUB(p.cohort_end_exclusive, INTERVAL 28 DAY)
+              AND DATE_SUB(p.cohort_end_exclusive, INTERVAL 1 DAY)
 ),
 
 -- One row per delivery, built by aggregating to the best priority rather than
@@ -96,10 +98,13 @@ SELECT
     COUNTIF(outcome = 'CANCELED')                         AS canceled,
     COUNTIF(outcome = 'PENDING')                          AS pending,
     ROUND(100 * SAFE_DIVIDE(COUNTIF(outcome = 'MISSED'), COUNT(*)), 2)
-                                                          AS missed_rate_pct
+                                                          AS misses_per_delivery_created_pct,
+    ROUND(100 * SAFE_DIVIDE(
+        COUNTIF(outcome = 'MISSED'), COUNTIF(outcome IN ('COMPLETED', 'MISSED'))
+    ), 2) AS misses_per_resolved_attempt_pct
 FROM outcomes
 GROUP BY store_id, market
-ORDER BY missed_rate_pct DESC, store_id;
+ORDER BY misses_per_delivery_created_pct DESC, store_id;
 
 
 -- ============================================================================
@@ -109,7 +114,7 @@ ORDER BY missed_rate_pct DESC, store_id;
 -- is a delivery the shortcut reports wrongly.
 -- ============================================================================
 WITH params AS (
-    SELECT DATE '2026-06-28' AS as_of_date
+    SELECT DATE '2026-06-28' AS cohort_end_exclusive
 ),
 
 window_deliveries AS (
@@ -119,8 +124,8 @@ window_deliveries AS (
       ON s.store_id = d.store_id
     CROSS JOIN params AS p
     WHERE DATE(d.created_ts, s.time_zone)
-          BETWEEN DATE_SUB(p.as_of_date, INTERVAL 28 DAY)
-              AND DATE_SUB(p.as_of_date, INTERVAL 1 DAY)
+          BETWEEN DATE_SUB(p.cohort_end_exclusive, INTERVAL 28 DAY)
+              AND DATE_SUB(p.cohort_end_exclusive, INTERVAL 1 DAY)
 ),
 
 status_priority AS (

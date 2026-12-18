@@ -29,6 +29,7 @@ RUNNABLE = ["11_terminal_outcome_precedence", "12_event_vs_ingestion_latency",
 def connect():
     con = duckdb.connect()
     con.execute("SET TimeZone = 'UTC'")
+    con.execute("SET threads = 1")  # stable approximate-quantile output for the demo
     con.execute("CREATE SCHEMA portfolio_demo")
     for table in ["stores", "carriers", "deliveries", "delivery_status_events"]:
         path = HERE / "data" / f"{table}.csv"

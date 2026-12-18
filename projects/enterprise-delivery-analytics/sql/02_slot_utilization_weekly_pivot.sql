@@ -39,8 +39,8 @@ pre_pivot AS (
 
     FROM `portfolio_demo.delivery_slot_daily`
     CROSS JOIN parameters
-    WHERE current_year_indicator = 'TY'
-      AND calendar_date BETWEEN week_start
+    -- Use dates alone so a week that crosses January 1 stays intact.
+    WHERE calendar_date BETWEEN week_start
                             AND DATE_ADD(week_start, INTERVAL 5 DAY)
     GROUP BY
         delivery_market,
@@ -88,5 +88,6 @@ ORDER BY
 --     Monday-Saturday operating week without manual edits
 --   * Percentages stay numeric so Tableau can format and aggregate them —
 --     concatenating '%' would silently convert the metric to text
+--   * Missing rows/zero capacity stay NULL; 100% means full capacity used.
 --   * Grouping keys fixed BEFORE the pivot prevents accidental row explosion
 -- ============================================================================

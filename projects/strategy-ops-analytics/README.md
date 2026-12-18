@@ -7,8 +7,9 @@ My professional work has been operational analytics for a delivery network; this
 > Original SQL against an invented schema and seeded synthetic data. No employer code, data, org structure or targets. See [NOTICE.md](../../NOTICE.md).
 
 ```bash
+python3 -m pip install -r requirements.txt
 python3 generate_data.py                                              # seeded, standard library only
-uv run --with duckdb --with sqlglot --with pytz python run.py         # or pip install the three
+python3 run.py         # or pip install the three
 ```
 
 The `.sql` files are BigQuery Standard SQL and are the source of truth. `run.py` translates each statement to DuckDB with `sqlglot` and writes [`outputs/`](outputs/); nothing is hand-edited for the local run.

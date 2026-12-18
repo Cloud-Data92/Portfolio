@@ -4,35 +4,25 @@
 
 Last-mile delivery is a rich source of genuinely hard data problems: the data is high-volume and late-arriving, several systems disagree about the same order, capacity is a hard physical constraint, and the output drives decisions that move trucks. My professional background is in exactly this domain — building the analytics layer for a national retail delivery network, where reporting I owned reached 200+ field and leadership users and my capacity logic fed downstream planning systems.
 
-This project works thirteen of those problem classes end to end, in BigQuery and T-SQL. Case studies 11–13 are also **executable**: they run against a seeded synthetic event dataset (regenerated with one command) and their results are checked in.
+The runnable examples use an invented delivery-event feed. The additional BigQuery and T-SQL files are design samples, not a deployed warehouse.
 
 > **What this is:** original SQL written for this repository, against schemas invented for it, demonstrating industry-standard techniques on well-known categories of logistics problem. It is **not** any employer's code — no production query, schema, configuration, or data has been copied here, and no internal identifiers, thresholds, or program names appear. Every number shown is synthetic and produced by the scripts committed alongside. See [NOTICE.md](../../NOTICE.md) for the full provenance statement.
 
 ---
 
-## The Case Studies
+## Start here
 
-Thirteen worked examples, each a real operational problem. Every file opens with the business problem and closes with the design decisions.
+- [When the latest delivery status is wrong](sql/11_terminal_outcome_precedence.sql): compare a one-outcome-per-delivery rule with blindly taking the latest webhook. [See the comparison](runnable/outputs/11_terminal_outcome_precedence__q2.csv).
+- [What the carrier reported vs. when it arrived](sql/12_event_vs_ingestion_latency.sql): separate service performance from a late feed. [See the KPI comparison](runnable/outputs/12_event_vs_ingestion_latency__q3.csv) and [sample carrier exception readout](CARRIER-EXCEPTION-READOUT.md).
+- [Pickup dwell time](sql/13_pickup_dwell_time_windows.sql): measure the first unambiguous pickup visit and show how much of the sample cannot be measured.
 
-| # | Case study | Business question | Key SQL techniques |
-|---|---|---|---|
-| [01](sql/01_route_hours_utilization.sql) | Route hours utilization | How much of each route's operating window is actually used? | Planned-vs-actual temporal logic, `NULLIF` zero-denominator guards, unit conversion |
-| [02](sql/02_slot_utilization_weekly_pivot.sql) | Weekly slot utilization pivot | How much delivery capacity was consumed this week, by market/type/ZIP group? | `PIVOT`, `SAFE_DIVIDE`, dynamic week boundaries, aggregate-before-divide |
-| [03](sql/03_geospatial_store_serviceability.sql) | Geospatial serviceability | Which eligible stores are closest to each facility or ZIP? | `ST_GEOGPOINT`, `ST_DISTANCE`, `ST_DWITHIN`, deterministic ranking, `ARRAY_AGG` |
-| [04](sql/04_customer_order_attempt_rollup.sql) | Delivery attempt rollup | How many *legitimate* delivery attempts did each order get? | Grain control, conditional `COUNT(DISTINCT)`, `STRING_AGG`, status-domain rules |
-| [05](sql/05_latest_route_alert_state.sql) | Current alert state | What is the *current* actionable alert per stop and route? | `ROW_NUMBER`/`QUALIFY`, temporal modeling, deterministic tie-breaking |
-| [06](sql/06_delivery_window_normalization.sql) | Delivery-window labels | Which windows are premium, and how do archive rules apply? | Nested `CASE`, Boolean precedence, midnight/noon edge cases (T-SQL) |
-| [07](sql/07_pallet_slot_capacity_model.sql) | Pallet → slot capacity | Is a market over capacity, or just imbalanced across customer segments? | Multi-CTE pipeline, effective-dated config, exception taxonomy |
-| [08](sql/08_market_kpi_scoring.sql) | Market KPI scoring | Which markets need attention first, and *why*? | `PERCENT_RANK` normalization, metric directionality, weighted scoring |
-| [09](sql/09_cross_system_reconciliation.sql) | Cross-system reconciliation | Do the order, route, and execution systems agree? | `FULL OUTER JOIN`, latest-record dedup, actionable exception states |
-| [10](sql/10_incremental_merge_architecture.sql) | Incremental load architecture | How do millions of rows reach Tableau reliably every day? | Idempotent `MERGE`, late-data lookback, partitioning/clustering |
-| [11](sql/11_terminal_outcome_precedence.sql) ▶ | Terminal outcome precedence | What is each delivery's one true outcome, and each store's 28-day missed rate? | Status-priority lookup with `MIN(priority)`, `LEFT JOIN` denominator safety, `QUALIFY`, local-day windows |
-| [12](sql/12_event_vs_ingestion_latency.sql) ▶ | Event vs. ingestion time | How late does each carrier's data arrive, and what does that do to a time-cutoff KPI? | `TIMESTAMP_DIFF`, `APPROX_QUANTILES`, first-receipt dedup, `HAVING` on exception days |
-| [13](sql/13_pickup_dwell_time_windows.sql) ▶ | Pickup dwell time, LW / R4 / R13 | How long do drivers wait at each store, versus that store's own baseline? | Event pairing, plausibility flags, `DATE_TRUNC(WEEK(SUNDAY))`, multi-window conditional aggregation, `AT TIME ZONE` |
+## Other SQL design examples
 
-▶ = runnable locally with committed results — see [below](#runnable-event-data-case-studies).
+- **Capacity and schedules:** [route hours](sql/01_route_hours_utilization.sql), [weekly slots](sql/02_slot_utilization_weekly_pivot.sql), [delivery windows](sql/06_delivery_window_normalization.sql), [pallet demand](sql/07_pallet_slot_capacity_model.sql).
+- **Geography:** [find and rank eligible locations](sql/03_geospatial_store_serviceability.sql).
+- **Reporting and pipelines:** [attempt rollup](sql/04_customer_order_attempt_rollup.sql), [route-alert state](sql/05_latest_route_alert_state.sql), [market KPIs](sql/08_market_kpi_scoring.sql), [reconciliation](sql/09_cross_system_reconciliation.sql), [incremental load](sql/10_incremental_merge_architecture.sql).
 
-Plus [`validation/data_quality_checks.sql`](validation/data_quality_checks.sql) — the checks that prove the models correct (grain uniqueness, conflicting attributes, bad coordinates, coverage gaps, outliers).
+Cases 1–10 illustrate the intended BigQuery or SQL Server design; they are not part of the runnable demo. See [validation examples](validation/data_quality_checks.sql).
 
 ---
 
@@ -43,7 +33,8 @@ Case studies 11–13 work on the data shape that causes the most quiet errors in
 ```bash
 cd runnable
 python3 generate_events.py                                   # seeded, standard library only
-uv run --with duckdb --with sqlglot python run_cases.py      # or: pip install duckdb sqlglot
+python3 -m pip install -r requirements.txt
+python3 run_cases.py
 ```
 
 Three results from the committed outputs:
@@ -55,7 +46,7 @@ Three results from the committed outputs:
 | MISSED | CANCELED | **46** |
 | *(all other cells agree)* | | 3,414 |
 
-46 of 142 misses — 32% — would have been reported as cancellations, which is exactly the error that makes a store's missed rate look better than it is.
+46 of 142 misses — 32% — would have been reported as cancellations, which lowers the reported misses per delivery created under this demo’s rules.
 
 **An average hides a feed outage; a percentile by day finds it.** Case 12's carrier-level average delay looks unremarkable (1–7 minutes). The exception query surfaces the two carrier-days that matter:
 
@@ -77,58 +68,9 @@ The numbers are synthetic; the failure modes are the ones this kind of feed prod
 
 ---
 
-## SQL Techniques at a Glance
+## Operations dashboard concept
 
-Four short excerpts, so the level is visible without opening a file.
-
-**Geospatial top-N with deterministic tie-breaking** — spatial pre-filter prunes the candidate space before any exact distance math runs ([case 03](sql/03_geospatial_store_serviceability.sql)):
-
-```sql
-ROW_NUMBER() OVER (
-    PARTITION BY facility_id
-    ORDER BY distance_miles, store_id   -- store_id breaks ties → stable results
-) AS distance_rank
-...
-WHERE ST_DWITHIN(f.facility_geog, s.store_geog, 300 * 1609.344)
-```
-
-**Conditional distinct counting to fix an inflated metric** — the source repeats a work order across status events, so a naive `COUNT(*)` overstates delivery attempts ([case 04](sql/04_customer_order_attempt_rollup.sql)):
-
-```sql
-COUNT(DISTINCT CASE
-    WHEN is_cancelled = 'N'
-     AND delivery_status_code NOT IN (1, 6, 20)   -- cancels/non-attempts excluded
-    THEN work_order_id
-END) AS total_attempts
-```
-
-**Rolling baselines and peer percentiles in one pass** — trend and rank computed together, so a market can be compared to its own history *and* its peers ([case 08](sql/08_market_kpi_scoring.sql)):
-
-```sql
-AVG(hours_utilization) OVER (
-    PARTITION BY market_id ORDER BY fiscal_year_week
-    ROWS BETWEEN 4 PRECEDING AND 1 PRECEDING       -- excludes the current week
-) AS prior_4_week_hours_util,
-
-PERCENT_RANK() OVER (
-    PARTITION BY fiscal_year_week ORDER BY on_time_rate
-) AS on_time_peer_percentile
-```
-
-**Idempotent incremental load** — `QUALIFY` deduplicates the source *inside* the `MERGE`, so reruns can never double-count ([case 10](sql/10_incremental_merge_architecture.sql)):
-
-```sql
-WHERE updated_timestamp >= TIMESTAMP_SUB(@last_successful_refresh, INTERVAL 2 DAY)
-QUALIFY ROW_NUMBER() OVER (
-    PARTITION BY order_id, work_order_id ORDER BY updated_timestamp DESC
-) = 1
-```
-
----
-
-## The Dashboard These Queries Serve
-
-SQL is only half the job — someone has to act on the output. This is the operations dashboard the KPI model feeds, generated from synthetic data by [`assets/make_dashboard.py`](assets/make_dashboard.py):
+This synthetic dashboard illustration shows where I’d send an operator first: markets outside capacity and an exception list. It is not a published Tableau workbook and does not connect to the runnable demo.
 
 ![Delivery operations dashboard: KPI tiles for on-time rate, utilization, failure rate and routes; a market-by-fiscal-week utilization heatmap; market priority score bars; an on-time trend against a rolling baseline; and an exception table](assets/tableau_dashboard.png)
 

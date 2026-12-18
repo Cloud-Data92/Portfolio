@@ -1,8 +1,7 @@
 # discord-ai-bot
 
 A Discord bot that answers prompts with a **fully local LLM** via
-[Ollama](https://ollama.com). Nothing leaves the machine: no OpenAI/Anthropic API
-calls, no per-token cost, and conversations stay private to the server it runs on.
+[Ollama](https://ollama.com). Prompts are processed by Ollama instead of a hosted model API. Messages still pass through Discord and are visible according to channel permissions.
 
 Built and deployed on my Mac mini (which also runs the Ollama models).
 
@@ -36,7 +35,4 @@ Requires [Ollama](https://ollama.com) running locally with at least one model pu
 
 ## Design notes
 
-This bot is deliberately small (~100 lines). The interesting decision is architectural:
-using local inference makes a hosted bot free to run 24/7 and private by default —
-the right trade-off for a home-server utility where response latency matters less
-than cost and privacy.
+Local inference avoids hosted-model usage fees. It still costs electricity and the machine has to stay online.

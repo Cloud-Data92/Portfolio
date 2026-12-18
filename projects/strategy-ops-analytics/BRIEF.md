@@ -1,10 +1,10 @@
 # Leadership readout — headcount and Q4 objectives
 
-**As of October 31, 2026 · synthetic data · every figure traces to a file in [`outputs/`](outputs/)**
+**As of October 31, 2026 · invented organization and synthetic records · every figure traces to a file in [`outputs/`](outputs/)**
 
 ## The short version
 
-We are 40 people under plan and the gap is growing. More than half of it is one organization, Site Operations West, where attrition has risen by half since spring. At the current pace we finish the year 45 under plan. Only 2 of 16 Q4 objectives are on track a third of the way through the quarter.
+We are 40 people under plan and the gap is growing. More than half of it is one organization, Site Operations West, where attrition has risen by half since spring. Under the recent-rate scenario, the year ends 45 below plan. Only 2 of 16 Q4 objectives are on track a third of the way through the quarter.
 
 ## What needs a decision
 
@@ -27,7 +27,7 @@ There are nine weeks left in the quarter. One further objective (Demand Forecast
 
 - Headcount excludes 3 people whose records point at an org that does not exist. Small, but it should be fixed at the source.
 - 94 workforce events were entered more than ten days late, so recent month-end figures will be restated slightly upward or downward on the next run.
-- One objective's key-result weights sum to 1.2. The roll-up is normalized, so the percentage is right, but the owner should confirm the intended weighting.
+- One objective's key-result weights sum to 1.2. The roll-up is normalized, so the calculation uses normalized weights, but the owner should confirm the intended weighting.
 - The scenario projections assume constant monthly rates taken from the last six months. They are for comparing options, not for setting targets.
 
 ## Method, in one line each

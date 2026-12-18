@@ -20,7 +20,18 @@
 -- configuration. See NOTICE.md at the repository root.
 -- ============================================================================
 
-WITH order_rollup AS (
+-- Demo contract: one distinct work order represents one attempt. If a
+-- work order can be reused, replace work_order_id with a stable attempt ID.
+-- fiscal_year_week below describes the latest observed fiscal week, not
+-- creation week or a financial booking date.
+WITH status_groups AS (
+    SELECT status_code, status_group
+    FROM UNNEST([
+        STRUCT(1 AS status_code, 'NON_ATTEMPT' AS status_group),
+        (6, 'NON_ATTEMPT'), (20, 'NON_ATTEMPT'),
+        (10, 'MISSED'), (11, 'MISSED'), (19, 'MISSED')
+    ])
+), order_rollup AS (
     SELECT
         customer_order_id,
 
@@ -29,7 +40,8 @@ WITH order_rollup AS (
         -- non-attempt statuses do not count as attempts.
         COUNT(DISTINCT CASE
             WHEN is_cancelled = 'N'
-             AND delivery_status_code NOT IN (1, 6, 20)
+             AND delivery_status_code IS NOT NULL
+             AND COALESCE(status_group, 'OTHER') <> 'NON_ATTEMPT'
             THEN work_order_id
         END) AS total_attempts,
 
@@ -43,23 +55,24 @@ WITH order_rollup AS (
         -- "no missed event occurred"
         STRING_AGG(
             DISTINCT CASE
-                WHEN delivery_status_code IN (10, 11, 19)
+                WHEN status_group = 'MISSED'
                 THEN COALESCE(NULLIF(TRIM(missed_reason_code), ''), 'noneProvided')
             END,
             ', '
             ORDER BY CASE
-                WHEN delivery_status_code IN (10, 11, 19)
+                WHEN status_group = 'MISSED'
                 THEN COALESCE(NULLIF(TRIM(missed_reason_code), ''), 'noneProvided')
             END
         ) AS missed_reason_codes,
 
-        MAX(fiscal_year_week) AS fiscal_year_week,
+        MAX(fiscal_year_week) AS latest_observed_fiscal_week,
 
         -- Valid only because invoice amount repeats consistently across the
         -- order's rows — see the data-quality check at the bottom.
         MAX(invoiced_amount) AS invoiced_amount
 
     FROM `portfolio_demo.delivery_order_status`
+    LEFT JOIN status_groups ON status_code = delivery_status_code
     GROUP BY customer_order_id
 ),
 
@@ -78,7 +91,7 @@ classified AS (
 
 SELECT
     customer_order_id,
-    fiscal_year_week,
+    latest_observed_fiscal_week,
     total_attempts,
     attempt_bucket,
     work_order_list,
@@ -93,7 +106,7 @@ FROM classified;
 -- ============================================================================
 -- ARRAY_AGG(
 --     DISTINCT IF(
---         delivery_status_code IN (10, 11, 19),
+--         status_group = 'MISSED',
 --         COALESCE(NULLIF(TRIM(missed_reason_code), ''), 'noneProvided'),
 --         NULL
 --     )

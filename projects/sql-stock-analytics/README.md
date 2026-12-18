@@ -2,7 +2,7 @@
 
 An end-to-end SQL analytics project: a normalized stock-market database (20 tickers, 3 years of daily prices, a 449-trade portfolio log) analyzed with progressively advanced SQL — from aggregations up through window functions — with Tableau-ready outputs.
 
-**Everything here is runnable.** The dataset is generated deterministically (seeded), so cloning the repo and running two commands reproduces every result exactly:
+Run the analysis over the seeded sample:
 
 ```bash
 python3 generate_data.py    # builds data/*.csv (reproducible, seeded)
@@ -32,7 +32,7 @@ Indexes on `daily_prices(trade_date)` and `trades(ticker, trade_date)` support t
 |---|---|---|
 | [`01_sector_performance.sql`](queries/01_sector_performance.sql) | Which sectors performed best over the full period? | JOINs, GROUP BY, aggregates, correlated subqueries |
 | [`02_moving_averages.sql`](queries/02_moving_averages.sql) | When did each stock's 50-day MA cross its 200-day MA (golden/death cross)? | Window functions with ROWS frames, LAG, CTE pipelines, CASE |
-| [`03_portfolio_pnl.sql`](queries/03_portfolio_pnl.sql) | What is my portfolio's unrealized P&L per position? | Multi-CTE pipelines, conditional aggregation, 3-table joins |
+| [`03_portfolio_pnl.sql`](queries/03_portfolio_pnl.sql) | What is my portfolio's unrealized P&L per position? | Recursive CTE, ordered trades, moving-average inventory cost |
 | [`04_monthly_returns_ranked.sql`](queries/04_monthly_returns_ranked.sql) | Who were each month's top-3 performers? | FIRST_VALUE/LAST_VALUE, RANK, date bucketing |
 
 ### Sample result — sector performance (query 1)
@@ -49,7 +49,7 @@ Full results for every query are committed in [`outputs/`](outputs/).
 
 ## Visualized results
 
-Rendered directly from the committed `outputs/` CSVs (light/dark aware):
+Two examples rendered from the committed results:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sector_returns_dark.png">
@@ -61,10 +61,7 @@ Rendered directly from the committed `outputs/` CSVs (light/dark aware):
   <img alt="MSFT price with 50-day and 200-day moving averages; golden-cross and death-cross events marked" src="assets/golden_cross_light.png" width="820">
 </picture>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/portfolio_pnl_dark.png">
-  <img alt="Diverging bar chart of unrealized profit and loss per position; gains in blue, losses in red" src="assets/portfolio_pnl_light.png" width="820">
-</picture>
+The P&L query tracks moving-average cost for complete, long-only trade histories. A fully closed position resets its basis. This is not tax-lot accounting. Run the examples with `python3 -m unittest -v`.
 
 ## Tableau
 
@@ -76,5 +73,5 @@ The files in `outputs/` (plus the raw `data/` CSVs) are designed to drop straigh
 
 ## Notes
 
-- Price data is **simulated** (seeded geometric random walk per ticker) rather than scraped, which keeps the repo reproducible, license-clean, and free of API keys. The analysis layer is identical to what would run on real OHLCV data.
-- Dialect is SQLite for zero-setup reproducibility; every query uses standard SQL that ports to MySQL/Postgres/SQL Server with minimal changes.
+- Price data is **simulated** (seeded geometric random walk per ticker) rather than scraped, which keeps the repo reproducible, license-clean, and free of API keys. The sample ignores market holidays, fees, and corporate actions.
+- Dialect is SQLite for zero-setup reproducibility; check date functions and recursive CTE syntax before porting.

@@ -1,5 +1,7 @@
 # Query Cost & Performance Engineering
 
+The scan sizes, ratios and dollar amounts below are worked estimates, not measured benchmarks.
+
 On a consumption-priced warehouse, a query's cost is a design output, not an accident. This document works through the cost and performance reasoning behind the case studies — the part of SQL that separates "returns the right rows" from "runs every hour for three years without anyone noticing."
 
 All figures below are worked estimates against the synthetic schema, using BigQuery's public on-demand pricing model ($6.25/TiB scanned as of writing). They demonstrate the method; substitute your own table statistics.
@@ -84,7 +86,7 @@ Full refresh:        24 GiB scanned + 24 GiB written, per run
 Incremental MERGE:   ~130 MiB scanned + only changed rows written
 ```
 
-Roughly **180× less scanned per run**, and the runtime drops from minutes to seconds — which in turn means the refresh can be frequent enough to matter operationally. The two-day lookback is the tuning knob: wide enough to absorb late-arriving corrections, narrow enough to stay cheap. Choosing it requires knowing the actual distribution of source-event lateness, which is a measurement, not a guess.
+Roughly **180× less scanned per run**, in this illustration; actual runtime needs a benchmark — which in turn means the refresh can be frequent enough to matter operationally. The two-day lookback is the tuning knob: wide enough to absorb late-arriving corrections, narrow enough to stay cheap. Choosing it requires knowing the actual distribution of source-event lateness, which is a measurement, not a guess.
 
 The `QUALIFY ROW_NUMBER() … = 1` inside the `USING` clause is a correctness requirement, not an optimization: without it, duplicate source events for the same key make the `MERGE` non-deterministic and BigQuery raises an error rather than silently picking one.
 

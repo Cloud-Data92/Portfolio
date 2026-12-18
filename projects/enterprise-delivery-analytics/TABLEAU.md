@@ -1,5 +1,7 @@
 # Tableau Integration & Semantic Layer Design
 
+This is a design note for a synthetic dashboard illustration, not a published workbook or a benchmark.
+
 How the SQL in this project becomes a dashboard someone actually uses — and, just as importantly, where I draw the line between what SQL computes and what Tableau computes.
 
 ![Delivery operations dashboard: KPI tiles, market by fiscal-week utilization heatmap, priority-score bars, on-time trend against rolling baseline, and an exception table](assets/tableau_dashboard.png)

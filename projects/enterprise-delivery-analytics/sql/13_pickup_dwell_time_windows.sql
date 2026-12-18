@@ -3,7 +3,7 @@
 -- Dialect: BigQuery   (runnable: see ../runnable/README.md)
 -- ============================================================================
 -- BUSINESS PROBLEM
--- Dwell time is how long a driver waits at the store between arriving for a
+-- Dwell time here measures the first unambiguous visit: the wait between arriving for a
 -- pickup and leaving with the order. Long dwell costs driver pay, pushes
 -- deliveries past their promise time and is almost entirely within the
 -- store's control -- so store leaders ask for it constantly.
@@ -32,17 +32,25 @@ week_bounds AS (
     FROM params
 ),
 
--- One row per delivery that reached the store. MIN() collapses duplicate
--- webhooks; the departure must come after the arrival to count as a pair.
+-- Use the first arrival and the first subsequent departure. A distinct
+-- arrival before that departure makes the first visit ambiguous; do not
+-- charge that wait to either visit without a real visit/attempt key.
+first_arrivals AS (
+    SELECT delivery_id, MIN(event_ts) AS arrived_ts
+    FROM `portfolio_demo.delivery_status_events`
+    WHERE status = 'ARRIVED_PICKUP'
+    GROUP BY delivery_id
+),
 pickup_pairs AS (
-    SELECT
-        e.delivery_id,
-        MIN(IF(e.status = 'ARRIVED_PICKUP',  e.event_ts, NULL)) AS arrived_ts,
-        MIN(IF(e.status = 'DEPARTED_PICKUP', e.event_ts, NULL)) AS departed_ts
-    FROM `portfolio_demo.delivery_status_events` AS e
-    WHERE e.status IN ('ARRIVED_PICKUP', 'DEPARTED_PICKUP')
-    GROUP BY e.delivery_id
-    HAVING arrived_ts IS NOT NULL
+    SELECT a.delivery_id, a.arrived_ts,
+           MIN(IF(e.status = 'DEPARTED_PICKUP', e.event_ts, NULL)) AS departed_ts,
+           MIN(IF(e.status = 'ARRIVED_PICKUP' AND e.event_ts > a.arrived_ts,
+                  e.event_ts, NULL)) AS next_arrival_ts
+    FROM first_arrivals AS a
+    LEFT JOIN `portfolio_demo.delivery_status_events` AS e
+      ON e.delivery_id = a.delivery_id AND e.event_ts >= a.arrived_ts
+     AND e.status IN ('ARRIVED_PICKUP', 'DEPARTED_PICKUP')
+    GROUP BY a.delivery_id, a.arrived_ts
 ),
 
 dwell AS (
@@ -56,8 +64,8 @@ dwell AS (
         -- the gap is physically plausible. Everything else is counted, not
         -- averaged.
         (p.departed_ts IS NOT NULL
-         AND p.departed_ts >= p.arrived_ts
-         AND TIMESTAMP_DIFF(p.departed_ts, p.arrived_ts, MINUTE) <= 180) AS is_usable
+         AND (p.next_arrival_ts IS NULL OR p.departed_ts < p.next_arrival_ts)
+         AND TIMESTAMP_DIFF(p.departed_ts, p.arrived_ts, SECOND) <= 10800) AS is_usable
     FROM pickup_pairs AS p
     JOIN `portfolio_demo.deliveries` AS d ON d.delivery_id = p.delivery_id
     JOIN `portfolio_demo.stores`     AS s ON s.store_id    = d.store_id
@@ -97,15 +105,25 @@ WITH params AS (
     SELECT DATE '2026-06-28' AS as_of_date
 ),
 
+-- Use the first arrival and the first subsequent departure. A distinct
+-- arrival before that departure makes the first visit ambiguous; do not
+-- charge that wait to either visit without a real visit/attempt key.
+first_arrivals AS (
+    SELECT delivery_id, MIN(event_ts) AS arrived_ts
+    FROM `portfolio_demo.delivery_status_events`
+    WHERE status = 'ARRIVED_PICKUP'
+    GROUP BY delivery_id
+),
 pickup_pairs AS (
-    SELECT
-        e.delivery_id,
-        MIN(IF(e.status = 'ARRIVED_PICKUP',  e.event_ts, NULL)) AS arrived_ts,
-        MIN(IF(e.status = 'DEPARTED_PICKUP', e.event_ts, NULL)) AS departed_ts
-    FROM `portfolio_demo.delivery_status_events` AS e
-    WHERE e.status IN ('ARRIVED_PICKUP', 'DEPARTED_PICKUP')
-    GROUP BY e.delivery_id
-    HAVING arrived_ts IS NOT NULL AND departed_ts >= arrived_ts
+    SELECT a.delivery_id, a.arrived_ts,
+           MIN(IF(e.status = 'DEPARTED_PICKUP', e.event_ts, NULL)) AS departed_ts,
+           MIN(IF(e.status = 'ARRIVED_PICKUP' AND e.event_ts > a.arrived_ts,
+                  e.event_ts, NULL)) AS next_arrival_ts
+    FROM first_arrivals AS a
+    LEFT JOIN `portfolio_demo.delivery_status_events` AS e
+      ON e.delivery_id = a.delivery_id AND e.event_ts >= a.arrived_ts
+     AND e.status IN ('ARRIVED_PICKUP', 'DEPARTED_PICKUP')
+    GROUP BY a.delivery_id, a.arrived_ts
 )
 
 SELECT
@@ -123,7 +141,8 @@ CROSS JOIN params AS q
 WHERE DATE(p.arrived_ts, s.time_zone)
       >= DATE_SUB(DATE_TRUNC(q.as_of_date, WEEK(SUNDAY)), INTERVAL 91 DAY)
   AND DATE(p.arrived_ts, s.time_zone) < DATE_TRUNC(q.as_of_date, WEEK(SUNDAY))
-  AND TIMESTAMP_DIFF(p.departed_ts, p.arrived_ts, MINUTE) <= 180
+  AND (p.next_arrival_ts IS NULL OR p.departed_ts < p.next_arrival_ts)
+  AND TIMESTAMP_DIFF(p.departed_ts, p.arrived_ts, SECOND) <= 10800
 GROUP BY local_arrival_hour
 ORDER BY local_arrival_hour;
 
