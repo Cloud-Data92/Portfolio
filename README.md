@@ -2,6 +2,8 @@
 
 I build SQL models and dashboards for operations teams. At The Home Depot, I worked on last-mile delivery: how much capacity was left, which deliveries needed attention, and whether the numbers from different systems agreed. My reporting supported more than 200 field and leadership users. I worked primarily in BigQuery, SQL Server, and Tableau.
 
+[Data engineering work sample: from delivery events to a scorecard](projects/enterprise-delivery-analytics/DELIVERY-DATA-ENGINEERING.md)
+
 ## Selected projects
 
 ### 1. When the latest delivery status is wrong
