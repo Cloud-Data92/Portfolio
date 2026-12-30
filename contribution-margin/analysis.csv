@@ -1,0 +1,181 @@
+Kind,Category,Channel,Product,Sales,PriorSales,Contribution,PriorCM,Movement,Pool,Step,Anchor,Impact,Vintage,Period,Cumulative,Buyers
+Bridge,Decor,,,,,,,,,01   Q4 2024,0.0,39457.65,,,,
+Bridge,Decor,,,,,,,,,02   Gross sales,39457.65,28244.0,,,,
+Bridge,Decor,,,,,,,,,03   Discounts,67701.65,-7008.82,,,,
+Bridge,Decor,,,,,,,,,04   Refunds,60692.83,-927.05,,,,
+Bridge,Decor,,,,,,,,,05   Product cost,59765.78,-13500.84,,,,
+Bridge,Decor,,,,,,,,,06   Fulfillment,46264.94,-853.2,,,,
+Bridge,Decor,,,,,,,,,07   Fees,45411.74,-2971.6,,,,
+Bridge,Decor,,,,,,,,,08   Q4 2025,0.0,42440.14,,,,
+Bridge,Lighting,,,,,,,,,01   Q4 2024,0.0,68772.49,,,,
+Bridge,Lighting,,,,,,,,,02   Gross sales,68772.49,20243.0,,,,
+Bridge,Lighting,,,,,,,,,03   Discounts,89015.49,-8927.96,,,,
+Bridge,Lighting,,,,,,,,,04   Refunds,80087.53,-2938.28,,,,
+Bridge,Lighting,,,,,,,,,05   Product cost,77149.25,-11231.35,,,,
+Bridge,Lighting,,,,,,,,,06   Fulfillment,65917.9,-1039.65,,,,
+Bridge,Lighting,,,,,,,,,07   Fees,64878.25,-3719.73,,,,
+Bridge,Lighting,,,,,,,,,08   Q4 2025,0.0,61158.52,,,,
+Bridge,Storage,,,,,,,,,01   Q4 2024,0.0,35954.2,,,,
+Bridge,Storage,,,,,,,,,02   Gross sales,35954.2,46138.0,,,,
+Bridge,Storage,,,,,,,,,03   Discounts,82092.2,-11142.06,,,,
+Bridge,Storage,,,,,,,,,04   Refunds,70950.14,-7783.59,,,,
+Bridge,Storage,,,,,,,,,05   Product cost,63166.55,-22345.8,,,,
+Bridge,Storage,,,,,,,,,06   Fulfillment,40820.75,-1784.95,,,,
+Bridge,Storage,,,,,,,,,07   Fees,39035.8,-3467.68,,,,
+Bridge,Storage,,,,,,,,,08   Q4 2025,0.0,35568.12,,,,
+Bridge,Tableware,,,,,,,,,01   Q4 2024,0.0,33729.93,,,,
+Bridge,Tableware,,,,,,,,,02   Gross sales,33729.93,21944.0,,,,
+Bridge,Tableware,,,,,,,,,03   Discounts,55673.93,-4272.05,,,,
+Bridge,Tableware,,,,,,,,,04   Refunds,51401.88,-266.01,,,,
+Bridge,Tableware,,,,,,,,,05   Product cost,51135.87,-10162.83,,,,
+Bridge,Tableware,,,,,,,,,06   Fulfillment,40973.04,-1043.75,,,,
+Bridge,Tableware,,,,,,,,,07   Fees,39929.29,-2574.72,,,,
+Bridge,Tableware,,,,,,,,,08   Q4 2025,0.0,37354.57,,,,
+Bridge,Textiles,,,,,,,,,01   Q4 2024,0.0,50887.47,,,,
+Bridge,Textiles,,,,,,,,,02   Gross sales,50887.47,42740.0,,,,
+Bridge,Textiles,,,,,,,,,03   Discounts,93627.47,-21254.58,,,,
+Bridge,Textiles,,,,,,,,,04   Refunds,72372.89,-5919.42,,,,
+Bridge,Textiles,,,,,,,,,05   Product cost,66453.47,-17874.53,,,,
+Bridge,Textiles,,,,,,,,,06   Fulfillment,48578.94,-1558.4,,,,
+Bridge,Textiles,,,,,,,,,07   Fees,47020.54,-3708.09,,,,
+Bridge,Textiles,,,,,,,,,08   Q4 2025,0.0,43312.45,,,,
+Cohort,Decor,,,,,,,,,,,,Q1,Q+0,31625.31,3057
+Cohort,Decor,,,,,,,,,,,,Q1,Q+1,40388.24,3057
+Cohort,Decor,,,,,,,,,,,,Q1,Q+2,49940.26,3057
+Cohort,Decor,,,,,,,,,,,,Q1,Q+3,59748.89,3057
+Cohort,Decor,,,,,,,,,,,,Q2,Q+0,27956.33,2452
+Cohort,Decor,,,,,,,,,,,,Q2,Q+1,36263.95,2452
+Cohort,Decor,,,,,,,,,,,,Q2,Q+2,45395.16,2452
+Cohort,Decor,,,,,,,,,,,,Q2,Q+3,53094.38,2452
+Cohort,Decor,,,,,,,,,,,,Q3,Q+0,17689.88,1771
+Cohort,Decor,,,,,,,,,,,,Q3,Q+1,23860.31,1771
+Cohort,Decor,,,,,,,,,,,,Q3,Q+2,28687.75,1771
+Cohort,Decor,,,,,,,,,,,,Q3,Q+3,33704.56,1771
+Cohort,Decor,,,,,,,,,,,,Q4,Q+0,14347.38,1528
+Cohort,Decor,,,,,,,,,,,,Q4,Q+1,18216.29,1528
+Cohort,Decor,,,,,,,,,,,,Q4,Q+2,22919.61,1528
+Cohort,Decor,,,,,,,,,,,,Q4,Q+3,27612.52,1528
+Cohort,Lighting,,,,,,,,,,,,Q1,Q+0,50754.04,3057
+Cohort,Lighting,,,,,,,,,,,,Q1,Q+1,66953.99,3057
+Cohort,Lighting,,,,,,,,,,,,Q1,Q+2,82048.15,3057
+Cohort,Lighting,,,,,,,,,,,,Q1,Q+3,99590.62,3057
+Cohort,Lighting,,,,,,,,,,,,Q2,Q+0,43021.56,2452
+Cohort,Lighting,,,,,,,,,,,,Q2,Q+1,54789.33,2452
+Cohort,Lighting,,,,,,,,,,,,Q2,Q+2,70808.64,2452
+Cohort,Lighting,,,,,,,,,,,,Q2,Q+3,81265.39,2452
+Cohort,Lighting,,,,,,,,,,,,Q3,Q+0,30882.57,1771
+Cohort,Lighting,,,,,,,,,,,,Q3,Q+1,40284.95,1771
+Cohort,Lighting,,,,,,,,,,,,Q3,Q+2,48297.51,1771
+Cohort,Lighting,,,,,,,,,,,,Q3,Q+3,58035.95,1771
+Cohort,Lighting,,,,,,,,,,,,Q4,Q+0,25808.33,1528
+Cohort,Lighting,,,,,,,,,,,,Q4,Q+1,33921.57,1528
+Cohort,Lighting,,,,,,,,,,,,Q4,Q+2,41016.6,1528
+Cohort,Lighting,,,,,,,,,,,,Q4,Q+3,49230.95,1528
+Cohort,Storage,,,,,,,,,,,,Q1,Q+0,29134.88,3057
+Cohort,Storage,,,,,,,,,,,,Q1,Q+1,37600.71,3057
+Cohort,Storage,,,,,,,,,,,,Q1,Q+2,47367.9,3057
+Cohort,Storage,,,,,,,,,,,,Q1,Q+3,58285.03,3057
+Cohort,Storage,,,,,,,,,,,,Q2,Q+0,23468.78,2452
+Cohort,Storage,,,,,,,,,,,,Q2,Q+1,30548.77,2452
+Cohort,Storage,,,,,,,,,,,,Q2,Q+2,37863.63,2452
+Cohort,Storage,,,,,,,,,,,,Q2,Q+3,44453.69,2452
+Cohort,Storage,,,,,,,,,,,,Q3,Q+0,18060.11,1771
+Cohort,Storage,,,,,,,,,,,,Q3,Q+1,23531.07,1771
+Cohort,Storage,,,,,,,,,,,,Q3,Q+2,28565.95,1771
+Cohort,Storage,,,,,,,,,,,,Q3,Q+3,34447.94,1771
+Cohort,Storage,,,,,,,,,,,,Q4,Q+0,12251.25,1528
+Cohort,Storage,,,,,,,,,,,,Q4,Q+1,16230.03,1528
+Cohort,Storage,,,,,,,,,,,,Q4,Q+2,20990.68,1528
+Cohort,Storage,,,,,,,,,,,,Q4,Q+3,24811.13,1528
+Cohort,Tableware,,,,,,,,,,,,Q1,Q+0,26489.69,3057
+Cohort,Tableware,,,,,,,,,,,,Q1,Q+1,34129.59,3057
+Cohort,Tableware,,,,,,,,,,,,Q1,Q+2,42736.97,3057
+Cohort,Tableware,,,,,,,,,,,,Q1,Q+3,51051.72,3057
+Cohort,Tableware,,,,,,,,,,,,Q2,Q+0,23397.65,2452
+Cohort,Tableware,,,,,,,,,,,,Q2,Q+1,30658.45,2452
+Cohort,Tableware,,,,,,,,,,,,Q2,Q+2,37843.0,2452
+Cohort,Tableware,,,,,,,,,,,,Q2,Q+3,43245.93,2452
+Cohort,Tableware,,,,,,,,,,,,Q3,Q+0,15463.67,1771
+Cohort,Tableware,,,,,,,,,,,,Q3,Q+1,20359.27,1771
+Cohort,Tableware,,,,,,,,,,,,Q3,Q+2,25253.77,1771
+Cohort,Tableware,,,,,,,,,,,,Q3,Q+3,29339.08,1771
+Cohort,Tableware,,,,,,,,,,,,Q4,Q+0,13335.03,1528
+Cohort,Tableware,,,,,,,,,,,,Q4,Q+1,16030.78,1528
+Cohort,Tableware,,,,,,,,,,,,Q4,Q+2,20588.02,1528
+Cohort,Tableware,,,,,,,,,,,,Q4,Q+3,25066.7,1528
+Cohort,Textiles,,,,,,,,,,,,Q1,Q+0,35177.43,3057
+Cohort,Textiles,,,,,,,,,,,,Q1,Q+1,44702.92,3057
+Cohort,Textiles,,,,,,,,,,,,Q1,Q+2,54770.87,3057
+Cohort,Textiles,,,,,,,,,,,,Q1,Q+3,69939.12,3057
+Cohort,Textiles,,,,,,,,,,,,Q2,Q+0,32034.33,2452
+Cohort,Textiles,,,,,,,,,,,,Q2,Q+1,42540.04,2452
+Cohort,Textiles,,,,,,,,,,,,Q2,Q+2,56415.56,2452
+Cohort,Textiles,,,,,,,,,,,,Q2,Q+3,63644.42,2452
+Cohort,Textiles,,,,,,,,,,,,Q3,Q+0,24799.52,1771
+Cohort,Textiles,,,,,,,,,,,,Q3,Q+1,31041.96,1771
+Cohort,Textiles,,,,,,,,,,,,Q3,Q+2,36799.93,1771
+Cohort,Textiles,,,,,,,,,,,,Q3,Q+3,43943.32,1771
+Cohort,Textiles,,,,,,,,,,,,Q4,Q+0,15601.26,1528
+Cohort,Textiles,,,,,,,,,,,,Q4,Q+1,20118.28,1528
+Cohort,Textiles,,,,,,,,,,,,Q4,Q+2,25231.77,1528
+Cohort,Textiles,,,,,,,,,,,,Q4,Q+3,32043.53,1528
+Mix,Decor,App,,34209.7,,14750.7,,3914.26,118782.54,,,,,,,
+Mix,Decor,Marketplace,,35021.45,,7125.22,,266.23,118782.54,,,,,,,
+Mix,Decor,Web,,49551.39,,20564.22,,-1198.0,118782.54,,,,,,,
+Mix,Lighting,App,,71934.72,,24332.61,,1008.77,227582.41,,,,,,,
+Mix,Lighting,Marketplace,,62460.56,,6469.23,,-3758.39,227582.41,,,,,,,
+Mix,Lighting,Web,,93187.13,,30356.68,,-4864.35,227582.41,,,,,,,
+Mix,Storage,App,,48601.83,,14730.79,,4622.62,158935.36,,,,,,,
+Mix,Storage,Marketplace,,46242.8,,2348.99,,-3926.34,158935.36,,,,,,,
+Mix,Storage,Web,,64090.73,,18488.34,,-1082.36,158935.36,,,,,,,
+Mix,Tableware,App,,27221.36,,12070.0,,2202.68,100634.52,,,,,,,
+Mix,Tableware,Marketplace,,29200.71,,6167.85,,735.82,100634.52,,,,,,,
+Mix,Tableware,Web,,44212.45,,19116.72,,686.14,100634.52,,,,,,,
+Mix,Textiles,App,,43968.02,,15693.06,,-809.17,151101.98,,,,,,,
+Mix,Textiles,Marketplace,,43210.45,,5240.18,,-1344.83,151101.98,,,,,,,
+Mix,Textiles,Web,,63923.51,,22379.21,,-5421.02,151101.98,,,,,,,
+Sales,Decor,App,Clay vase,5952.72,5741.24,2410.32,2413.6,-3.28,,,,,,,,
+Sales,Decor,App,Framed print,9845.08,6295.52,4208.78,2638.42,1570.36,,,,,,,,
+Sales,Decor,App,Oak mirror,18411.9,13006.5,8131.6,5784.42,2347.18,,,,,,,,
+Sales,Decor,Marketplace,Clay vase,5979.92,4562.8,1006.03,1193.62,-187.59,,,,,,,,
+Sales,Decor,Marketplace,Framed print,8634.78,7184.38,1717.1,2065.49,-348.39,,,,,,,,
+Sales,Decor,Marketplace,Oak mirror,20406.75,11113.05,4402.09,3599.88,802.21,,,,,,,,
+Sales,Decor,Web,Clay vase,10076.24,8862.44,3929.3,3528.31,400.99,,,,,,,,
+Sales,Decor,Web,Framed print,11911.9,13363.28,4774.55,5665.21,-890.66,,,,,,,,
+Sales,Decor,Web,Oak mirror,27563.25,28345.2,11860.37,12568.7,-708.33,,,,,,,,
+Sales,Lighting,App,Arc lamp,34035.06,32560.1,11890.27,11715.08,175.19,,,,,,,,
+Sales,Lighting,App,Desk light,16403.6,14404.44,5285.35,5005.45,279.9,,,,,,,,
+Sales,Lighting,App,Wall sconce,21496.06,18435.14,7156.99,6603.31,553.68,,,,,,,,
+Sales,Lighting,Marketplace,Arc lamp,29438.34,24605.34,3674.39,5479.68,-1805.29,,,,,,,,
+Sales,Lighting,Marketplace,Desk light,15762.36,11112.68,1174.36,1997.49,-823.13,,,,,,,,
+Sales,Lighting,Marketplace,Wall sconce,17259.86,14832.6,1620.48,2750.45,-1129.97,,,,,,,,
+Sales,Lighting,Web,Arc lamp,39772.01,52165.97,13136.07,18330.33,-5194.26,,,,,,,,
+Sales,Lighting,Web,Desk light,24342.28,21373.44,7730.98,7058.85,672.13,,,,,,,,
+Sales,Lighting,Web,Wall sconce,29072.84,29715.94,9489.63,9831.85,-342.22,,,,,,,,
+Sales,Storage,App,Market basket,8624.55,5396.6,2249.89,1531.39,718.5,,,,,,,,
+Sales,Storage,App,Shelf unit,29484.0,18330.9,9506.03,5962.33,3543.7,,,,,,,,
+Sales,Storage,App,Wall rail,10493.28,8642.76,2974.87,2614.45,360.42,,,,,,,,
+Sales,Storage,Marketplace,Market basket,7548.2,5559.4,-196.96,585.46,-782.42,,,,,,,,
+Sales,Storage,Marketplace,Shelf unit,28068.6,23249.1,2162.91,4651.92,-2489.01,,,,,,,,
+Sales,Storage,Marketplace,Wall rail,10626.0,6478.92,383.04,1037.95,-654.91,,,,,,,,
+Sales,Storage,Web,Market basket,10826.75,10660.65,2691.13,2868.93,-177.8,,,,,,,,
+Sales,Storage,Web,Shelf unit,37562.7,39946.2,11346.02,12879.99,-1533.97,,,,,,,,
+Sales,Storage,Web,Wall rail,15701.28,13458.48,4451.19,3821.78,629.41,,,,,,,,
+Sales,Tableware,App,Carafe,7894.64,4642.56,3343.85,1975.56,1368.29,,,,,,,,
+Sales,Tableware,App,Glass set,7256.32,6913.28,3091.3,3067.13,24.17,,,,,,,,
+Sales,Tableware,App,Stoneware set,12070.4,10609.9,5634.85,4824.63,810.22,,,,,,,,
+Sales,Tableware,Marketplace,Carafe,5735.08,4020.12,1034.09,982.26,51.83,,,,,,,,
+Sales,Tableware,Marketplace,Glass set,7658.88,5410.56,1427.33,1536.93,-109.6,,,,,,,,
+Sales,Tableware,Marketplace,Stoneware set,15806.75,8872.25,3706.43,2912.84,793.59,,,,,,,,
+Sales,Tableware,Web,Carafe,8955.44,9604.92,3564.68,3854.3,-289.62,,,,,,,,
+Sales,Tableware,Web,Glass set,15266.56,11248.64,6626.82,4703.44,1923.38,,,,,,,,
+Sales,Tableware,Web,Stoneware set,19990.45,21906.35,8925.22,9872.84,-947.62,,,,,,,,
+Sales,Textiles,App,Cotton towel,5259.2,5286.18,1522.6,1819.72,-297.12,,,,,,,,
+Sales,Textiles,App,Linen set,22947.6,20818.2,8355.66,8657.71,-302.05,,,,,,,,
+Sales,Textiles,App,Wool throw,15761.22,14468.64,5814.8,6024.8,-210.0,,,,,,,,
+Sales,Textiles,Marketplace,Cotton towel,4834.36,3658.26,-144.54,563.83,-708.37,,,,,,,,
+Sales,Textiles,Marketplace,Linen set,21450.0,11258.52,3055.36,3207.55,-152.19,,,,,,,,
+Sales,Textiles,Marketplace,Wool throw,16926.09,10254.21,2329.36,2813.63,-484.27,,,,,,,,
+Sales,Textiles,Web,Cotton towel,6266.96,8331.12,1479.35,2599.56,-1120.21,,,,,,,,
+Sales,Textiles,Web,Linen set,33405.84,33786.48,12332.99,13967.07,-1634.08,,,,,,,,
+Sales,Textiles,Web,Wool throw,24250.71,27674.37,8566.87,11233.6,-2666.73,,,,,,,,

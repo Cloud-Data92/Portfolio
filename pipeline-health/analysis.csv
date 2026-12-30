@@ -1,0 +1,1164 @@
+Kind,Feed,RunDate,RunID,Met,OverMin,Failed,Repeats,Late,Src,Tgt,Breaks,Gap,Rule,Broken,Hits,Record,Evidence,Trace,DayLabel,Week
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Freshness,0,0,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Late arrival,1,1,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Missing,0,0,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Null amount,0,0,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Replay,1,1,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Unexpected,0,0,,,,01,01–07 Dec
+Check,Dispatch,2025-12-01,D01,,,,,,,,,,Value mismatch,0,0,,,,01,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Freshness,0,0,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Late arrival,1,1,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Missing,0,0,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Null amount,0,0,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Replay,1,1,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Unexpected,0,0,,,,02,01–07 Dec
+Check,Dispatch,2025-12-02,D02,,,,,,,,,,Value mismatch,0,0,,,,02,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Freshness,0,0,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Late arrival,1,1,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Missing,0,0,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Null amount,0,0,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Replay,1,1,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Unexpected,0,0,,,,03,01–07 Dec
+Check,Dispatch,2025-12-03,D03,,,,,,,,,,Value mismatch,0,0,,,,03,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Freshness,0,0,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Late arrival,1,1,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Missing,0,0,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Null amount,0,0,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Replay,1,1,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Unexpected,0,0,,,,04,01–07 Dec
+Check,Dispatch,2025-12-04,D04,,,,,,,,,,Value mismatch,0,0,,,,04,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Freshness,0,0,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Late arrival,1,1,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Missing,0,0,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Null amount,0,0,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Replay,1,1,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Unexpected,0,0,,,,05,01–07 Dec
+Check,Dispatch,2025-12-05,D05,,,,,,,,,,Value mismatch,0,0,,,,05,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Freshness,0,0,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Late arrival,1,1,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Missing,0,0,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Null amount,0,0,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Replay,1,1,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Unexpected,0,0,,,,06,01–07 Dec
+Check,Dispatch,2025-12-06,D06,,,,,,,,,,Value mismatch,0,0,,,,06,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Freshness,0,0,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Late arrival,1,1,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Missing,0,0,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Null amount,0,0,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Replay,1,1,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Unexpected,0,0,,,,07,01–07 Dec
+Check,Dispatch,2025-12-07,D07,,,,,,,,,,Value mismatch,0,0,,,,07,01–07 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Freshness,0,0,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Late arrival,1,1,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Missing,0,0,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Null amount,0,0,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Replay,1,1,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Unexpected,0,0,,,,08,08–14 Dec
+Check,Dispatch,2025-12-08,D08,,,,,,,,,,Value mismatch,0,0,,,,08,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Freshness,0,0,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Late arrival,1,1,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Missing,0,0,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Null amount,0,0,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Replay,1,1,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Unexpected,0,0,,,,09,08–14 Dec
+Check,Dispatch,2025-12-09,D09,,,,,,,,,,Value mismatch,0,0,,,,09,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Freshness,0,0,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Late arrival,1,1,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Missing,0,0,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Null amount,0,0,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Replay,1,1,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Unexpected,0,0,,,,10,08–14 Dec
+Check,Dispatch,2025-12-10,D10,,,,,,,,,,Value mismatch,0,0,,,,10,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Freshness,0,0,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Late arrival,1,1,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Missing,0,0,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Null amount,0,0,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Replay,1,1,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Unexpected,0,0,,,,11,08–14 Dec
+Check,Dispatch,2025-12-11,D11,,,,,,,,,,Value mismatch,0,0,,,,11,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Freshness,0,0,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Late arrival,1,1,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Missing,0,0,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Null amount,0,0,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Replay,1,1,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Unexpected,0,0,,,,12,08–14 Dec
+Check,Dispatch,2025-12-12,D12,,,,,,,,,,Value mismatch,0,0,,,,12,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Freshness,0,0,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Late arrival,1,1,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Missing,0,0,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Null amount,0,0,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Replay,1,1,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Unexpected,0,0,,,,13,08–14 Dec
+Check,Dispatch,2025-12-13,D13,,,,,,,,,,Value mismatch,0,0,,,,13,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Freshness,0,0,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Late arrival,1,1,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Missing,0,0,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Null amount,0,0,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Replay,1,1,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Unexpected,0,0,,,,14,08–14 Dec
+Check,Dispatch,2025-12-14,D14,,,,,,,,,,Value mismatch,0,0,,,,14,08–14 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Freshness,0,0,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Late arrival,1,1,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Missing,0,0,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Null amount,0,0,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Replay,1,1,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Unexpected,0,0,,,,15,15–21 Dec
+Check,Dispatch,2025-12-15,D15,,,,,,,,,,Value mismatch,0,0,,,,15,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Freshness,0,0,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Late arrival,1,1,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Missing,0,0,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Null amount,0,0,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Replay,1,1,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Unexpected,0,0,,,,16,15–21 Dec
+Check,Dispatch,2025-12-16,D16,,,,,,,,,,Value mismatch,0,0,,,,16,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Freshness,0,0,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Late arrival,1,1,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Missing,0,0,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Null amount,0,0,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Replay,1,1,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Unexpected,0,0,,,,17,15–21 Dec
+Check,Dispatch,2025-12-17,D17,,,,,,,,,,Value mismatch,0,0,,,,17,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Freshness,0,0,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Late arrival,1,1,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Missing,0,0,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Null amount,0,0,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Replay,1,1,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Unexpected,0,0,,,,18,15–21 Dec
+Check,Dispatch,2025-12-18,D18,,,,,,,,,,Value mismatch,0,0,,,,18,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Freshness,0,0,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Late arrival,1,1,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Missing,0,0,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Null amount,0,0,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Replay,1,1,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Unexpected,0,0,,,,19,15–21 Dec
+Check,Dispatch,2025-12-19,D19,,,,,,,,,,Value mismatch,0,0,,,,19,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Freshness,0,0,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Late arrival,1,1,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Missing,0,0,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Null amount,0,0,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Replay,1,1,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Unexpected,0,0,,,,20,15–21 Dec
+Check,Dispatch,2025-12-20,D20,,,,,,,,,,Value mismatch,0,0,,,,20,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Freshness,0,0,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Late arrival,1,1,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Missing,1,1,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Null amount,1,1,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Replay,1,1,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Unexpected,0,0,,,,21,15–21 Dec
+Check,Dispatch,2025-12-21,D21,,,,,,,,,,Value mismatch,0,0,,,,21,15–21 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Freshness,0,0,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Late arrival,1,1,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Missing,0,0,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Null amount,0,0,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Replay,1,1,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Unexpected,0,0,,,,22,22–28 Dec
+Check,Dispatch,2025-12-22,D22,,,,,,,,,,Value mismatch,0,0,,,,22,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Freshness,0,0,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Late arrival,1,1,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Missing,0,0,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Null amount,0,0,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Replay,1,1,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Unexpected,0,0,,,,23,22–28 Dec
+Check,Dispatch,2025-12-23,D23,,,,,,,,,,Value mismatch,0,0,,,,23,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Freshness,0,0,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Late arrival,1,1,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Missing,0,0,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Null amount,0,0,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Replay,1,1,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Unexpected,0,0,,,,24,22–28 Dec
+Check,Dispatch,2025-12-24,D24,,,,,,,,,,Value mismatch,0,0,,,,24,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Freshness,0,0,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Late arrival,1,1,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Missing,0,0,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Null amount,0,0,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Replay,1,1,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Unexpected,0,0,,,,25,22–28 Dec
+Check,Dispatch,2025-12-25,D25,,,,,,,,,,Value mismatch,0,0,,,,25,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Freshness,0,0,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Late arrival,1,1,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Missing,0,0,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Null amount,0,0,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Replay,1,1,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Unexpected,0,0,,,,26,22–28 Dec
+Check,Dispatch,2025-12-26,D26,,,,,,,,,,Value mismatch,0,0,,,,26,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Freshness,0,0,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Late arrival,1,1,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Missing,0,0,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Null amount,0,0,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Replay,1,1,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Unexpected,0,0,,,,27,22–28 Dec
+Check,Dispatch,2025-12-27,D27,,,,,,,,,,Value mismatch,0,0,,,,27,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Freshness,0,0,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Late arrival,1,1,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Missing,0,0,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Null amount,0,0,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Replay,1,1,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Unexpected,0,0,,,,28,22–28 Dec
+Check,Dispatch,2025-12-28,D28,,,,,,,,,,Value mismatch,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Freshness,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Late arrival,1,1,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Missing,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Null amount,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Replay,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Unexpected,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-01,O01,,,,,,,,,,Value mismatch,0,0,,,,01,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Freshness,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Late arrival,1,1,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Missing,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Null amount,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Replay,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Unexpected,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-02,O02,,,,,,,,,,Value mismatch,0,0,,,,02,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Freshness,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Late arrival,1,1,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Missing,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Null amount,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Replay,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Unexpected,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-03,O03,,,,,,,,,,Value mismatch,0,0,,,,03,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Freshness,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Late arrival,1,2,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Missing,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Null amount,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Replay,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Unexpected,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-04,O04,,,,,,,,,,Value mismatch,0,0,,,,04,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Freshness,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Late arrival,1,2,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Missing,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Null amount,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Replay,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Unexpected,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-05,O05,,,,,,,,,,Value mismatch,0,0,,,,05,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Freshness,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Late arrival,1,2,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Missing,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Null amount,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Replay,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Unexpected,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-06,O06,,,,,,,,,,Value mismatch,0,0,,,,06,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Freshness,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Late arrival,1,2,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Missing,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Null amount,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Replay,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Unexpected,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-07,O07,,,,,,,,,,Value mismatch,0,0,,,,07,01–07 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Freshness,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Late arrival,1,2,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Missing,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Null amount,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Replay,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Unexpected,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-08,O08,,,,,,,,,,Value mismatch,0,0,,,,08,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Freshness,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Late arrival,1,2,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Missing,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Null amount,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Replay,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Unexpected,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-09,O09,,,,,,,,,,Value mismatch,0,0,,,,09,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Freshness,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Late arrival,1,2,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Missing,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Null amount,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Replay,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Unexpected,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-10,O10,,,,,,,,,,Value mismatch,0,0,,,,10,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Freshness,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Late arrival,1,2,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Missing,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Null amount,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Replay,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Unexpected,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-11,O11,,,,,,,,,,Value mismatch,0,0,,,,11,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Freshness,0,0,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Late arrival,1,2,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Missing,1,5,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Null amount,0,0,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Replay,1,40,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,1,5,,,,12,08–14 Dec
+Check,Orders,2025-12-12,O12,,,,,,,,,,Value mismatch,0,0,,,,12,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Freshness,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Late arrival,1,1,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Missing,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Null amount,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Replay,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Unexpected,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-13,O13,,,,,,,,,,Value mismatch,0,0,,,,13,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Freshness,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Late arrival,1,1,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Missing,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Null amount,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Replay,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Unexpected,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-14,O14,,,,,,,,,,Value mismatch,0,0,,,,14,08–14 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Freshness,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Late arrival,1,1,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Missing,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Null amount,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Replay,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Unexpected,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-15,O15,,,,,,,,,,Value mismatch,0,0,,,,15,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Freshness,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Late arrival,1,1,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Missing,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Null amount,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Replay,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Unexpected,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-16,O16,,,,,,,,,,Value mismatch,0,0,,,,16,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Freshness,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Late arrival,1,2,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Missing,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Null amount,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Replay,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Unexpected,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-17,O17,,,,,,,,,,Value mismatch,0,0,,,,17,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Freshness,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Late arrival,1,2,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Missing,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Null amount,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Replay,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Unexpected,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-18,O18,,,,,,,,,,Value mismatch,0,0,,,,18,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Freshness,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Late arrival,1,2,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Missing,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Null amount,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Replay,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Unexpected,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-19,O19,,,,,,,,,,Value mismatch,0,0,,,,19,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Freshness,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Late arrival,1,2,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Missing,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Null amount,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Replay,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Unexpected,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-20,O20,,,,,,,,,,Value mismatch,0,0,,,,20,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Freshness,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Late arrival,1,2,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Missing,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Null amount,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Replay,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Unexpected,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-21,O21,,,,,,,,,,Value mismatch,0,0,,,,21,15–21 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Freshness,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Late arrival,1,2,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Missing,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Null amount,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Replay,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Unexpected,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-22,O22,,,,,,,,,,Value mismatch,0,0,,,,22,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Freshness,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Late arrival,1,2,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Missing,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Null amount,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Replay,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Unexpected,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-23,O23,,,,,,,,,,Value mismatch,0,0,,,,23,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Freshness,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Late arrival,1,2,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Missing,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Null amount,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Replay,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Unexpected,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-24,O24,,,,,,,,,,Value mismatch,0,0,,,,24,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Freshness,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Late arrival,1,2,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Missing,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Null amount,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Replay,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Unexpected,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-25,O25,,,,,,,,,,Value mismatch,0,0,,,,25,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Freshness,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Late arrival,1,1,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Missing,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Null amount,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Replay,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Unexpected,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-26,O26,,,,,,,,,,Value mismatch,0,0,,,,26,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Freshness,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Late arrival,1,1,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Missing,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Null amount,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Replay,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Unexpected,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-27,O27,,,,,,,,,,Value mismatch,0,0,,,,27,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Freshness,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Late arrival,1,1,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Missing,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Null amount,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Replay,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Unexpected,0,0,,,,28,22–28 Dec
+Check,Orders,2025-12-28,O28,,,,,,,,,,Value mismatch,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Freshness,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Late arrival,1,1,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Missing,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Null amount,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Replay,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Unexpected,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-01,P01,,,,,,,,,,Value mismatch,0,0,,,,01,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Freshness,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Late arrival,1,1,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Missing,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Null amount,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Replay,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Unexpected,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-02,P02,,,,,,,,,,Value mismatch,0,0,,,,02,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Freshness,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Late arrival,1,1,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Missing,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Null amount,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Replay,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Unexpected,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-03,P03,,,,,,,,,,Value mismatch,0,0,,,,03,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Freshness,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Late arrival,1,1,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Missing,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Null amount,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Replay,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Unexpected,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-04,P04,,,,,,,,,,Value mismatch,0,0,,,,04,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Freshness,1,1,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Late arrival,1,1,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Missing,1,1,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Null amount,1,1,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Replay,0,0,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Unexpected,0,0,,,,05,01–07 Dec
+Check,Payments,2025-12-05,P05,,,,,,,,,,Value mismatch,0,0,,,,05,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Freshness,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Late arrival,1,1,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Missing,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Null amount,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Replay,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Unexpected,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-06,P06,,,,,,,,,,Value mismatch,0,0,,,,06,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Freshness,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Late arrival,1,1,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Missing,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Null amount,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Replay,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Unexpected,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-07,P07,,,,,,,,,,Value mismatch,0,0,,,,07,01–07 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Freshness,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Late arrival,1,1,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Missing,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Null amount,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Replay,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Unexpected,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-08,P08,,,,,,,,,,Value mismatch,0,0,,,,08,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Freshness,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Late arrival,1,1,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Missing,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Null amount,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Replay,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Unexpected,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-09,P09,,,,,,,,,,Value mismatch,0,0,,,,09,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Freshness,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Late arrival,1,1,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Missing,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Null amount,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Replay,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Unexpected,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-10,P10,,,,,,,,,,Value mismatch,0,0,,,,10,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Freshness,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Late arrival,1,1,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Missing,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Null amount,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Replay,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Unexpected,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-11,P11,,,,,,,,,,Value mismatch,0,0,,,,11,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Freshness,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Late arrival,1,1,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Missing,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Null amount,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Replay,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Unexpected,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-12,P12,,,,,,,,,,Value mismatch,0,0,,,,12,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Freshness,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Late arrival,1,1,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Missing,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Null amount,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Replay,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Unexpected,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-13,P13,,,,,,,,,,Value mismatch,0,0,,,,13,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Freshness,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Late arrival,1,1,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Missing,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Null amount,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Replay,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Unexpected,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-14,P14,,,,,,,,,,Value mismatch,0,0,,,,14,08–14 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Freshness,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Late arrival,1,1,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Missing,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Null amount,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Replay,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Unexpected,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-15,P15,,,,,,,,,,Value mismatch,0,0,,,,15,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Freshness,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Late arrival,1,1,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Missing,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Null amount,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Replay,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Unexpected,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-16,P16,,,,,,,,,,Value mismatch,0,0,,,,16,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Freshness,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Late arrival,1,1,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Missing,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Null amount,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Replay,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Unexpected,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-17,P17,,,,,,,,,,Value mismatch,0,0,,,,17,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Freshness,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Late arrival,1,1,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Missing,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Null amount,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Replay,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Unexpected,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-18,P18,,,,,,,,,,Value mismatch,0,0,,,,18,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Freshness,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Late arrival,1,1,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Missing,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Null amount,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Replay,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Unexpected,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-19,P19,,,,,,,,,,Value mismatch,0,0,,,,19,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Freshness,1,1,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Late arrival,1,1,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Missing,1,1,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Null amount,1,1,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Replay,0,0,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Unexpected,0,0,,,,20,15–21 Dec
+Check,Payments,2025-12-20,P20,,,,,,,,,,Value mismatch,1,1,,,,20,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Freshness,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Late arrival,1,1,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Missing,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Null amount,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Replay,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Unexpected,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-21,P21,,,,,,,,,,Value mismatch,0,0,,,,21,15–21 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Freshness,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Late arrival,1,1,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Missing,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Null amount,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Replay,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Unexpected,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-22,P22,,,,,,,,,,Value mismatch,0,0,,,,22,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Freshness,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Late arrival,1,1,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Missing,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Null amount,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Replay,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Unexpected,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-23,P23,,,,,,,,,,Value mismatch,0,0,,,,23,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Freshness,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Late arrival,1,1,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Missing,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Null amount,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Replay,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Unexpected,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-24,P24,,,,,,,,,,Value mismatch,0,0,,,,24,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Freshness,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Late arrival,1,1,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Missing,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Null amount,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Replay,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Unexpected,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-25,P25,,,,,,,,,,Value mismatch,0,0,,,,25,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Freshness,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Late arrival,1,1,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Missing,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Null amount,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Replay,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Unexpected,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-26,P26,,,,,,,,,,Value mismatch,0,0,,,,26,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Freshness,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Late arrival,1,1,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Missing,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Null amount,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Replay,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Unexpected,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-27,P27,,,,,,,,,,Value mismatch,0,0,,,,27,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Freshness,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Late arrival,1,1,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Missing,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Null amount,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Replay,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Unexpected,0,0,,,,28,22–28 Dec
+Check,Payments,2025-12-28,P28,,,,,,,,,,Value mismatch,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Freshness,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Late arrival,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Missing,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Null amount,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Replay,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Unexpected,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-01,R01,,,,,,,,,,Value mismatch,0,0,,,,01,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Freshness,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Late arrival,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Missing,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Null amount,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Replay,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Unexpected,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-02,R02,,,,,,,,,,Value mismatch,0,0,,,,02,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Freshness,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Late arrival,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Missing,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Null amount,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Replay,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Unexpected,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-03,R03,,,,,,,,,,Value mismatch,0,0,,,,03,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Freshness,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Late arrival,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Missing,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Null amount,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Replay,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Unexpected,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-04,R04,,,,,,,,,,Value mismatch,0,0,,,,04,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Freshness,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Late arrival,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Missing,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Null amount,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Replay,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Unexpected,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-05,R05,,,,,,,,,,Value mismatch,0,0,,,,05,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Freshness,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Late arrival,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Missing,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Null amount,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Replay,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Unexpected,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-06,R06,,,,,,,,,,Value mismatch,0,0,,,,06,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Freshness,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Late arrival,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Missing,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Null amount,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Replay,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Unexpected,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-07,R07,,,,,,,,,,Value mismatch,0,0,,,,07,01–07 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Freshness,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Late arrival,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Missing,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Null amount,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Replay,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Unexpected,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-08,R08,,,,,,,,,,Value mismatch,0,0,,,,08,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Freshness,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Late arrival,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Missing,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Null amount,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Replay,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Unexpected,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-09,R09,,,,,,,,,,Value mismatch,0,0,,,,09,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Freshness,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,1,7,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Missing,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Null amount,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Replay,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Unexpected,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-10,R10,,,,,,,,,,Value mismatch,0,0,,,,10,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Freshness,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,1,7,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Missing,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Null amount,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Replay,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Unexpected,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-11,R11,,,,,,,,,,Value mismatch,0,0,,,,11,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Freshness,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,1,8,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Missing,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Null amount,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Replay,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Unexpected,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-12,R12,,,,,,,,,,Value mismatch,0,0,,,,12,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Freshness,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,1,6,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Missing,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Null amount,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Replay,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Unexpected,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-13,R13,,,,,,,,,,Value mismatch,0,0,,,,13,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Freshness,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,1,6,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Missing,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Null amount,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Replay,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Unexpected,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-14,R14,,,,,,,,,,Value mismatch,0,0,,,,14,08–14 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Freshness,1,1,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,1,6,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Missing,0,0,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Null amount,0,0,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Replay,0,0,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Unexpected,0,0,,,,15,15–21 Dec
+Check,Refunds,2025-12-15,R15,,,,,,,,,,Value mismatch,0,0,,,,15,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Freshness,1,1,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,1,7,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Missing,0,0,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Null amount,0,0,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Replay,0,0,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Unexpected,0,0,,,,16,15–21 Dec
+Check,Refunds,2025-12-16,R16,,,,,,,,,,Value mismatch,0,0,,,,16,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Freshness,1,1,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,1,7,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Missing,1,5,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Null amount,0,0,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Replay,0,0,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Unexpected,0,0,,,,17,15–21 Dec
+Check,Refunds,2025-12-17,R17,,,,,,,,,,Value mismatch,0,0,,,,17,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Freshness,1,1,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,1,7,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Missing,0,0,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Null amount,0,0,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Replay,0,0,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Unexpected,0,0,,,,18,15–21 Dec
+Check,Refunds,2025-12-18,R18,,,,,,,,,,Value mismatch,0,0,,,,18,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Freshness,1,1,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,1,7,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Missing,0,0,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Null amount,0,0,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Replay,0,0,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Unexpected,0,0,,,,19,15–21 Dec
+Check,Refunds,2025-12-19,R19,,,,,,,,,,Value mismatch,0,0,,,,19,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Freshness,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Late arrival,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Missing,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Null amount,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Replay,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Unexpected,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-20,R20,,,,,,,,,,Value mismatch,0,0,,,,20,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Freshness,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Late arrival,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Missing,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Null amount,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Replay,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Unexpected,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-21,R21,,,,,,,,,,Value mismatch,0,0,,,,21,15–21 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Freshness,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Late arrival,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Missing,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Null amount,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Replay,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Unexpected,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-22,R22,,,,,,,,,,Value mismatch,0,0,,,,22,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Freshness,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Late arrival,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Missing,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Null amount,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Replay,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Unexpected,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-23,R23,,,,,,,,,,Value mismatch,0,0,,,,23,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Freshness,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Late arrival,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Missing,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Null amount,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Replay,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Unexpected,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-24,R24,,,,,,,,,,Value mismatch,0,0,,,,24,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Freshness,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Late arrival,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Missing,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Null amount,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Replay,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Unexpected,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-25,R25,,,,,,,,,,Value mismatch,0,0,,,,25,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Freshness,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Late arrival,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Missing,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Null amount,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Replay,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Unexpected,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-26,R26,,,,,,,,,,Value mismatch,0,0,,,,26,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Freshness,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Late arrival,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Missing,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Null amount,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Replay,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Unexpected,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-27,R27,,,,,,,,,,Value mismatch,0,0,,,,27,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Freshness,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Late arrival,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Missing,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Null amount,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Replay,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Unexpected,0,0,,,,28,22–28 Dec
+Check,Refunds,2025-12-28,R28,,,,,,,,,,Value mismatch,0,0,,,,28,22–28 Dec
+Detail,Dispatch,2025-12-01,D01,,,,,,,,,,Late arrival,,,D01-107,128 min > 120,01  ·  D01-107,01,01–07 Dec
+Detail,Dispatch,2025-12-01,D01,,,,,,,,,,Replay,,,D01-004.2,Extra receipt,01  ·  D01-004.2,01,01–07 Dec
+Detail,Dispatch,2025-12-02,D02,,,,,,,,,,Late arrival,,,D02-107,128 min > 120,02  ·  D02-107,02,01–07 Dec
+Detail,Dispatch,2025-12-02,D02,,,,,,,,,,Replay,,,D02-004.2,Extra receipt,02  ·  D02-004.2,02,01–07 Dec
+Detail,Dispatch,2025-12-03,D03,,,,,,,,,,Late arrival,,,D03-107,128 min > 120,03  ·  D03-107,03,01–07 Dec
+Detail,Dispatch,2025-12-03,D03,,,,,,,,,,Replay,,,D03-004.2,Extra receipt,03  ·  D03-004.2,03,01–07 Dec
+Detail,Dispatch,2025-12-04,D04,,,,,,,,,,Late arrival,,,D04-107,128 min > 120,04  ·  D04-107,04,01–07 Dec
+Detail,Dispatch,2025-12-04,D04,,,,,,,,,,Replay,,,D04-004.2,Extra receipt,04  ·  D04-004.2,04,01–07 Dec
+Detail,Dispatch,2025-12-05,D05,,,,,,,,,,Late arrival,,,D05-107,128 min > 120,05  ·  D05-107,05,01–07 Dec
+Detail,Dispatch,2025-12-05,D05,,,,,,,,,,Replay,,,D05-004.2,Extra receipt,05  ·  D05-004.2,05,01–07 Dec
+Detail,Dispatch,2025-12-06,D06,,,,,,,,,,Late arrival,,,D06-107,128 min > 120,06  ·  D06-107,06,01–07 Dec
+Detail,Dispatch,2025-12-06,D06,,,,,,,,,,Replay,,,D06-004.2,Extra receipt,06  ·  D06-004.2,06,01–07 Dec
+Detail,Dispatch,2025-12-07,D07,,,,,,,,,,Late arrival,,,D07-107,128 min > 120,07  ·  D07-107,07,01–07 Dec
+Detail,Dispatch,2025-12-07,D07,,,,,,,,,,Replay,,,D07-004.2,Extra receipt,07  ·  D07-004.2,07,01–07 Dec
+Detail,Dispatch,2025-12-08,D08,,,,,,,,,,Late arrival,,,D08-107,128 min > 120,08  ·  D08-107,08,08–14 Dec
+Detail,Dispatch,2025-12-08,D08,,,,,,,,,,Replay,,,D08-004.2,Extra receipt,08  ·  D08-004.2,08,08–14 Dec
+Detail,Dispatch,2025-12-09,D09,,,,,,,,,,Late arrival,,,D09-107,128 min > 120,09  ·  D09-107,09,08–14 Dec
+Detail,Dispatch,2025-12-09,D09,,,,,,,,,,Replay,,,D09-004.2,Extra receipt,09  ·  D09-004.2,09,08–14 Dec
+Detail,Dispatch,2025-12-10,D10,,,,,,,,,,Late arrival,,,D10-107,128 min > 120,10  ·  D10-107,10,08–14 Dec
+Detail,Dispatch,2025-12-10,D10,,,,,,,,,,Replay,,,D10-004.2,Extra receipt,10  ·  D10-004.2,10,08–14 Dec
+Detail,Dispatch,2025-12-11,D11,,,,,,,,,,Late arrival,,,D11-107,128 min > 120,11  ·  D11-107,11,08–14 Dec
+Detail,Dispatch,2025-12-11,D11,,,,,,,,,,Replay,,,D11-004.2,Extra receipt,11  ·  D11-004.2,11,08–14 Dec
+Detail,Dispatch,2025-12-12,D12,,,,,,,,,,Late arrival,,,D12-107,128 min > 120,12  ·  D12-107,12,08–14 Dec
+Detail,Dispatch,2025-12-12,D12,,,,,,,,,,Replay,,,D12-004.2,Extra receipt,12  ·  D12-004.2,12,08–14 Dec
+Detail,Dispatch,2025-12-13,D13,,,,,,,,,,Late arrival,,,D13-107,128 min > 120,13  ·  D13-107,13,08–14 Dec
+Detail,Dispatch,2025-12-13,D13,,,,,,,,,,Replay,,,D13-004.2,Extra receipt,13  ·  D13-004.2,13,08–14 Dec
+Detail,Dispatch,2025-12-14,D14,,,,,,,,,,Late arrival,,,D14-107,128 min > 120,14  ·  D14-107,14,08–14 Dec
+Detail,Dispatch,2025-12-14,D14,,,,,,,,,,Replay,,,D14-004.2,Extra receipt,14  ·  D14-004.2,14,08–14 Dec
+Detail,Dispatch,2025-12-15,D15,,,,,,,,,,Late arrival,,,D15-107,128 min > 120,15  ·  D15-107,15,15–21 Dec
+Detail,Dispatch,2025-12-15,D15,,,,,,,,,,Replay,,,D15-004.2,Extra receipt,15  ·  D15-004.2,15,15–21 Dec
+Detail,Dispatch,2025-12-16,D16,,,,,,,,,,Late arrival,,,D16-107,128 min > 120,16  ·  D16-107,16,15–21 Dec
+Detail,Dispatch,2025-12-16,D16,,,,,,,,,,Replay,,,D16-004.2,Extra receipt,16  ·  D16-004.2,16,15–21 Dec
+Detail,Dispatch,2025-12-17,D17,,,,,,,,,,Late arrival,,,D17-107,128 min > 120,17  ·  D17-107,17,15–21 Dec
+Detail,Dispatch,2025-12-17,D17,,,,,,,,,,Replay,,,D17-004.2,Extra receipt,17  ·  D17-004.2,17,15–21 Dec
+Detail,Dispatch,2025-12-18,D18,,,,,,,,,,Late arrival,,,D18-107,128 min > 120,18  ·  D18-107,18,15–21 Dec
+Detail,Dispatch,2025-12-18,D18,,,,,,,,,,Replay,,,D18-004.2,Extra receipt,18  ·  D18-004.2,18,15–21 Dec
+Detail,Dispatch,2025-12-19,D19,,,,,,,,,,Late arrival,,,D19-107,128 min > 120,19  ·  D19-107,19,15–21 Dec
+Detail,Dispatch,2025-12-19,D19,,,,,,,,,,Replay,,,D19-004.2,Extra receipt,19  ·  D19-004.2,19,15–21 Dec
+Detail,Dispatch,2025-12-20,D20,,,,,,,,,,Late arrival,,,D20-107,128 min > 120,20  ·  D20-107,20,15–21 Dec
+Detail,Dispatch,2025-12-20,D20,,,,,,,,,,Replay,,,D20-004.2,Extra receipt,20  ·  D20-004.2,20,15–21 Dec
+Detail,Dispatch,2025-12-21,D21,,,,,,,,,,Late arrival,,,D21-107,128 min > 120,21  ·  D21-107,21,15–21 Dec
+Detail,Dispatch,2025-12-21,D21,,,,,,,,,,Missing,,,D21-029,275.60 → —,21  ·  D21-029,21,15–21 Dec
+Detail,Dispatch,2025-12-21,D21,,,,,,,,,,Null amount,,,D21-029,Quarantined,21  ·  D21-029,21,15–21 Dec
+Detail,Dispatch,2025-12-21,D21,,,,,,,,,,Replay,,,D21-004.2,Extra receipt,21  ·  D21-004.2,21,15–21 Dec
+Detail,Dispatch,2025-12-22,D22,,,,,,,,,,Late arrival,,,D22-107,128 min > 120,22  ·  D22-107,22,22–28 Dec
+Detail,Dispatch,2025-12-22,D22,,,,,,,,,,Replay,,,D22-004.2,Extra receipt,22  ·  D22-004.2,22,22–28 Dec
+Detail,Dispatch,2025-12-23,D23,,,,,,,,,,Late arrival,,,D23-107,128 min > 120,23  ·  D23-107,23,22–28 Dec
+Detail,Dispatch,2025-12-23,D23,,,,,,,,,,Replay,,,D23-004.2,Extra receipt,23  ·  D23-004.2,23,22–28 Dec
+Detail,Dispatch,2025-12-24,D24,,,,,,,,,,Late arrival,,,D24-107,128 min > 120,24  ·  D24-107,24,22–28 Dec
+Detail,Dispatch,2025-12-24,D24,,,,,,,,,,Replay,,,D24-004.2,Extra receipt,24  ·  D24-004.2,24,22–28 Dec
+Detail,Dispatch,2025-12-25,D25,,,,,,,,,,Late arrival,,,D25-107,128 min > 120,25  ·  D25-107,25,22–28 Dec
+Detail,Dispatch,2025-12-25,D25,,,,,,,,,,Replay,,,D25-004.2,Extra receipt,25  ·  D25-004.2,25,22–28 Dec
+Detail,Dispatch,2025-12-26,D26,,,,,,,,,,Late arrival,,,D26-107,128 min > 120,26  ·  D26-107,26,22–28 Dec
+Detail,Dispatch,2025-12-26,D26,,,,,,,,,,Replay,,,D26-004.2,Extra receipt,26  ·  D26-004.2,26,22–28 Dec
+Detail,Dispatch,2025-12-27,D27,,,,,,,,,,Late arrival,,,D27-107,128 min > 120,27  ·  D27-107,27,22–28 Dec
+Detail,Dispatch,2025-12-27,D27,,,,,,,,,,Replay,,,D27-004.2,Extra receipt,27  ·  D27-004.2,27,22–28 Dec
+Detail,Dispatch,2025-12-28,D28,,,,,,,,,,Late arrival,,,D28-107,128 min > 120,28  ·  D28-107,28,22–28 Dec
+Detail,Dispatch,2025-12-28,D28,,,,,,,,,,Replay,,,D28-004.2,Extra receipt,28  ·  D28-004.2,28,22–28 Dec
+Detail,Orders,2025-12-01,O01,,,,,,,,,,Late arrival,,,O01-107,128 min > 120,01  ·  O01-107,01,01–07 Dec
+Detail,Orders,2025-12-02,O02,,,,,,,,,,Late arrival,,,O02-107,128 min > 120,02  ·  O02-107,02,01–07 Dec
+Detail,Orders,2025-12-03,O03,,,,,,,,,,Late arrival,,,O03-107,128 min > 120,03  ·  O03-107,03,01–07 Dec
+Detail,Orders,2025-12-04,O04,,,,,,,,,,Late arrival,,,O04-107,128 min > 120,04  ·  O04-107,04,01–07 Dec
+Detail,Orders,2025-12-04,O04,,,,,,,,,,Late arrival,,,O04-214,128 min > 120,04  ·  O04-214,04,01–07 Dec
+Detail,Orders,2025-12-05,O05,,,,,,,,,,Late arrival,,,O05-107,128 min > 120,05  ·  O05-107,05,01–07 Dec
+Detail,Orders,2025-12-05,O05,,,,,,,,,,Late arrival,,,O05-214,128 min > 120,05  ·  O05-214,05,01–07 Dec
+Detail,Orders,2025-12-06,O06,,,,,,,,,,Late arrival,,,O06-107,128 min > 120,06  ·  O06-107,06,01–07 Dec
+Detail,Orders,2025-12-06,O06,,,,,,,,,,Late arrival,,,O06-214,128 min > 120,06  ·  O06-214,06,01–07 Dec
+Detail,Orders,2025-12-07,O07,,,,,,,,,,Late arrival,,,O07-107,128 min > 120,07  ·  O07-107,07,01–07 Dec
+Detail,Orders,2025-12-07,O07,,,,,,,,,,Late arrival,,,O07-214,128 min > 120,07  ·  O07-214,07,01–07 Dec
+Detail,Orders,2025-12-08,O08,,,,,,,,,,Late arrival,,,O08-107,128 min > 120,08  ·  O08-107,08,08–14 Dec
+Detail,Orders,2025-12-08,O08,,,,,,,,,,Late arrival,,,O08-214,128 min > 120,08  ·  O08-214,08,08–14 Dec
+Detail,Orders,2025-12-09,O09,,,,,,,,,,Late arrival,,,O09-107,128 min > 120,09  ·  O09-107,09,08–14 Dec
+Detail,Orders,2025-12-09,O09,,,,,,,,,,Late arrival,,,O09-214,128 min > 120,09  ·  O09-214,09,08–14 Dec
+Detail,Orders,2025-12-10,O10,,,,,,,,,,Late arrival,,,O10-107,128 min > 120,10  ·  O10-107,10,08–14 Dec
+Detail,Orders,2025-12-10,O10,,,,,,,,,,Late arrival,,,O10-214,128 min > 120,10  ·  O10-214,10,08–14 Dec
+Detail,Orders,2025-12-11,O11,,,,,,,,,,Late arrival,,,O11-107,128 min > 120,11  ·  O11-107,11,08–14 Dec
+Detail,Orders,2025-12-11,O11,,,,,,,,,,Late arrival,,,O11-214,128 min > 120,11  ·  O11-214,11,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Late arrival,,,O12-107,128 min > 120,12  ·  O12-107,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Late arrival,,,O12-214,128 min > 120,12  ·  O12-214,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Missing,,,O12-001,62.93 → —,12  ·  O12-001,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Missing,,,O12-002,80.04 → —,12  ·  O12-002,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Missing,,,O12-003,97.15 → —,12  ·  O12-003,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Missing,,,O12-004,114.26 → —,12  ·  O12-004,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Missing,,,O12-005,131.37 → —,12  ·  O12-005,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-001.2,Extra receipt,12  ·  O12-001.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-002.2,Extra receipt,12  ·  O12-002.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-003.2,Extra receipt,12  ·  O12-003.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-004.2,Extra receipt,12  ·  O12-004.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-005.2,Extra receipt,12  ·  O12-005.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-006.2,Extra receipt,12  ·  O12-006.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-007.2,Extra receipt,12  ·  O12-007.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-008.2,Extra receipt,12  ·  O12-008.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-009.2,Extra receipt,12  ·  O12-009.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-010.2,Extra receipt,12  ·  O12-010.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-011.2,Extra receipt,12  ·  O12-011.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-012.2,Extra receipt,12  ·  O12-012.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-013.2,Extra receipt,12  ·  O12-013.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-014.2,Extra receipt,12  ·  O12-014.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-015.2,Extra receipt,12  ·  O12-015.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-016.2,Extra receipt,12  ·  O12-016.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-017.2,Extra receipt,12  ·  O12-017.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-018.2,Extra receipt,12  ·  O12-018.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-019.2,Extra receipt,12  ·  O12-019.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-020.2,Extra receipt,12  ·  O12-020.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-021.2,Extra receipt,12  ·  O12-021.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-022.2,Extra receipt,12  ·  O12-022.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-023.2,Extra receipt,12  ·  O12-023.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-024.2,Extra receipt,12  ·  O12-024.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-025.2,Extra receipt,12  ·  O12-025.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-026.2,Extra receipt,12  ·  O12-026.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-027.2,Extra receipt,12  ·  O12-027.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-028.2,Extra receipt,12  ·  O12-028.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-029.2,Extra receipt,12  ·  O12-029.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-030.2,Extra receipt,12  ·  O12-030.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-031.2,Extra receipt,12  ·  O12-031.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-032.2,Extra receipt,12  ·  O12-032.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-033.2,Extra receipt,12  ·  O12-033.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-034.2,Extra receipt,12  ·  O12-034.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-035.2,Extra receipt,12  ·  O12-035.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-036.2,Extra receipt,12  ·  O12-036.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-037.2,Extra receipt,12  ·  O12-037.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-038.2,Extra receipt,12  ·  O12-038.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-039.2,Extra receipt,12  ·  O12-039.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Replay,,,O12-040.2,Extra receipt,12  ·  O12-040.2,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,,,X12-001,— → 62.93,12  ·  X12-001,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,,,X12-002,— → 80.04,12  ·  X12-002,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,,,X12-003,— → 97.15,12  ·  X12-003,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,,,X12-004,— → 114.26,12  ·  X12-004,12,08–14 Dec
+Detail,Orders,2025-12-12,O12,,,,,,,,,,Unexpected,,,X12-005,— → 131.37,12  ·  X12-005,12,08–14 Dec
+Detail,Orders,2025-12-13,O13,,,,,,,,,,Late arrival,,,O13-107,128 min > 120,13  ·  O13-107,13,08–14 Dec
+Detail,Orders,2025-12-14,O14,,,,,,,,,,Late arrival,,,O14-107,128 min > 120,14  ·  O14-107,14,08–14 Dec
+Detail,Orders,2025-12-15,O15,,,,,,,,,,Late arrival,,,O15-107,128 min > 120,15  ·  O15-107,15,15–21 Dec
+Detail,Orders,2025-12-16,O16,,,,,,,,,,Late arrival,,,O16-107,128 min > 120,16  ·  O16-107,16,15–21 Dec
+Detail,Orders,2025-12-17,O17,,,,,,,,,,Late arrival,,,O17-107,128 min > 120,17  ·  O17-107,17,15–21 Dec
+Detail,Orders,2025-12-17,O17,,,,,,,,,,Late arrival,,,O17-214,128 min > 120,17  ·  O17-214,17,15–21 Dec
+Detail,Orders,2025-12-18,O18,,,,,,,,,,Late arrival,,,O18-107,128 min > 120,18  ·  O18-107,18,15–21 Dec
+Detail,Orders,2025-12-18,O18,,,,,,,,,,Late arrival,,,O18-214,128 min > 120,18  ·  O18-214,18,15–21 Dec
+Detail,Orders,2025-12-19,O19,,,,,,,,,,Late arrival,,,O19-107,128 min > 120,19  ·  O19-107,19,15–21 Dec
+Detail,Orders,2025-12-19,O19,,,,,,,,,,Late arrival,,,O19-214,128 min > 120,19  ·  O19-214,19,15–21 Dec
+Detail,Orders,2025-12-20,O20,,,,,,,,,,Late arrival,,,O20-107,128 min > 120,20  ·  O20-107,20,15–21 Dec
+Detail,Orders,2025-12-20,O20,,,,,,,,,,Late arrival,,,O20-214,128 min > 120,20  ·  O20-214,20,15–21 Dec
+Detail,Orders,2025-12-21,O21,,,,,,,,,,Late arrival,,,O21-107,128 min > 120,21  ·  O21-107,21,15–21 Dec
+Detail,Orders,2025-12-21,O21,,,,,,,,,,Late arrival,,,O21-214,128 min > 120,21  ·  O21-214,21,15–21 Dec
+Detail,Orders,2025-12-22,O22,,,,,,,,,,Late arrival,,,O22-107,128 min > 120,22  ·  O22-107,22,22–28 Dec
+Detail,Orders,2025-12-22,O22,,,,,,,,,,Late arrival,,,O22-214,128 min > 120,22  ·  O22-214,22,22–28 Dec
+Detail,Orders,2025-12-23,O23,,,,,,,,,,Late arrival,,,O23-107,128 min > 120,23  ·  O23-107,23,22–28 Dec
+Detail,Orders,2025-12-23,O23,,,,,,,,,,Late arrival,,,O23-214,128 min > 120,23  ·  O23-214,23,22–28 Dec
+Detail,Orders,2025-12-24,O24,,,,,,,,,,Late arrival,,,O24-107,128 min > 120,24  ·  O24-107,24,22–28 Dec
+Detail,Orders,2025-12-24,O24,,,,,,,,,,Late arrival,,,O24-214,128 min > 120,24  ·  O24-214,24,22–28 Dec
+Detail,Orders,2025-12-25,O25,,,,,,,,,,Late arrival,,,O25-107,128 min > 120,25  ·  O25-107,25,22–28 Dec
+Detail,Orders,2025-12-25,O25,,,,,,,,,,Late arrival,,,O25-214,128 min > 120,25  ·  O25-214,25,22–28 Dec
+Detail,Orders,2025-12-26,O26,,,,,,,,,,Late arrival,,,O26-107,128 min > 120,26  ·  O26-107,26,22–28 Dec
+Detail,Orders,2025-12-27,O27,,,,,,,,,,Late arrival,,,O27-107,128 min > 120,27  ·  O27-107,27,22–28 Dec
+Detail,Orders,2025-12-28,O28,,,,,,,,,,Late arrival,,,O28-107,128 min > 120,28  ·  O28-107,28,22–28 Dec
+Detail,Payments,2025-12-01,P01,,,,,,,,,,Late arrival,,,P01-107,128 min > 120,01  ·  P01-107,01,01–07 Dec
+Detail,Payments,2025-12-02,P02,,,,,,,,,,Late arrival,,,P02-107,128 min > 120,02  ·  P02-107,02,01–07 Dec
+Detail,Payments,2025-12-03,P03,,,,,,,,,,Late arrival,,,P03-107,128 min > 120,03  ·  P03-107,03,01–07 Dec
+Detail,Payments,2025-12-04,P04,,,,,,,,,,Late arrival,,,P04-107,128 min > 120,04  ·  P04-107,04,01–07 Dec
+Detail,Payments,2025-12-05,P05,,,,,,,,,,Freshness,,,P05,36 min > 30,05  ·  P05,05,01–07 Dec
+Detail,Payments,2025-12-05,P05,,,,,,,,,,Late arrival,,,P05-107,128 min > 120,05  ·  P05-107,05,01–07 Dec
+Detail,Payments,2025-12-05,P05,,,,,,,,,,Missing,,,P05-029,215.92 → —,05  ·  P05-029,05,01–07 Dec
+Detail,Payments,2025-12-05,P05,,,,,,,,,,Null amount,,,P05-029,Quarantined,05  ·  P05-029,05,01–07 Dec
+Detail,Payments,2025-12-06,P06,,,,,,,,,,Late arrival,,,P06-107,128 min > 120,06  ·  P06-107,06,01–07 Dec
+Detail,Payments,2025-12-07,P07,,,,,,,,,,Late arrival,,,P07-107,128 min > 120,07  ·  P07-107,07,01–07 Dec
+Detail,Payments,2025-12-08,P08,,,,,,,,,,Late arrival,,,P08-107,128 min > 120,08  ·  P08-107,08,08–14 Dec
+Detail,Payments,2025-12-09,P09,,,,,,,,,,Late arrival,,,P09-107,128 min > 120,09  ·  P09-107,09,08–14 Dec
+Detail,Payments,2025-12-10,P10,,,,,,,,,,Late arrival,,,P10-107,128 min > 120,10  ·  P10-107,10,08–14 Dec
+Detail,Payments,2025-12-11,P11,,,,,,,,,,Late arrival,,,P11-107,128 min > 120,11  ·  P11-107,11,08–14 Dec
+Detail,Payments,2025-12-12,P12,,,,,,,,,,Late arrival,,,P12-107,128 min > 120,12  ·  P12-107,12,08–14 Dec
+Detail,Payments,2025-12-13,P13,,,,,,,,,,Late arrival,,,P13-107,128 min > 120,13  ·  P13-107,13,08–14 Dec
+Detail,Payments,2025-12-14,P14,,,,,,,,,,Late arrival,,,P14-107,128 min > 120,14  ·  P14-107,14,08–14 Dec
+Detail,Payments,2025-12-15,P15,,,,,,,,,,Late arrival,,,P15-107,128 min > 120,15  ·  P15-107,15,15–21 Dec
+Detail,Payments,2025-12-16,P16,,,,,,,,,,Late arrival,,,P16-107,128 min > 120,16  ·  P16-107,16,15–21 Dec
+Detail,Payments,2025-12-17,P17,,,,,,,,,,Late arrival,,,P17-107,128 min > 120,17  ·  P17-107,17,15–21 Dec
+Detail,Payments,2025-12-18,P18,,,,,,,,,,Late arrival,,,P18-107,128 min > 120,18  ·  P18-107,18,15–21 Dec
+Detail,Payments,2025-12-19,P19,,,,,,,,,,Late arrival,,,P19-107,128 min > 120,19  ·  P19-107,19,15–21 Dec
+Detail,Payments,2025-12-20,P20,,,,,,,,,,Freshness,,,P20,36 min > 30,20  ·  P20,20,15–21 Dec
+Detail,Payments,2025-12-20,P20,,,,,,,,,,Late arrival,,,P20-107,128 min > 120,20  ·  P20-107,20,15–21 Dec
+Detail,Payments,2025-12-20,P20,,,,,,,,,,Missing,,,P20-029,271.87 → —,20  ·  P20-029,20,15–21 Dec
+Detail,Payments,2025-12-20,P20,,,,,,,,,,Null amount,,,P20-029,Quarantined,20  ·  P20-029,20,15–21 Dec
+Detail,Payments,2025-12-20,P20,,,,,,,,,,Value mismatch,,,P20-007,195.45 → 200.45,20  ·  P20-007,20,15–21 Dec
+Detail,Payments,2025-12-21,P21,,,,,,,,,,Late arrival,,,P21-107,128 min > 120,21  ·  P21-107,21,15–21 Dec
+Detail,Payments,2025-12-22,P22,,,,,,,,,,Late arrival,,,P22-107,128 min > 120,22  ·  P22-107,22,22–28 Dec
+Detail,Payments,2025-12-23,P23,,,,,,,,,,Late arrival,,,P23-107,128 min > 120,23  ·  P23-107,23,22–28 Dec
+Detail,Payments,2025-12-24,P24,,,,,,,,,,Late arrival,,,P24-107,128 min > 120,24  ·  P24-107,24,22–28 Dec
+Detail,Payments,2025-12-25,P25,,,,,,,,,,Late arrival,,,P25-107,128 min > 120,25  ·  P25-107,25,22–28 Dec
+Detail,Payments,2025-12-26,P26,,,,,,,,,,Late arrival,,,P26-107,128 min > 120,26  ·  P26-107,26,22–28 Dec
+Detail,Payments,2025-12-27,P27,,,,,,,,,,Late arrival,,,P27-107,128 min > 120,27  ·  P27-107,27,22–28 Dec
+Detail,Payments,2025-12-28,P28,,,,,,,,,,Late arrival,,,P28-107,128 min > 120,28  ·  P28-107,28,22–28 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-009,162 min > 120,10  ·  R10-009,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-018,162 min > 120,10  ·  R10-018,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-027,162 min > 120,10  ·  R10-027,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-036,162 min > 120,10  ·  R10-036,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-045,162 min > 120,10  ·  R10-045,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-054,162 min > 120,10  ·  R10-054,10,08–14 Dec
+Detail,Refunds,2025-12-10,R10,,,,,,,,,,Late arrival,,,R10-063,162 min > 120,10  ·  R10-063,10,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-009,162 min > 120,11  ·  R11-009,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-018,162 min > 120,11  ·  R11-018,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-027,162 min > 120,11  ·  R11-027,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-036,162 min > 120,11  ·  R11-036,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-045,162 min > 120,11  ·  R11-045,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-054,162 min > 120,11  ·  R11-054,11,08–14 Dec
+Detail,Refunds,2025-12-11,R11,,,,,,,,,,Late arrival,,,R11-063,162 min > 120,11  ·  R11-063,11,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-009,162 min > 120,12  ·  R12-009,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-018,162 min > 120,12  ·  R12-018,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-027,162 min > 120,12  ·  R12-027,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-036,162 min > 120,12  ·  R12-036,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-045,162 min > 120,12  ·  R12-045,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-054,162 min > 120,12  ·  R12-054,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-063,162 min > 120,12  ·  R12-063,12,08–14 Dec
+Detail,Refunds,2025-12-12,R12,,,,,,,,,,Late arrival,,,R12-072,162 min > 120,12  ·  R12-072,12,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-009,162 min > 120,13  ·  R13-009,13,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-018,162 min > 120,13  ·  R13-018,13,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-027,162 min > 120,13  ·  R13-027,13,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-036,162 min > 120,13  ·  R13-036,13,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-045,162 min > 120,13  ·  R13-045,13,08–14 Dec
+Detail,Refunds,2025-12-13,R13,,,,,,,,,,Late arrival,,,R13-054,162 min > 120,13  ·  R13-054,13,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-009,162 min > 120,14  ·  R14-009,14,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-018,162 min > 120,14  ·  R14-018,14,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-027,162 min > 120,14  ·  R14-027,14,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-036,162 min > 120,14  ·  R14-036,14,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-045,162 min > 120,14  ·  R14-045,14,08–14 Dec
+Detail,Refunds,2025-12-14,R14,,,,,,,,,,Late arrival,,,R14-054,162 min > 120,14  ·  R14-054,14,08–14 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Freshness,,,R15,91 min > 60,15  ·  R15,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-009,162 min > 120,15  ·  R15-009,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-018,162 min > 120,15  ·  R15-018,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-027,162 min > 120,15  ·  R15-027,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-036,162 min > 120,15  ·  R15-036,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-045,162 min > 120,15  ·  R15-045,15,15–21 Dec
+Detail,Refunds,2025-12-15,R15,,,,,,,,,,Late arrival,,,R15-054,162 min > 120,15  ·  R15-054,15,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Freshness,,,R16,84 min > 60,16  ·  R16,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-009,162 min > 120,16  ·  R16-009,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-018,162 min > 120,16  ·  R16-018,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-027,162 min > 120,16  ·  R16-027,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-036,162 min > 120,16  ·  R16-036,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-045,162 min > 120,16  ·  R16-045,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-054,162 min > 120,16  ·  R16-054,16,15–21 Dec
+Detail,Refunds,2025-12-16,R16,,,,,,,,,,Late arrival,,,R16-063,162 min > 120,16  ·  R16-063,16,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Freshness,,,R17,92 min > 60,17  ·  R17,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-009,162 min > 120,17  ·  R17-009,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-018,162 min > 120,17  ·  R17-018,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-027,162 min > 120,17  ·  R17-027,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-036,162 min > 120,17  ·  R17-036,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-045,162 min > 120,17  ·  R17-045,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-054,162 min > 120,17  ·  R17-054,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Late arrival,,,R17-063,162 min > 120,17  ·  R17-063,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Missing,,,R17-001,81.59 → —,17  ·  R17-001,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Missing,,,R17-002,98.70 → —,17  ·  R17-002,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Missing,,,R17-003,115.81 → —,17  ·  R17-003,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Missing,,,R17-004,132.92 → —,17  ·  R17-004,17,15–21 Dec
+Detail,Refunds,2025-12-17,R17,,,,,,,,,,Missing,,,R17-005,150.03 → —,17  ·  R17-005,17,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Freshness,,,R18,85 min > 60,18  ·  R18,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-009,162 min > 120,18  ·  R18-009,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-018,162 min > 120,18  ·  R18-018,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-027,162 min > 120,18  ·  R18-027,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-036,162 min > 120,18  ·  R18-036,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-045,162 min > 120,18  ·  R18-045,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-054,162 min > 120,18  ·  R18-054,18,15–21 Dec
+Detail,Refunds,2025-12-18,R18,,,,,,,,,,Late arrival,,,R18-063,162 min > 120,18  ·  R18-063,18,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Freshness,,,R19,93 min > 60,19  ·  R19,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-009,162 min > 120,19  ·  R19-009,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-018,162 min > 120,19  ·  R19-018,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-027,162 min > 120,19  ·  R19-027,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-036,162 min > 120,19  ·  R19-036,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-045,162 min > 120,19  ·  R19-045,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-054,162 min > 120,19  ·  R19-054,19,15–21 Dec
+Detail,Refunds,2025-12-19,R19,,,,,,,,,,Late arrival,,,R19-063,162 min > 120,19  ·  R19-063,19,15–21 Dec
+Run,Dispatch,2025-12-01,D01,1,-6,2,1,1,161,161,0,0.0,,,,,,,01,01–07 Dec
+Run,Dispatch,2025-12-02,D02,1,-13,2,1,1,162,162,0,0.0,,,,,,,02,01–07 Dec
+Run,Dispatch,2025-12-03,D03,1,-20,2,1,1,163,163,0,0.0,,,,,,,03,01–07 Dec
+Run,Dispatch,2025-12-04,D04,1,-12,2,1,1,164,164,0,0.0,,,,,,,04,01–07 Dec
+Run,Dispatch,2025-12-05,D05,1,-19,2,1,1,165,165,0,0.0,,,,,,,05,01–07 Dec
+Run,Dispatch,2025-12-06,D06,1,-11,2,1,1,166,166,0,0.0,,,,,,,06,01–07 Dec
+Run,Dispatch,2025-12-07,D07,1,-18,2,1,1,167,167,0,0.0,,,,,,,07,01–07 Dec
+Run,Dispatch,2025-12-08,D08,1,-10,2,1,1,168,168,0,0.0,,,,,,,08,08–14 Dec
+Run,Dispatch,2025-12-09,D09,1,-17,2,1,1,169,169,0,0.0,,,,,,,09,08–14 Dec
+Run,Dispatch,2025-12-10,D10,1,-9,2,1,1,170,170,0,0.0,,,,,,,10,08–14 Dec
+Run,Dispatch,2025-12-11,D11,1,-16,2,1,1,171,171,0,0.0,,,,,,,11,08–14 Dec
+Run,Dispatch,2025-12-12,D12,1,-8,2,1,1,172,172,0,0.0,,,,,,,12,08–14 Dec
+Run,Dispatch,2025-12-13,D13,1,-15,2,1,1,160,160,0,0.0,,,,,,,13,08–14 Dec
+Run,Dispatch,2025-12-14,D14,1,-7,2,1,1,161,161,0,0.0,,,,,,,14,08–14 Dec
+Run,Dispatch,2025-12-15,D15,1,-14,2,1,1,162,162,0,0.0,,,,,,,15,15–21 Dec
+Run,Dispatch,2025-12-16,D16,1,-6,2,1,1,163,163,0,0.0,,,,,,,16,15–21 Dec
+Run,Dispatch,2025-12-17,D17,1,-13,2,1,1,164,164,0,0.0,,,,,,,17,15–21 Dec
+Run,Dispatch,2025-12-18,D18,1,-20,2,1,1,165,165,0,0.0,,,,,,,18,15–21 Dec
+Run,Dispatch,2025-12-19,D19,1,-12,2,1,1,166,166,0,0.0,,,,,,,19,15–21 Dec
+Run,Dispatch,2025-12-20,D20,1,-19,2,1,1,167,167,0,0.0,,,,,,,20,15–21 Dec
+Run,Dispatch,2025-12-21,D21,1,-11,4,1,1,168,167,1,-275.6,,,,,,,21,15–21 Dec
+Run,Dispatch,2025-12-22,D22,1,-18,2,1,1,169,169,0,0.0,,,,,,,22,22–28 Dec
+Run,Dispatch,2025-12-23,D23,1,-10,2,1,1,170,170,0,0.0,,,,,,,23,22–28 Dec
+Run,Dispatch,2025-12-24,D24,1,-17,2,1,1,171,171,0,0.0,,,,,,,24,22–28 Dec
+Run,Dispatch,2025-12-25,D25,1,-9,2,1,1,172,172,0,0.0,,,,,,,25,22–28 Dec
+Run,Dispatch,2025-12-26,D26,1,-16,2,1,1,160,160,0,0.0,,,,,,,26,22–28 Dec
+Run,Dispatch,2025-12-27,D27,1,-8,2,1,1,161,161,0,0.0,,,,,,,27,22–28 Dec
+Run,Dispatch,2025-12-28,D28,1,-15,2,1,1,162,162,0,0.0,,,,,,,28,22–28 Dec
+Run,Orders,2025-12-01,O01,1,-19,1,0,1,211,211,0,0.0,,,,,,,01,01–07 Dec
+Run,Orders,2025-12-02,O02,1,-11,1,0,1,212,212,0,0.0,,,,,,,02,01–07 Dec
+Run,Orders,2025-12-03,O03,1,-18,1,0,1,213,213,0,0.0,,,,,,,03,01–07 Dec
+Run,Orders,2025-12-04,O04,1,-10,1,0,2,214,214,0,0.0,,,,,,,04,01–07 Dec
+Run,Orders,2025-12-05,O05,1,-17,1,0,2,215,215,0,0.0,,,,,,,05,01–07 Dec
+Run,Orders,2025-12-06,O06,1,-9,1,0,2,216,216,0,0.0,,,,,,,06,01–07 Dec
+Run,Orders,2025-12-07,O07,1,-16,1,0,2,217,217,0,0.0,,,,,,,07,01–07 Dec
+Run,Orders,2025-12-08,O08,1,-8,1,0,2,218,218,0,0.0,,,,,,,08,08–14 Dec
+Run,Orders,2025-12-09,O09,1,-15,1,0,2,219,219,0,0.0,,,,,,,09,08–14 Dec
+Run,Orders,2025-12-10,O10,1,-7,1,0,2,220,220,0,0.0,,,,,,,10,08–14 Dec
+Run,Orders,2025-12-11,O11,1,-14,1,0,2,221,221,0,0.0,,,,,,,11,08–14 Dec
+Run,Orders,2025-12-12,O12,1,-6,4,40,2,222,222,10,0.0,,,,,,,12,08–14 Dec
+Run,Orders,2025-12-13,O13,1,-13,1,0,1,210,210,0,0.0,,,,,,,13,08–14 Dec
+Run,Orders,2025-12-14,O14,1,-20,1,0,1,211,211,0,0.0,,,,,,,14,08–14 Dec
+Run,Orders,2025-12-15,O15,1,-12,1,0,1,212,212,0,0.0,,,,,,,15,15–21 Dec
+Run,Orders,2025-12-16,O16,1,-19,1,0,1,213,213,0,0.0,,,,,,,16,15–21 Dec
+Run,Orders,2025-12-17,O17,1,-11,1,0,2,214,214,0,0.0,,,,,,,17,15–21 Dec
+Run,Orders,2025-12-18,O18,1,-18,1,0,2,215,215,0,0.0,,,,,,,18,15–21 Dec
+Run,Orders,2025-12-19,O19,1,-10,1,0,2,216,216,0,0.0,,,,,,,19,15–21 Dec
+Run,Orders,2025-12-20,O20,1,-17,1,0,2,217,217,0,0.0,,,,,,,20,15–21 Dec
+Run,Orders,2025-12-21,O21,1,-9,1,0,2,218,218,0,0.0,,,,,,,21,15–21 Dec
+Run,Orders,2025-12-22,O22,1,-16,1,0,2,219,219,0,0.0,,,,,,,22,22–28 Dec
+Run,Orders,2025-12-23,O23,1,-8,1,0,2,220,220,0,0.0,,,,,,,23,22–28 Dec
+Run,Orders,2025-12-24,O24,1,-15,1,0,2,221,221,0,0.0,,,,,,,24,22–28 Dec
+Run,Orders,2025-12-25,O25,1,-7,1,0,2,222,222,0,0.0,,,,,,,25,22–28 Dec
+Run,Orders,2025-12-26,O26,1,-14,1,0,1,210,210,0,0.0,,,,,,,26,22–28 Dec
+Run,Orders,2025-12-27,O27,1,-6,1,0,1,211,211,0,0.0,,,,,,,27,22–28 Dec
+Run,Orders,2025-12-28,O28,1,-13,1,0,1,212,212,0,0.0,,,,,,,28,22–28 Dec
+Run,Payments,2025-12-01,P01,1,-6,1,0,1,201,201,0,0.0,,,,,,,01,01–07 Dec
+Run,Payments,2025-12-02,P02,1,-13,1,0,1,202,202,0,0.0,,,,,,,02,01–07 Dec
+Run,Payments,2025-12-03,P03,1,-20,1,0,1,203,203,0,0.0,,,,,,,03,01–07 Dec
+Run,Payments,2025-12-04,P04,1,-12,1,0,1,204,204,0,0.0,,,,,,,04,01–07 Dec
+Run,Payments,2025-12-05,P05,0,6,4,0,1,205,204,1,-215.92,,,,,,,05,01–07 Dec
+Run,Payments,2025-12-06,P06,1,-11,1,0,1,206,206,0,0.0,,,,,,,06,01–07 Dec
+Run,Payments,2025-12-07,P07,1,-18,1,0,1,207,207,0,0.0,,,,,,,07,01–07 Dec
+Run,Payments,2025-12-08,P08,1,-10,1,0,1,208,208,0,0.0,,,,,,,08,08–14 Dec
+Run,Payments,2025-12-09,P09,1,-17,1,0,1,209,209,0,0.0,,,,,,,09,08–14 Dec
+Run,Payments,2025-12-10,P10,1,-9,1,0,1,210,210,0,0.0,,,,,,,10,08–14 Dec
+Run,Payments,2025-12-11,P11,1,-16,1,0,1,211,211,0,0.0,,,,,,,11,08–14 Dec
+Run,Payments,2025-12-12,P12,1,-8,1,0,1,212,212,0,0.0,,,,,,,12,08–14 Dec
+Run,Payments,2025-12-13,P13,1,-15,1,0,1,200,200,0,0.0,,,,,,,13,08–14 Dec
+Run,Payments,2025-12-14,P14,1,-7,1,0,1,201,201,0,0.0,,,,,,,14,08–14 Dec
+Run,Payments,2025-12-15,P15,1,-14,1,0,1,202,202,0,0.0,,,,,,,15,15–21 Dec
+Run,Payments,2025-12-16,P16,1,-6,1,0,1,203,203,0,0.0,,,,,,,16,15–21 Dec
+Run,Payments,2025-12-17,P17,1,-13,1,0,1,204,204,0,0.0,,,,,,,17,15–21 Dec
+Run,Payments,2025-12-18,P18,1,-20,1,0,1,205,205,0,0.0,,,,,,,18,15–21 Dec
+Run,Payments,2025-12-19,P19,1,-12,1,0,1,206,206,0,0.0,,,,,,,19,15–21 Dec
+Run,Payments,2025-12-20,P20,0,6,5,0,1,207,206,2,-266.87,,,,,,,20,15–21 Dec
+Run,Payments,2025-12-21,P21,1,-11,1,0,1,208,208,0,0.0,,,,,,,21,15–21 Dec
+Run,Payments,2025-12-22,P22,1,-18,1,0,1,209,209,0,0.0,,,,,,,22,22–28 Dec
+Run,Payments,2025-12-23,P23,1,-10,1,0,1,210,210,0,0.0,,,,,,,23,22–28 Dec
+Run,Payments,2025-12-24,P24,1,-17,1,0,1,211,211,0,0.0,,,,,,,24,22–28 Dec
+Run,Payments,2025-12-25,P25,1,-9,1,0,1,212,212,0,0.0,,,,,,,25,22–28 Dec
+Run,Payments,2025-12-26,P26,1,-16,1,0,1,200,200,0,0.0,,,,,,,26,22–28 Dec
+Run,Payments,2025-12-27,P27,1,-8,1,0,1,201,201,0,0.0,,,,,,,27,22–28 Dec
+Run,Payments,2025-12-28,P28,1,-15,1,0,1,202,202,0,0.0,,,,,,,28,22–28 Dec
+Run,Refunds,2025-12-01,R01,1,-20,0,0,0,61,61,0,0.0,,,,,,,01,01–07 Dec
+Run,Refunds,2025-12-02,R02,1,-12,0,0,0,62,62,0,0.0,,,,,,,02,01–07 Dec
+Run,Refunds,2025-12-03,R03,1,-19,0,0,0,63,63,0,0.0,,,,,,,03,01–07 Dec
+Run,Refunds,2025-12-04,R04,1,-11,0,0,0,64,64,0,0.0,,,,,,,04,01–07 Dec
+Run,Refunds,2025-12-05,R05,1,-18,0,0,0,65,65,0,0.0,,,,,,,05,01–07 Dec
+Run,Refunds,2025-12-06,R06,1,-10,0,0,0,66,66,0,0.0,,,,,,,06,01–07 Dec
+Run,Refunds,2025-12-07,R07,1,-17,0,0,0,67,67,0,0.0,,,,,,,07,01–07 Dec
+Run,Refunds,2025-12-08,R08,1,-9,0,0,0,68,68,0,0.0,,,,,,,08,08–14 Dec
+Run,Refunds,2025-12-09,R09,1,-16,0,0,0,69,69,0,0.0,,,,,,,09,08–14 Dec
+Run,Refunds,2025-12-10,R10,1,-8,1,0,7,70,70,0,0.0,,,,,,,10,08–14 Dec
+Run,Refunds,2025-12-11,R11,1,-15,1,0,7,71,71,0,0.0,,,,,,,11,08–14 Dec
+Run,Refunds,2025-12-12,R12,1,-7,1,0,8,72,72,0,0.0,,,,,,,12,08–14 Dec
+Run,Refunds,2025-12-13,R13,1,-14,1,0,6,60,60,0,0.0,,,,,,,13,08–14 Dec
+Run,Refunds,2025-12-14,R14,1,-6,1,0,6,61,61,0,0.0,,,,,,,14,08–14 Dec
+Run,Refunds,2025-12-15,R15,0,31,2,0,6,62,62,0,0.0,,,,,,,15,15–21 Dec
+Run,Refunds,2025-12-16,R16,0,24,2,0,7,63,63,0,0.0,,,,,,,16,15–21 Dec
+Run,Refunds,2025-12-17,R17,0,32,3,0,7,64,59,5,-579.05,,,,,,,17,15–21 Dec
+Run,Refunds,2025-12-18,R18,0,25,2,0,7,65,65,0,0.0,,,,,,,18,15–21 Dec
+Run,Refunds,2025-12-19,R19,0,33,2,0,7,66,66,0,0.0,,,,,,,19,15–21 Dec
+Run,Refunds,2025-12-20,R20,1,-18,0,0,0,67,67,0,0.0,,,,,,,20,15–21 Dec
+Run,Refunds,2025-12-21,R21,1,-10,0,0,0,68,68,0,0.0,,,,,,,21,15–21 Dec
+Run,Refunds,2025-12-22,R22,1,-17,0,0,0,69,69,0,0.0,,,,,,,22,22–28 Dec
+Run,Refunds,2025-12-23,R23,1,-9,0,0,0,70,70,0,0.0,,,,,,,23,22–28 Dec
+Run,Refunds,2025-12-24,R24,1,-16,0,0,0,71,71,0,0.0,,,,,,,24,22–28 Dec
+Run,Refunds,2025-12-25,R25,1,-8,0,0,0,72,72,0,0.0,,,,,,,25,22–28 Dec
+Run,Refunds,2025-12-26,R26,1,-15,0,0,0,60,60,0,0.0,,,,,,,26,22–28 Dec
+Run,Refunds,2025-12-27,R27,1,-7,0,0,0,61,61,0,0.0,,,,,,,27,22–28 Dec
+Run,Refunds,2025-12-28,R28,1,-14,0,0,0,62,62,0,0.0,,,,,,,28,22–28 Dec
