@@ -1,8 +1,15 @@
 # Matthew Cicco
 
-**Senior Data Analyst | BigQuery SQL, Data Modeling, Tableau**
+**Data Analytics | BigQuery SQL | Data Modeling | Tableau | System Integrations**
 
-I build reporting datasets that teams can trace back to individual records, and I like finding out why two numbers don't match. My background is nearly seven years of delivery analytics at a national retailer.
+I enjoy solving complex data and systems problems, tracing issues across upstream and downstream processes, and figuring out why numbers don't match.
+
+In nearly seven years at a national retailer, I worked across:
+
+- **Analytics and data modeling:** SQL models, dashboards and automated reporting for a network handling 20+ million deliveries a year
+- **System integrations:** requirements, webhook data design, source validation and platform configuration
+- **Carrier management support:** performance reporting, pilot analysis, invoice audits and billing discrepancies
+- **Capacity planning:** a nationwide approach built from historical demand and market coverage data
 
 [Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
 
