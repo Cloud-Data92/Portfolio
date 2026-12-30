@@ -2,9 +2,9 @@
 
 I build reporting datasets that teams can trace back to individual records, using BigQuery SQL, Python and Tableau. My background is last-mile delivery analytics at a national retailer.
 
-[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
+[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
-[![Tableau dashboard showing e-commerce sales, orders, margin and product ranking](docs/assets/commerce-dashboard.png)](commerce-margin/)
+[![Tableau dashboard showing e-commerce sales, orders, margin and product ranking](docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
 
 | Project | Question | Built with |
 | --- | --- | --- |

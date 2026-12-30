@@ -2,7 +2,9 @@
 
 Net sales grew 14.43% from 2024 to 2025, while gross margin slipped from 45.09% to 42.04%. Marketplace brought in 67.66% of the sales gain, but its margin fell from 42.54% to 36.56% as discounts rose.
 
-![E-commerce performance dashboard in Tableau](../docs/assets/commerce-dashboard.png)
+**[Open the live dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)**
+
+[![E-commerce performance dashboard in Tableau](../docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
 
 ## How it works
 
