@@ -4,13 +4,15 @@ Net sales grew 14.43% from 2024 to 2025, while gross margin slipped from 45.09% 
 
 **[Open the live dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)**
 
-[![E-commerce performance dashboard in Tableau](../docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
+[![Each channel's sales and margin moving from 2024 to 2025, with margin change by product](../docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
+
+Click a measure to redraw both charts, or a channel to see its products.
 
 ## How it works
 
 - [`model.sql`](model.sql) turns 36,663 synthetic orders into a fact table, two dimensions and a monthly summary. It flags duplicates, missing values and receipts that don't add up.
 - [`run.py`](run.py) stops on any flagged row, then compares totals by year and channel with [`expected.json`](expected.json). It also plants a duplicate, a wrong total and a missing value to prove the checks catch them.
-- [`ecommerce-performance.twbx`](ecommerce-performance.twbx) is the packaged Tableau workbook, with its data included.
+- [`ecommerce-performance.twbx`](ecommerce-performance.twbx) is the packaged Tableau workbook, with the orders totaled by month, region, channel and product.
 
 ## Run it
 

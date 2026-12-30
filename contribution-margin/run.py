@@ -4,6 +4,7 @@ from decimal import Decimal
 from pathlib import Path
 import csv
 import hashlib
+import io
 import os
 import tempfile
 import zipfile
@@ -122,7 +123,30 @@ print("PASS  All 80 cohort cells with fixed first-observed denominators and four
 with tempfile.TemporaryDirectory() as temp:
     output = Path(temp) / "analysis.csv"
     db.execute("COPY (SELECT * FROM dashboard ORDER BY ALL) TO ? (HEADER, DELIMITER ',')", [str(output)])
-    with zipfile.ZipFile(next(Path(".").glob("*.twbx"))) as package:
-        assert output.read_bytes() == Path("analysis.csv").read_bytes() == package.read("Data/analysis.csv")
-        assert package.testzip() is None
-print(f"PASS  DuckDB {duckdb.__version__} local rebuild matches CSV and packaged Tableau data byte for byte")
+    assert output.read_bytes() == Path("analysis.csv").read_bytes()
+print(f"PASS  DuckDB {duckdb.__version__} local rebuild matches analysis.csv byte for byte")
+
+# The workbook packages the waterfall by product, plus contribution per buyer.
+with zipfile.ZipFile(next(Path(".").glob("*.twbx"))) as package:
+    assert package.testzip() is None
+    packaged = list(csv.DictReader(io.StringIO(package.read("Data/contribution.csv").decode())))
+products = defaultdict(Counter)
+marketplace = Counter()
+for (cat, sku, channel), a in q4.items():
+    products[sku].update({i: a[i] for i in (*range(6), 2024, 2025)})
+    if channel == "Marketplace":
+        marketplace[sku] += a["2025"]
+steps = [r for r in packaged if r["Kind"] == "Step"]
+assert len(steps) == 8 * len(products) == 120
+for r in steps:
+    a, n = products[r["Product"]], int(r["StepNo"])
+    want = a[2024] if n == 1 else a[2025] if n == 8 else a[n-2]
+    origin = 0 if n in (1, 8) else a[2024] + sum(a[i] for i in range(n-2))
+    assert cents(r["Impact"]) == want and cents(r["Anchor"]) == origin
+    assert cents(r["MktNet"]) == (marketplace[r["Product"]] if n > 6 else 0)
+buyers = [r for r in packaged if r["Kind"] == "Cohort"]
+assert len(buyers) == 16
+for r in buyers:
+    q, age = int(r["Vintage"][1])-1, int(r["Period"][-1])
+    assert abs(float(r["PerBuyer"]) - sum(earned[c, q, age] for c in by_cat)/sizes[q]/100) < 0.0001
+print("PASS  Packaged Tableau data matches 120 product steps and 16 buyer values")

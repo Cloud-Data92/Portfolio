@@ -4,7 +4,7 @@ I build reporting datasets that teams can trace back to individual records, usin
 
 [Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
-[![Tableau dashboard showing e-commerce sales, orders, margin and product ranking](docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
+[![Tableau dashboard showing Marketplace sales growing while its margin fell from 42.5% to 36.6%](docs/assets/commerce-dashboard.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance)
 
 | Project | Question | Built with |
 | --- | --- | --- |

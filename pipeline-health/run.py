@@ -2,6 +2,8 @@
 from collections import Counter, defaultdict
 from pathlib import Path
 from datetime import timedelta
+import csv
+import io
 import os
 import tempfile
 import zipfile
@@ -108,7 +110,19 @@ print("PASS  All 112 load rollups, 105 on time, 68 repeats, 170 late, 19 issues,
 with tempfile.TemporaryDirectory() as temp:
     output = Path(temp) / "analysis.csv"
     db.execute("COPY (SELECT * FROM dashboard ORDER BY ALL) TO ? (HEADER, DELIMITER ',')", [str(output)])
-    with zipfile.ZipFile(next(Path(".").glob("*.twbx"))) as package:
-        assert output.read_bytes() == Path("analysis.csv").read_bytes() == package.read("Data/analysis.csv")
-        assert package.testzip() is None
-print(f"PASS  DuckDB {duckdb.__version__} local rebuild matches CSV and packaged Tableau data byte for byte")
+    assert output.read_bytes() == Path("analysis.csv").read_bytes()
+print(f"PASS  DuckDB {duckdb.__version__} local rebuild matches analysis.csv byte for byte")
+
+# The workbook packages one row per load and up to ten records to review for each.
+with zipfile.ZipFile(next(Path(".").glob("*.twbx"))) as package:
+    assert package.testzip() is None
+    packaged = list(csv.DictReader(io.StringIO(package.read("Data/pipeline.csv").decode())))
+loads = {r["RunID"]: r for r in packaged if r["Kind"] == "Run"}
+assert loads.keys() == expected.keys() and len(loads) == 112
+for run, (met, over, _, _, _, src, tgt, breaks, gap) in expected.items():
+    r = loads[run]
+    assert [int(r[k]) for k in ("Met", "OverMin", "Src", "Tgt", "Breaks")] == [met, over, src, tgt, breaks]
+    assert round(float(r["Gap"]) * 100) == gap and (r["Verdict"] == "HOLD") == (breaks > 0)
+shown = [r for r in packaged if r["Kind"] == "Detail" and r["Record"].strip()]
+assert all(details[r["RunID"], r["Rule"], r["Record"]] == r["Evidence"] for r in shown)
+print(f"PASS  Packaged Tableau data matches all 112 loads and {len(shown)} listed records")

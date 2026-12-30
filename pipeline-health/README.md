@@ -2,9 +2,11 @@
 
 On December 12, the Orders load finished six minutes early. Source and target each held 222 rows, and the dollar totals matched to the cent. Comparing record IDs showed five missing orders and five that should not have been there. Row counts and totals alone would have released a bad batch.
 
-[![Pipeline health dashboard in Tableau](../docs/assets/pipeline-health.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
+[![One tile for each of 112 loads, with the December 12 Orders load on hold and its ten wrong records listed](../docs/assets/pipeline-health.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
 
 [Open the live dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
+
+The dashboard has one tile per load and opens on this one. Click any other tile to see its verdict and the records behind it.
 
 ## What it checks
 
@@ -22,8 +24,8 @@ Across 112 loads, 105 met their deadline and 140 of 784 checks failed. The targe
 ## How it works
 
 - [`model.sql`](model.sql) builds feeds, daily loads, source events, receipts and target rows, then writes one row per load and rule and one row per failing record.
-- [`run.py`](run.py) recalculates every check in plain Python and confirms the workbook's data matches a fresh build.
-- [`pipeline-health.twbx`](pipeline-health.twbx) is the packaged Tableau workbook. Select a day or a rule to see the records behind it.
+- [`run.py`](run.py) recalculates every check in plain Python and confirms the workbook's 112 loads and listed records match a fresh build.
+- [`pipeline-health.twbx`](pipeline-health.twbx) is the packaged Tableau workbook. It lists up to ten records for each load.
 
 Loads, checks and records are kept at separate levels, so drilling into records never inflates the headline counts.
 
