@@ -1,0 +1,48 @@
+{
+  "source": "Deterministic synthetic data only",
+  "engine": "DuckDB 1.5.0 via SQLGlot 30.41.0",
+  "bigquery_executed": false,
+  "time_zone": "UTC",
+  "quarter": {
+    "first_date": "2025-01-01",
+    "last_date": "2025-03-31",
+    "promise_dates": 90,
+    "raw_messages": 163715,
+    "unique_events": 161394,
+    "retries": 2321,
+    "scheduled": 54000,
+    "delivered": 51552,
+    "on_time": 44773,
+    "late": 6779,
+    "failed": 1842,
+    "still_open": 606,
+    "on_time_pct": 86.85
+  },
+  "conflicts": {
+    "closed_reported_open": 2811,
+    "delivered_reported_open": 2714,
+    "failed_reported_open": 97,
+    "open_by_arrival": 3417,
+    "open_by_occurrence": 606
+  },
+  "week": {
+    "first_date": "2025-03-25",
+    "last_date": "2025-03-31",
+    "promise_dates": 7,
+    "matching_raw_messages": 12733,
+    "scheduled": 4200,
+    "delivered": 4009,
+    "on_time": 3482,
+    "late": 527,
+    "failed": 144,
+    "still_open": 47,
+    "on_time_pct": 86.85
+  },
+  "checks": {
+    "sql_assertions_passed": 8,
+    "independently_checked_deliveries": 54000,
+    "on_time_at_exact_deadline": 427,
+    "matched_day_carrier_groups": 21,
+    "unmatched_groups": 0
+  }
+}
