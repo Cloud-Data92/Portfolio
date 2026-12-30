@@ -13,4 +13,4 @@ The network was on time for 91.34% of 29,614 deliveries. That average hid a loca
 - [`last-mile-delivery.twbx`](last-mile-delivery.twbx) is the packaged Tableau workbook with both dashboards.
 - [`deliveries.csv`](deliveries.csv) has one row per completed delivery.
 
-Deliveries and carriers are synthetic. The map uses public [City of Chicago community area boundaries](https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Community-Areas/igwz-8jzy), and the nine zones are my own grouping. Route mix can differ by area, so this shows where to look, not who is at fault.
+Deliveries and carriers are synthetic. The map uses public [City of Chicago community area boundaries](https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Community-Areas/igwz-8jzy), and the nine zones are my own grouping. The street background comes from Tableau (© Mapbox, © OpenStreetMap). Route mix can differ by area, so this shows where to look, not who is at fault.
