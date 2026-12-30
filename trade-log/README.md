@@ -1,6 +1,6 @@
 # Can the trade log be trusted?
 
-PolyBot is a Python trading bot I ran from February to April 2026, in simulation and with small live stakes. It logged orders to SQLite with the details stored as JSON. A log like that can repeat a settlement after a restart or miss minutes of prices, so adding up the raw rows can give the wrong answer.
+PolyBot is a Python trading bot I ran from February to April 2026, in simulation and with small live stakes. It read live Polymarket and Bitcoin prices, could send alerts to Discord, and logged orders to SQLite with the details stored as JSON. A log like that can repeat a settlement after a restart or miss minutes of prices, so adding up the raw rows can give the wrong answer.
 
 [`models.sql`](models.sql) turns that log into one trusted row per position, in BigQuery SQL.
 

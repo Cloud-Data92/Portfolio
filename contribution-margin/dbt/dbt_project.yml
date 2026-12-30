@@ -1,0 +1,14 @@
+name: contribution_margin
+version: "1.0"
+profile: contribution_margin
+
+models:
+  contribution_margin:
+    +materialized: table
+
+seeds:
+  contribution_margin:
+    +column_types:
+      base_cents: integer
+      fee_bps_2024: integer
+      fee_bps_2025: integer

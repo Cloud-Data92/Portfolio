@@ -1,0 +1,89 @@
+version: 2
+
+sources:
+  - name: shop
+    description: Synthetic orders shared with the Commerce margin project.
+    tables:
+      - name: orders
+        config:
+          external_location: "../../commerce-margin/orders.csv"
+
+models:
+  - name: stg_orders
+    description: One row per order, with money in whole cents.
+    columns:
+      - name: order_id
+        description: Order number from the source file.
+        data_tests: [unique, not_null]
+      - name: order_date
+        data_tests: [not_null]
+      - name: channel
+        description: Where the order was placed.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('channel_costs')
+                field: channel
+
+  - name: fct_orders
+    description: One row per order with its fee, fulfillment cost and contribution.
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+      - name: fee_cents
+        description: Channel fee on net sales, rounded to the nearest cent.
+        data_tests: [not_null]
+      - name: fulfillment_cents
+        description: Base cost by channel, plus 95 cents for each extra unit and $4.50 for a return.
+        data_tests: [not_null]
+      - name: contribution_cents
+        description: Net sales less product cost, fees and fulfillment. Excludes overhead and advertising.
+        data_tests: [not_null]
+
+  - name: q4_contribution
+    description: Fourth-quarter sales and contribution by product and channel, 2025 beside 2024.
+    columns:
+      - name: product
+        data_tests: [not_null]
+      - name: channel
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [App, Web, Marketplace]
+
+  - name: q4_waterfall
+    description: The steps from Q4 2024 contribution to Q4 2025.
+    columns:
+      - name: step_no
+        data_tests: [unique, not_null]
+
+seeds:
+  - name: channel_costs
+    description: Fee rate by year, in basis points, and base fulfillment cost for each channel.
+    columns:
+      - name: channel
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: marketplace_fee_changes_in_2025
+    description: The same $100.00 sale costs $11.50 in fees in 2024 and $15.50 in 2025.
+    model: fct_orders
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: A, order_date: 2024-12-31, channel: Marketplace, units: 1, returned: 0, net_cents: 10000, cost_cents: 4000}
+          - {order_id: B, order_date: 2025-01-01, channel: Marketplace, units: 2, returned: 1, net_cents: 10000, cost_cents: 4000}
+      - input: ref('channel_costs')
+        rows:
+          - {channel: Marketplace, fee_bps_2024: 1150, fee_bps_2025: 1550, base_cents: 595}
+    expect:
+      rows:
+        - {order_id: A, fee_cents: 1150, fulfillment_cents: 595, contribution_cents: 4255}
+        - {order_id: B, fee_cents: 1550, fulfillment_cents: 1140, contribution_cents: 3310}

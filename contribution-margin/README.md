@@ -25,6 +25,7 @@ Click a step in the waterfall to see the products behind it, or move the slider 
 
 - [`model.sql`](model.sql) builds an order fact table with day, product, buyer and channel dimensions. Money stays in whole cents until the final step.
 - [`run.py`](run.py) rebuilds every order, fee, waterfall step and buyer group in plain Python, then checks the workbook's data against them.
+- [`dbt/`](dbt/) rebuilds the order costs, Q4 comparison and waterfall as four documented models with 22 tests.
 - [`contribution-margin.twbx`](contribution-margin.twbx) is the packaged Tableau workbook.
 
 **Contribution** is net sales less product cost, selling fees and fulfillment. It excludes overhead and advertising.

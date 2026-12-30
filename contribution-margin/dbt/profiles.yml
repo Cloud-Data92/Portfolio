@@ -1,0 +1,6 @@
+contribution_margin:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: contribution.duckdb

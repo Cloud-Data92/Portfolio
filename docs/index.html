@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Cicco | Data Engineer</title>
+<title>Matthew Cicco | Senior Data Analyst</title>
 <meta name="description" content="BigQuery SQL, Python and Tableau work by Matthew Cicco.">
 <style>
   :root { --bg: #fcfbf8; --ink: #122e38; --muted: #52656d; --accent: #007166; --line: #d4dddb; }
@@ -36,25 +36,25 @@
 
 <header>
   <div class="wrap">
-    <h1>Matthew Cicco <span>Data Engineer</span></h1>
-    <p>I build reporting datasets that teams can trace back to individual records, using BigQuery SQL, Python and Tableau.</p>
+    <h1>Matthew Cicco <span>Senior Data Analyst</span></h1>
+    <p>I build reporting datasets that teams can trace back to individual records, and I like finding out why two numbers don’t match. I work in BigQuery SQL, Python and Tableau.</p>
     <nav>
-      <a href="https://contra.com/matthew_cicco_mxlifhdf">Services on Contra</a>
       <a href="https://public.tableau.com/app/profile/matthew.cicco/vizzes">Tableau Public</a>
       <a href="https://github.com/Cloud-Data92/Portfolio">Code on GitHub</a>
       <a href="https://www.linkedin.com/in/matthew-cicco/">LinkedIn</a>
+      <a href="https://contra.com/matthew_cicco_mxlifhdf">Services on Contra</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance"><img src="assets/commerce-dashboard.png" width="1600" height="1200" alt="Tableau dashboard showing Marketplace sales growing while its margin fell from 42.5% to 36.6%"></a>
+    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"><img src="assets/pipeline-health.png" width="1600" height="1200" alt="Tableau dashboard with one tile per load and the wrong records in the selected load"></a>
     <div>
-      <p class="stack">Tableau, SQL, Python</p>
-      <h2>What did growth cost in margin?</h2>
-      <p>Sales grew 14.43% while gross margin slipped from 45.09% to 42.04%. The model and dashboard trace most of that growth, and a falling margin, to one channel.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/commerce-margin">View the project</a></p>
+      <p class="stack">SQL, Python, Tableau</p>
+      <h2>Can a balanced batch still be wrong?</h2>
+      <p>A load finished early with matching row counts and totals. Comparing record IDs showed five missing orders and five that should not have been there.</p>
+      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/pipeline-health">View the project</a></p>
     </div>
   </article>
 
@@ -69,22 +69,22 @@
   </article>
 
   <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"><img src="assets/pipeline-health.png" width="1600" height="1200" loading="lazy" alt="Tableau dashboard with one tile per load and the wrong records in the selected load"></a>
+    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin"><img src="assets/contribution-margin.png" width="1600" height="1200" loading="lazy" alt="Tableau contribution waterfall with product drivers, buyer value and a fee slider"></a>
     <div>
-      <p class="stack">SQL, Python, Tableau</p>
-      <h2>Can a balanced batch still be wrong?</h2>
-      <p>A load finished early with matching row counts and totals. Comparing record IDs showed five missing orders and five that should not have been there.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/pipeline-health">View the project</a></p>
+      <p class="stack">dbt, SQL, Python, Tableau</p>
+      <h2>Which growth paid for itself?</h2>
+      <p>Q4 sales rose 13.30%, but contribution fell by $8,967.94 after fees and fulfillment. The dashboard traces the drop to cost lines and products, and lets you test a different Marketplace fee. A dbt version adds tests and documentation.</p>
+      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/contribution-margin">View the project</a></p>
     </div>
   </article>
 
   <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin"><img src="assets/contribution-margin.png" width="1600" height="1200" loading="lazy" alt="Tableau contribution waterfall with product drivers, buyer value and a fee slider"></a>
+    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance"><img src="assets/commerce-dashboard.png" width="1600" height="1200" loading="lazy" alt="Tableau dashboard showing Marketplace sales growing while its margin fell from 42.5% to 36.6%"></a>
     <div>
-      <p class="stack">SQL, Python, Tableau</p>
-      <h2>Which growth paid for itself?</h2>
-      <p>Q4 sales rose 13.30%, but contribution fell by $8,967.94 after fees and fulfillment. The dashboard traces the drop to cost lines and products, and lets you test a different Marketplace fee.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/contribution-margin">View the project</a></p>
+      <p class="stack">Tableau, SQL, Python</p>
+      <h2>What did growth cost in margin?</h2>
+      <p>Sales grew 14.43% while gross margin slipped from 45.09% to 42.04%. The model and dashboard trace most of that growth, and a falling margin, to one channel.</p>
+      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/commerce-margin">View the project</a></p>
     </div>
   </article>
 
@@ -109,7 +109,7 @@
 
   <section class="about">
     <h2>Background</h2>
-    <p>At a national retailer, my analytics supported 20,000+ daily deliveries and 200+ stakeholders. I worked mainly in BigQuery, SQL Server and Tableau, and built a Python middleware visibility tool that I shared with senior product developers.</p>
+    <p>At a national retailer, I built analytics for a network handling 20+ million deliveries a year and dashboards used by 200+ people. I worked mainly in BigQuery, SQL Server and Tableau, and built a Python middleware visibility tool that I shared with senior product developers.</p>
     <p>Earlier experience includes operational data analysis and IT support. BBA in Information Systems, Kennesaw State University.</p>
   </section>
 </main>
