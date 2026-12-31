@@ -1,21 +1,12 @@
+import { initGallery } from "./gallery.js";
 import { initMotion } from "./motion.js";
 import { shell, read, fail, tableau } from "./lab/shell.js";
-import {
-  dashboards,
-  dashboardURL,
-  dashboardLinks,
-  related,
-} from "./lab/links.js";
+import { dashboardLinks, related } from "./lab/links.js";
 import { ledger, defaults } from "./lab/core.js";
 import { cases } from "./lab/catalog.js";
 import { preview } from "./lab/plots.js";
 shell();
-document.querySelector("#originals").innerHTML = Object.entries(dashboards)
-  .map(
-    ([id, [title, , image]]) =>
-      `<a class="workbook" href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer"><img src="assets/${image}.png" loading="lazy" width="1600" height="1200" alt=""><span>${title} ↗</span></a>`,
-  )
-  .join("");
+initGallery(document.querySelector("#originals"));
 document.querySelector("#tableau-profile").href = tableau;
 try {
   const data = ledger(await read("ledger.json", "json"));

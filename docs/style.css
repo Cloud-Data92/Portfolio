@@ -74,7 +74,6 @@ nav,
 .sectionhead,
 .casehead,
 .legend,
-#originals > div,
 footer .wrap,
 .toolbar,
 .actions {
@@ -206,7 +205,6 @@ h3 {
   padding: 52px 0;
 }
 .sectionhead,
-#originals > div,
 footer .wrap,
 .toolbar {
   justify-content: space-between;
@@ -452,12 +450,6 @@ time {
 }
 #originals {
   margin-top: 24px;
-}
-#originals > div {
-  border-top: 1px solid var(--line);
-  padding: 16px 0;
-  flex-wrap: wrap;
-  font-size: 15px;
 }
 footer {
   background: var(--ink);
@@ -1052,30 +1044,6 @@ p a {
   padding-top: 12px;
   font-size: 12px;
 }
-#originals {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(192px, 1fr));
-  gap: 16px;
-}
-.workbook {
-  display: block;
-  overflow: hidden;
-  background: white;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 620;
-}
-.workbook img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-bottom: 1px solid var(--line);
-}
-.workbook span {
-  display: block;
-  padding: 13px;
-}
 .archive-notes {
   margin-top: 22px;
 }
@@ -1089,14 +1057,6 @@ p a {
 @media (max-width: 700px) {
   .brand-suffix {
     display: none;
-  }
-  #originals {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .workbook span {
-    font-size: 12px;
-    padding: 9px;
   }
 }
 /* Keep in-page navigation available without changing native scroll physics. */
@@ -1197,5 +1157,131 @@ td details code {
 @media (max-width: 700px) {
   #counts .metrics {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+#originals {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.56fr) 1fr;
+  align-items: center;
+  gap: clamp(20px, 4vw, 54px);
+  padding: clamp(16px, 2.6vw, 34px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.gallery-picker {
+  display: grid;
+  gap: 3px;
+}
+.gallery-picker button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: none;
+  border: 1px solid transparent;
+  font-weight: 570;
+  padding: 10px 12px;
+}
+.gallery-picker button:hover {
+  background: var(--wash);
+}
+.gallery-picker button[aria-pressed="true"] {
+  color: var(--blue);
+  background: #eaf1ff;
+  border-color: #cbddfc;
+}
+.gallery-number {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.gallery-picker button span:last-child {
+  margin-left: auto;
+  visibility: hidden;
+}
+.gallery-picker button[aria-pressed="true"] span {
+  color: var(--blue);
+  visibility: visible;
+}
+.gallery-copy {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding: 18px 0;
+  min-height: 181px;
+}
+.gallery-copy small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blue);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.gallery-copy h3 {
+  margin-top: 7px;
+  font-size: 22px;
+  text-wrap: balance;
+}
+#archive .gallery-copy p {
+  font-size: 14px;
+}
+.gallery-open {
+  display: inline-flex;
+}
+.workbook:not([hidden]) {
+  display: block;
+}
+.workbook img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px #10203a14;
+}
+@media (max-width: 900px) {
+  #originals {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .gallery-menu {
+    display: contents;
+  }
+  .gallery-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .gallery-picker button {
+    font-size: 13px;
+    padding: 8px 10px;
+    background: var(--wash);
+  }
+  .gallery-picker button span {
+    display: none;
+  }
+  #featured-workbook {
+    grid-row: 2;
+  }
+  .gallery-copy {
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+  .gallery-open {
+    justify-self: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workbook:not([hidden]) img {
+    animation: show-workbook 0.25s ease-out;
+  }
+  @keyframes show-workbook {
+    from {
+      opacity: 0.6;
+    }
+    to {
+      opacity: 1;
+    }
   }
 }
