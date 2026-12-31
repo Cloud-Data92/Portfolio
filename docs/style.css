@@ -2129,7 +2129,7 @@ footer .wrap {
 }
 @media (prefers-reduced-motion: no-preference) {
   .gallery-copy > [aria-hidden="false"] {
-    animation: arrive 0.35s ease-out;
+    animation: text-arrive 0.35s ease-out;
   }
 }
 
@@ -2648,7 +2648,7 @@ footer .wrap {
 .discord-channel>span{color:#dadde7;font-size:9px}
 .discord-date{font-size:8px;color:#d3d6df;letter-spacing:.1em;text-align:center;margin:8px 0 7px}
 .discord-chat{display:flex;flex-direction:column;gap:8px;min-height:135px}
-.chat-message{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;animation:chat-arrive .35s ease-out}
+.chat-message{display:grid;grid-template-columns:22px minmax(0,1fr);gap:7px;animation:text-arrive .35s ease-out}
 .chat-icon{display:grid;place-items:center;width:22px;height:22px;background:#7685f8;color:#151a36;border-radius:50%;font-weight:900}
 .chat-author{color:#fafafa;font-size:10px;font-weight:700;margin-bottom:4px}
 .chat-author small{background:#7786f7;color:#151a36;font-weight:900;font-size:8px;padding:1px 4px;border-radius:3px}
@@ -2660,7 +2660,7 @@ footer .wrap {
 .discord-statline{display:flex;justify-content:space-between;gap:4px;color:#dde1e9;font-size:10px;margin:10px 2px 0}
 .discord-statline b{color:#fff;font-size:12px}
 .news-card .news-feed{min-height:70px}
-@keyframes chat-arrive{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes text-arrive{from{transform:translateY(5px)}to{transform:translateY(0)}}
 @media(max-width:640px){.aviation-intro{align-items:flex-start;flex-direction:column;gap:8px}.aviation-body{grid-template-columns:1fr}.aviation-side{border-left:0;border-top:1px solid #c4d3d7;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.flight-head{grid-column:1/-1;margin:0}.flight-detail{margin:0;padding:7px 0 0;border-top:0}.aviation-map svg{min-height:0}.aviation-map-label{top:5px;left:5px;padding:4px 6px;font-size:9px}.aviation-map-label>span:first-child{font-size:13px}.aviation-controls{padding:8px 10px}.discord-layout{grid-template-columns:78px minmax(0,1fr)}.discord-rail{padding:8px 4px}.discord-rail b{padding:5px 2px}.discord-main{padding:0 5px 6px}.discord-top{padding:7px}.chat-embed{padding:5px}.news-screen .discord-head small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.flight-marker{transition:none}.chat-message{animation:none}}
 @media(min-width:901px){.market-screen{display:flex;flex-direction:column}.market-screen .sys-chart svg{height:clamp(160px,18vw,252px)}.market-screen .sys-log{margin-bottom:10px}.market-screen .sys-actions{margin-top:auto}.market-screen .sys-foot{margin-bottom:3px}}
@@ -2758,3 +2758,9 @@ footer .wrap {
   .home .story-subheading{margin-top:clamp(80px,8vw,122px)}
   .home .tableau-overview-title{margin-top:70px}
 }
+
+/* Keep the summary in the landing page flow and preserve the longer biography. */
+#about, #project-demos { scroll-margin-top: 24px; }
+#about h2 { margin-bottom: 16px; }
+#about p { max-width: 760px; font-size: clamp(16px, 1.25vw, 18px); line-height: 1.65; }
+#about a { display: inline-block; margin: 16px 0 34px; font-weight: 600; }

@@ -54,7 +54,7 @@
       >
         <div>
           <h2>Professional experience</h2>
-          <a href="about.html">About me →</a>
+          <a href="#about">About me →</a>
         </div>
         <div><strong>Nearly 7 years</strong><span>working with SQL</span></div>
         <div><strong>20M+</strong><span>annual deliveries supported</span></div>
@@ -82,15 +82,15 @@
         <div class="systems-heading" id="project-demos">
           <div><div class="eyebrow">Interactive recreations</div>
           <h3>See the systems in action.</h3>
-          <p>Scroll to watch the interfaces come to life. These browser-based demonstrations use fictional data inspired by my earlier personal projects, not live services or original screenshots.</p></div>
+          <p>These interactive examples recreate my personal projects with synthetic data. Everything runs in your browser.</p></div>
           <span class="badge">No live connections</span>
         </div>
         <div class="systems-grid">
           <article class="system-card aviation-card" aria-labelledby="aviation-title">
             <div class="sys-intro aviation-intro">
               <div><span class="project-tag">01 / Geospatial event visualization</span>
-              <h3 id="aviation-title">Aircraft tracker: a moving map</h3>
-              <p>Inspired by my independent aircraft-monitoring work. This browser recreation visualizes position updates as moving tracks with a selectable record history.</p></div>
+              <h3 id="aviation-title">Civilian aircraft tracker</h3>
+              <p>Select an aircraft to follow its path across a fictional coastline. Each update adds another point to its track.</p></div>
               <span class="badge">Fictional civil aircraft · sample geography</span>
             </div>
             <div class="aviation-console" id="aviation-demo">
@@ -132,8 +132,8 @@
           <article class="system-card market-card" aria-labelledby="market-title">
             <div class="sys-intro">
               <span class="project-tag">02 / Python + AWS EC2</span>
-              <h3 id="market-title">PolyBot: market-data telemetry</h3>
-              <p>Historical personal trading-system project. The engineering focus is asynchronous ingestion, state persistence, API health and operational visibility.</p>
+              <h3 id="market-title">PolyBot telemetry</h3>
+              <p>I built PolyBot to process events asynchronously and track API health. This simulation shows how the service handles late or repeated updates.</p>
             </div>
             <div class="sys-screen market-screen" id="market-demo">
               <div class="sys-toolbar"><div><span class="signal-dot"></span> POLYBOT <span class="sys-sub">/ OBSERVABILITY</span></div><span class="sys-label">Simulated replay</span></div>
@@ -167,7 +167,7 @@
             <div class="sys-intro">
               <span class="project-tag">03 / RSS + JSON + Discord</span>
               <h3 id="news-title">Public-news monitoring &amp; alerting</h3>
-              <p>Adapted from my personal War Monitor and Discord alerting work: normalize reports, eliminate duplicates, validate timestamps and format concise notification previews.</p>
+              <p>Two sources can report the same story. This simulation shows how I check timestamps and filter repeats before preparing a Discord notification.</p>
             </div>
             <div class="sys-screen news-screen" id="news-demo">
               <div class="discord-window">
@@ -393,11 +393,11 @@
         <div class="intro">
           <h2>Tableau dashboards</h2>
           <p>
-            Explore five dashboards built with synthetic data. The featured preview plays automatically; scroll down for the complete collection.
+            Explore five dashboards built with synthetic data. Select a preview to open the workbook in Tableau Public.
           </p>
         </div>
         <div id="originals"></div>
-        <div class="tableau-overview-title"><h3>Browse the full Tableau collection.</h3><p>Every workbook is visible below, with no tab changes needed.</p></div>
+        <div class="tableau-overview-title"><h3>All five workbooks</h3></div>
         <div id="tableau-overview" class="tableau-overview" aria-label="All five Tableau workbook previews"></div>
         <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
         <details class="archive-notes" id="archive-notes">
@@ -420,8 +420,18 @@
         id="services"
         aria-labelledby="capabilities-title"
       >
-        <div class="eyebrow">Professional capabilities</div>
-        <h2 id="capabilities-title">What I bring to a team.</h2>
+        <div id="about">
+          <div class="eyebrow">About me &nbsp; / &nbsp; Matthew Cicco</div>
+          <h2 id="capabilities-title">What I bring to a team.</h2>
+          <p>
+            When two reports disagree, I follow one record from the source
+            to the dashboard. That approach helped me uncover six months of
+            billing discrepancies and build checks for missing data. I use
+            the same approach in my independent work on cloud services and
+            event pipelines.
+          </p>
+          <a href="about.html">More about my experience →</a>
+        </div>
         <div class="cap-grid">
           <article>
             <h3>Analytics &amp; BI</h3>
@@ -463,7 +473,7 @@
               >Contact me on LinkedIn ↗</a
             >
             <p class="quiet-note">
-              Independent project inquiries welcome; pricing upon request.
+              Pricing available on request for independent projects.
             </p>
           </div>
           <div id="inquiry">

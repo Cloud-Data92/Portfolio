@@ -34,7 +34,7 @@ export function newsState(n) {
 function player(root,render,initial,total,prefix) {
  const $=s=>root.querySelector(s);
  let count=initial,timer=null,manual=false,visible=false;
- const reduce=typeof matchMedia==="function"&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
  const playing=()=>timer!==null;
  const button=()=>{$("#"+prefix+"-play").textContent=playing()?"Ⅱ Pause replay":"▶ Play replay";$("#"+prefix+"-play").setAttribute("aria-pressed",String(playing()))};
  const display=()=>render(count);
@@ -44,14 +44,18 @@ function player(root,render,initial,total,prefix) {
  $("#"+prefix+"-play").addEventListener("click",()=>{manual=true;playing()?stop():play()});
  $("#"+prefix+"-step").addEventListener("click",()=>{manual=true;stop();step()});
  $("#"+prefix+"-reset").addEventListener("click",()=>{manual=true;stop();count=1;display()});
- if(typeof IntersectionObserver!=="undefined"&&!reduce){
+ function sync(){
+  if(!visible||document.hidden)stop();
+  else if(!manual&&!motion.matches)play();
+ }
+ if(typeof IntersectionObserver!=="undefined"){
   new IntersectionObserver(([entry])=>{
-   visible=entry.isIntersecting;
-   if(visible&&!manual)play();
-   if(!visible)stop();
+   visible=entry.intersectionRatio>=.32;
+   sync();
   },{threshold:.32}).observe(root);
  }
- document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(visible&&!manual&&!reduce)play()});
+ motion.addEventListener("change",()=>{if(motion.matches)stop();else sync()});
+ document.addEventListener("visibilitychange",sync);
  display();button();
  return ()=>{manual=true;stop()};
 }
