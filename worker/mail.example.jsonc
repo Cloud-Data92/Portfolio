@@ -1,0 +1,19 @@
+{
+  "name": "portfolio-inquiry",
+  "main": "./mail.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "routes": [{ "pattern": "https://portfolio.example/api/contact", "zone_name": "portfolio.example" }],
+  "vars": { "SITE_ORIGIN": "https://portfolio.example", "MAIL_MODE": "dry-run" },
+  "ratelimits": [
+    { "name":"VISITOR", "namespace_id":"87421", "simple":{"limit":5,"period":60} },
+    { "name":"INBOX", "namespace_id":"87422", "simple":{"limit":10,"period":60} }
+  ],
+  "send_email": [{
+    "name":"EMAIL",
+    "destination_address":"verified-recipient@example.invalid",
+    "allowed_sender_addresses":["contact@portfolio.example"]
+  }]
+}

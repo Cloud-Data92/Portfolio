@@ -1,5 +1,7 @@
 """Prepare public static assets locally. This script has no deployment step."""
+import json
 import os
+import re
 from pathlib import Path
 import shutil
 from urllib.parse import urlsplit
@@ -14,6 +16,13 @@ if origin:
     if (parts.scheme != "https" or not parts.hostname or parts.hostname != parts.netloc
             or parts.query or parts.fragment or parts.path.strip("/")):
         raise ValueError("SITE_ORIGIN must be a bare HTTPS origin")
+mode = os.getenv("CONTACT_MODE", "draft")
+if mode not in ("draft", "dry-run", "send"):
+    raise ValueError("Unknown contact mode")
+if mode != "draft":
+    site_key = os.getenv("TURNSTILE_SITE_KEY", "")
+    if not os.getenv("SITE_ORIGIN") or not re.fullmatch(r"[A-Za-z0-9_-]{10,100}", site_key):
+        raise ValueError("Explicit SITE_ORIGIN and public TURNSTILE_SITE_KEY required")
 if output.exists():
     shutil.rmtree(output)
 with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
@@ -29,5 +38,17 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
         if f.suffix == ".html" and origin:
             target.write_text(target.read_text().replace("https://cloud-data92.github.io/Portfolio/assets/",
                                                          origin.rstrip("/")+"/assets/"))
+        if mode != "draft" and relative.as_posix() == "home.js":
+            config = ", ".join(json.dumps(x) for x in (site_key, origin.rstrip("/"), mode))
+            call = 'initContact(document.querySelector("#inquiry"));'
+            content = target.read_text()
+            if content.count(call) != 1:
+                raise ValueError("Contact entry point changed")
+            target.write_text('import {enableDelivery} from "./contact-client.js";\n' +
+                content.replace(call, 'initContact(document.querySelector("#inquiry"), '
+                                     f'(...args) => enableDelivery(...args, {config}));'))
+            client = output / "contact-client.js"
+            shutil.copyfile("worker/client.js", client)
+            bundle.write(client, client.name)
         bundle.write(target,relative.as_posix())
     print(f"{len(bundle.namelist())} public files packaged from docs/")

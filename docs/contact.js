@@ -17,7 +17,7 @@ export function fieldError(name, value, invalidEmail = false) {
   if (name === "message" && !text) return "Describe what you’d like help with.";
   return "";
 }
-export function initContact(container) {
+export function initContact(container, prepareDelivery) {
   container.innerHTML = `<form method="post" novalidate aria-label="Project inquiry">
  ${fields
    .map(([id, title, type, auto, len, optional]) => {
@@ -36,6 +36,7 @@ export function initContact(container) {
   const form = container.querySelector("form");
   const status = form.querySelector('[role="status"]');
   const copy = form.querySelector(".copy-draft");
+  const send = prepareDelivery?.(form, status, copy);
   function check(el) {
     const error = fieldError(el.name, el.value, el.validity.typeMismatch);
     el.setAttribute("aria-invalid", String(Boolean(error)));
@@ -63,8 +64,9 @@ export function initContact(container) {
       return;
     }
 
-    status.textContent = "Draft ready. Nothing was sent.";
     copy.hidden = false;
+    if (send) return send();
+    status.textContent = "Draft ready. Nothing was sent.";
   });
   copy.onclick = async () => {
     const draft = fields

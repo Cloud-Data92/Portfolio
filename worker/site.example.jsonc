@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-static",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "../build/cloudflare" },
+  "routes": [{ "pattern": "portfolio.example", "custom_domain": true }]
+}

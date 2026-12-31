@@ -9,3 +9,8 @@ __pycache__/
 
 /build/
 *.duckdb*
+
+# Worker credentials and the local config that names the verified recipient
+.dev.vars*
+.wrangler/
+worker/*.local.jsonc
