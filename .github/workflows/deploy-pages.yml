@@ -36,5 +36,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      # Allow the artifact listing API to catch up with the completed upload.
+      - name: Wait for Pages artifact metadata
+        run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
