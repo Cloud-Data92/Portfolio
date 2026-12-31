@@ -115,9 +115,7 @@ if __name__ == "__main__":
         assert OUTPUT.read_text()==report, "Refresh the website evidence with make generate"
     else:
         OUTPUT.write_text(report)
-        db.execute("ATTACH 'build/synthetic.duckdb' AS lab")
         # Replace only the owned demo schemas by exporting a fresh database file.
-        db.execute("DETACH lab")
         import os
         import tempfile
         with tempfile.TemporaryDirectory(dir="build") as tmp:

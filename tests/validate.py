@@ -23,8 +23,6 @@ with tempfile.TemporaryDirectory() as temp:
         assert len(actual) == len(want), (key, len(actual), len(want))
         for row, record in zip(actual, want):
             for k, v in zip(fields, row):
-                if k == "no_show":
-                    continue
                 assert record[k] == v, (key, fixture["i"], k, record, v)
         count += 1
 print(f"PASS {count} DuckDB comparisons")

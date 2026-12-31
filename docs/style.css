@@ -1017,3 +1017,7 @@ main.wrap > p {
 .sectionhead p {
   max-width: 840px;
 }
+p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -150,6 +150,7 @@ export const webhook = {
         ref: o.ref,
         expected_driver: o.driver,
         matched,
+        no_show: +es.some((e) => ["NS", "NO_SHOW"].includes(e.reason)),
         issue: !!reasons.length,
       });
     }

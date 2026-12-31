@@ -329,6 +329,17 @@ function details(id) {
   $("dialog").showModal();
 }
 function redraw() {
+  if (key === "pipeline") {
+    for (const [k, modes] of Object.entries({
+      dup: ["Duplicates"],
+      miss: ["Missing", "Balanced swap"],
+      lag: ["Late arrivals"],
+    })) {
+      const input = $('[data-k="' + k + '"]');
+      input.disabled = c.mode !== "Mixed defects" && !modes.includes(c.mode);
+      input.parentElement.hidden = input.disabled;
+    }
+  }
   const area = $("#results");
   if (
     (c.start && c.start > c.end) ||
