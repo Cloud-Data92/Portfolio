@@ -114,6 +114,7 @@ function initMarket(root) {
       schedule,
     );
     const row = rows.at(-1);
+    $("queue").dataset.pending = String(queue.length > 0);
     text("normalized", n - late - duplicates);
     text("p95", p95 + " ms");
     text("summary", "(" + duplicates + " repeated · " + late + " late)");
@@ -168,6 +169,7 @@ function initMarket(root) {
       ? ""
       : `<polyline points="${path(trend)}" fill="none" stroke="#70e2bd" stroke-width="3"/><circle cx="${trend.at(-1)[0]}" cy="${trend.at(-1)[1]}" r="4" fill="#70e2bd"/>`;
     text("badge", row.status);
+    $("badge").dataset.outcome = row.status;
     const reason = {
       Stored:
         "Written in arrival order. The stored index includes this sample.",
@@ -184,7 +186,7 @@ function initMarket(root) {
       .reverse()
       .map(
         (r) =>
-          `<button data-tick="${r.tick}"><span>${pad(r.tick)} · ${r.id}</span><b>${r.status}</b><span>${r.latency} ms</span></button>`,
+          `<button data-tick="${r.tick}"><span>${pad(r.tick)} · ${r.id}</span><b data-outcome="${r.status}">${r.status}</b><span>${r.latency} ms</span></button>`,
       )
       .join("");
   }
@@ -231,6 +233,7 @@ function initNews(root) {
     $("meta").innerHTML = row
       ? `<span>Published<b>${clock(row.published)}</b></span><span>Received<b>${clock(row.at)}</b></span><span>Age<b>${row.at - row.published} s</b></span>`
       : "";
+    $("preview").dataset.outcome = row?.status ?? "Empty";
     const stage = { Preview: 5, Duplicate: 3, Throttled: 4, Stale: 2 }[
       row?.status
     ];
@@ -290,8 +293,8 @@ function initNews(root) {
               <span class="chat-icon" aria-hidden="true">✦</span>
               <span><span class="chat-author">Event Monitor <small>APP</small> <time>${clock(r.at)}</time></span>
                 <span class="chat-embed"><b>${r.title}</b>
-                <span class="embed-fields"><span>Source<strong>${r.source}</strong></span><span>Category<strong>${r.kind}</strong></span></span>
-                <span class="embed-stamp">Preview · ${clock(r.published)} · #${pad(r.tick)}</span></span>
+                <span class="embed-fields"><span>Source<strong>${r.source}</strong></span><span>Category<strong>${r.kind}</strong></span><span>Delay<strong>${r.at-r.published} s</strong></span></span>
+                <span class="embed-stamp"><span>Preview #${pad(r.tick)}</span>Published ${clock(r.published)}</span></span>
               </span></button>`,
         )
         .join("");
@@ -310,7 +313,7 @@ function initNews(root) {
         .reverse()
         .map(
           (r) =>
-            `<button class="receipt" data-receipt="${r.tick}">${clock(r.at)} · ${r.source}<b>${r.status}</b></button>`,
+            `<button class="receipt" data-receipt="${r.tick}">${clock(r.at)} · ${r.source}<b data-outcome="${r.status}">${r.status}</b></button>`,
         )
         .join("");
     }
@@ -328,7 +331,7 @@ function initNews(root) {
     $("feed").innerHTML = matches
       .map(
         (r) =>
-          `<button class="receipt news-row" data-receipt="${r.tick}"><span>${pad(r.tick)} · ${r.title}</span><b>${r.status}</b></button>`,
+          `<button class="receipt news-row" data-receipt="${r.tick}"><span>${pad(r.tick)} · ${r.title}</span><b data-outcome="${r.status}">${r.status}</b></button>`,
       )
       .join("");
     if (!matches.length)

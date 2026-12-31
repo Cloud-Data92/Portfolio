@@ -2830,3 +2830,18 @@ footer .wrap {
     font-size: 11px;
   }
 }
+
+/* Keep the opening light, then transition through the batch to operations. */
+.home {background:#f6f7f9;--blue:#2057c9}
+.home .hero .btn:first-child{background:var(--blue)}
+.home .hero .btn:first-child:hover{background:#17419b}
+#lineage-teaser{background:#eff5fc;border-color:#d6e3f3}
+.ribbon-0{fill:#b9cde6;stroke:#eff5fc}
+.home #batch{background:#e7eff9;color:#162436}
+#batch .kicker,#batch h2 span{color:#214f9c}
+#batch .insight-copy p{color:#3c4d63}
+#batch .batch-decision b{color:#152947}
+#batch .batch-links a,#batch .batch-links span{color:var(--blue)}
+#batch .insight-figure{background:#142238;color:white;padding:clamp(14px,2vw,26px);border-radius:18px}
+.home #archive{background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax)}
+@media(max-width:390px){#batch .insight button{padding:8px 6px;font-size:12px}#batch .matrix-key{font-size:11px}}

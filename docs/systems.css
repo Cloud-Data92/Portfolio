@@ -1019,3 +1019,44 @@
     justify-content: space-between;
   }
 }
+
+/* Dark chapter shared by the two offline workspaces. */
+.workspace-chapter {
+  display:grid;
+  min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(60px,7vw,104px);
+  background:#101927;
+  color:#f3f7fc;
+  box-shadow:0 0 0 100vmax #101927;
+  clip-path:inset(0 -100vmax);
+  padding-block:clamp(40px,5vw,76px);
+}
+.workspace-chapter .sys-intro p,.workspace-chapter .notes p{color:#c3cede}
+.workspace-chapter :is(.project-tag,summary,a){color:#9cbeff}
+.workspace-chapter .sys-screen{border:1px solid #354257;box-shadow:0 20px 40px -16px #04091399;--success:#76e0c2;--exception:#ffd092}
+.workspace-chapter .sys-primary{background:#245acf;color:white}
+.workspace-chapter .sys-primary:hover{background:#1948a9}
+.workspace-chapter .sys-primary:focus-visible{outline-color:white}
+.market-screen{background:#0c1521;--edge:#2b394a;--accent:#9bbfff}
+.market-screen .console-top{background:#0a111b}
+.market-screen .trace-panel,.market-screen .trace-inspector{background:#121f2e;border-radius:9px}
+.market-screen .pipeline-strip>div+div:before{background:#0c1521}
+.pipeline-strip>div,.market-screen .console-top span,#m-log,#m-time,.embed-stamp{font-family:ui-monospace,Menlo,monospace}
+.pipeline-strip>div{font-size:12px;letter-spacing:.025em}
+.pipeline-strip strong{font-family:Inter,Arial,sans-serif}
+#m-queue[data-pending=false],#m-persisted,#m-index{color:var(--success)}
+.workspace-chapter [data-outcome]:is(b,span),#m-log b[data-outcome],#m-badge[data-outcome]{color:var(--exception)}
+.workspace-chapter b[data-outcome=Preview],#m-log b[data-outcome=Stored],#m-badge[data-outcome=Stored]{color:var(--success)}
+.news-screen{--accent:#a6bfff;--hover:#394356}
+.chat-icon,.chat-author small{background:#9cb6ff;color:#14213e}
+.chat-embed{border-left-color:#729dff;background:#20242e}
+.chat-embed .embed-fields{justify-content:flex-start;gap:clamp(8px,1.6vw,24px)}
+.chat-embed .embed-stamp{display:flex;justify-content:space-between;gap:4px;font-size:11px;font-family:Inter,Arial,sans-serif}
+.chat-embed .embed-stamp span{color:var(--success);font-size:11px;font-weight:650}
+.news-screen #n-preview{border-left:3px solid var(--exception)}
+.news-screen #n-preview[data-outcome=Preview]{border-color:var(--success)}
+.news-screen #n-preview[data-outcome=Empty]{border-color:#8293aa}
+#n-preview[data-outcome=Preview] #n-title{color:var(--success)}
+#n-preview:not([data-outcome=Preview]) #n-title{color:var(--exception)}
+@media(max-width:400px){.chat-embed{padding:9px}.chat-embed .embed-stamp,.chat-embed .embed-stamp span{font-size:10px}.chat-embed .embed-fields span{font-size:11px}}
