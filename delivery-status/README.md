@@ -33,3 +33,9 @@ python verify.py
 This translates the BigQuery SQL to DuckDB, runs its eight assertions and checks all 54,000 outcomes with separate Python logic. Results are in [`evidence/`](evidence/).
 
 The SQL has not been run in BigQuery, so cost and speed are unmeasured. It assumes one final scan per delivery. Redelivery attempts would need their own rule.
+
+---
+
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=webhook)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#webhook)
+
+The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.

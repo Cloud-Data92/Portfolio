@@ -22,3 +22,9 @@ python run.py
 ```
 
 The data can't show how many orders would have been placed without a discount, so the discount pattern is a lead to investigate, not a proven cause.
+
+---
+
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=commerce)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#commerce)
+
+The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.

@@ -37,3 +37,9 @@ python run.py
 ```
 
 The data is synthetic, with faults planted on purpose. It ran locally in DuckDB, not in a production scheduler. The 120-minute rule is strict, and a real threshold would depend on who uses the data.
+
+---
+
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=pipeline)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#pipeline)
+
+The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.

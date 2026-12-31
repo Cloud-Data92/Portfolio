@@ -1,10 +1,27 @@
-# Matthew Cicco
+[![Matthew Cicco — Data modeling, BI and systems integration](docs/assets/github-banner.png)](https://cloud-data92.github.io/Portfolio/)
 
-**Data Analytics | BigQuery SQL | Data Modeling | Tableau | System Integrations**
+[Explore the Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [Services](https://cloud-data92.github.io/Portfolio/#services) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
-## Scenario Lab
+# Scenario Lab
 
-Start with [the batch investigation](docs/lab/pipeline.js), [webhook precedence](docs/lab/webhook.js) or [capacity allocation](docs/lab/capacity.js). Explore risk triage, billing and contribution in the same interface. All use one synthetic ledger. The [warehouse runbook](warehouse/README.md) follows five feeds through a failed load, retry and replay. The [lineage guide](docs/lineage.html) connects metrics to source keys.
+I built these independent investigations around a single synthetic order ledger. Change a rule, inspect a record and compare the result with the SQL.
+
+| Investigation | What to try |
+| --- | --- |
+| [Pipeline reliability](https://cloud-data92.github.io/Portfolio/lab/?case=pipeline) | Start with 216 rows on both sides. Find the 12 missing IDs and their replacements. |
+| [Webhook integration](https://cloud-data92.github.io/Portfolio/lab/?case=webhook) | Replay a dispatch after delivery and compare the receipt clock with business time. |
+| [Capacity planning](https://cloud-data92.github.io/Portfolio/lab/?case=capacity) | Change flex coverage and see which markets lose usable slots. |
+| [Risk signals](https://cloud-data92.github.io/Portfolio/lab/?case=risk) | Tighten the threshold and check precision against injected labels. |
+| [Billing reconciliation](https://cloud-data92.github.io/Portfolio/lab/?case=billing) | Freeze an old rate card and inspect the new exceptions. |
+| [Contribution margin](https://cloud-data92.github.io/Portfolio/lab/?case=commerce) | Compare paid acquisition costs with net contribution by product. |
+
+## [Replay a failed warehouse load](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
+
+A late batch fails after the event merge. Follow the rollback, retry and second replay. Delivery totals recover while the fact count stays stable on replay.
+
+[![Recorded DuckDB replay with 5,438 delivered orders and 33,025 unique facts](docs/assets/warehouse-corrected.png)](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
+
+[Warehouse runbook](warehouse/README.md) · [Metric lineage](https://cloud-data92.github.io/Portfolio/lineage.html) · [SQL models](docs/lab/sql/) · [Tests](tests/)
 
 ### Run locally
 
@@ -30,7 +47,7 @@ Download scenario inputs as CSV. Register each with DuckDB using its button name
 
 ## Professional experience
 
-I enjoy solving complex data and systems problems, tracing issues across upstream and downstream processes, and figuring out why numbers don't match.
+I build reporting and trace discrepancies across operational systems. One audit uncovered a six-month carrier billing issue that led to approximately $500K in one-time recovery.
 
 In nearly seven years at a national retailer, I worked across:
 
@@ -40,6 +57,8 @@ In nearly seven years at a national retailer, I worked across:
 - **Capacity planning:** a nationwide approach built from historical demand and market coverage data
 
 [Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
+
+## Original projects
 
 [![Tableau dashboard with one tile per data load and the wrong records in the selected load](docs/assets/pipeline-health.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
 

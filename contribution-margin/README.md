@@ -38,3 +38,9 @@ python run.py
 ```
 
 Orders, buyers, fees and fulfillment costs are synthetic. The waterfall shows what changed in the accounts, not what caused it. The model ran locally in DuckDB.
+
+---
+
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=commerce)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#commerce)
+
+The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.

@@ -16,3 +16,9 @@ Click a community on the map, or a cell in the grid, to see what is behind its n
 - [`deliveries.csv`](deliveries.csv) has one row per completed delivery. The workbook packages these as totals.
 
 Deliveries and carriers are synthetic. The map uses public [City of Chicago community area boundaries](https://data.cityofchicago.org/Facilities-Geographic-Boundaries/Boundaries-Community-Areas/igwz-8jzy), and the nine zones are my own grouping. The street background comes from Tableau (© Mapbox, © OpenStreetMap). Route mix can differ by area, so this shows where to look, not who is at fault.
+
+---
+
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=capacity)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#capacity)
+
+The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.
