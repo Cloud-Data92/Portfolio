@@ -233,6 +233,79 @@
             </div>
           </article>
         </div>
+        <div class="systems-heading" id="project-demos">
+          <div><div class="eyebrow">Personal engineering / interactive recreations</div>
+          <h3>See the systems in action.</h3>
+          <p>Replay synthetic events through the interfaces. These are new, browser-based demonstrations inspired by my earlier personal projects, not live services or original production screenshots.</p></div>
+          <span class="badge">No live connections</span>
+        </div>
+        <div class="systems-grid">
+          <article class="system-card market-card" aria-labelledby="market-title">
+            <div class="sys-intro">
+              <span class="project-tag">01 / Python + AWS EC2</span>
+              <h3 id="market-title">PolyBot: market-data telemetry</h3>
+              <p>Historical personal trading-system project. The engineering focus is asynchronous ingestion, state persistence, API health and operational visibility.</p>
+            </div>
+            <div class="sys-screen market-screen" id="market-demo">
+              <div class="sys-toolbar"><div><span class="signal-dot"></span> POLYBOT <span class="sys-sub">/ OBSERVABILITY</span></div><span class="sys-label">Simulated replay</span></div>
+              <div class="sys-metrics">
+                <div><span>Events received</span><strong id="m-received">1</strong></div>
+                <div><span>Persisted</span><strong id="m-persisted">1</strong></div>
+                <div><span>Latest latency</span><strong id="m-latency">92<small> ms</small></strong></div>
+              </div>
+              <div class="sys-chart">
+                <div class="chart-caption"><span>Sample market index <small>· synthetic units</small></span><strong id="m-index">100.0</strong></div>
+                <svg id="m-chart" viewBox="0 0 500 156" preserveAspectRatio="none" role="img" aria-label="Illustrative market index history">
+                  <defs><linearGradient id="pulse-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#33465d" stroke-width="1" stroke-dasharray="4 5"><path d="M0 20H500M0 64H500M0 108H500M0 150H500"/></g>
+                  <path id="m-area" fill="url(#pulse-fill)"/><polyline id="m-line" fill="none" stroke="#6bb8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle id="m-point" r="4.8" fill="#fff" stroke="#6bb8ff" stroke-width="2"/>
+                </svg>
+                <div class="chart-ticks"><span>Replay start</span><span id="m-counter">01 / 12</span><span>Replay end</span></div>
+              </div>
+              <div class="sys-log-head"><span>Event stream</span><span id="m-health">Healthy</span></div>
+              <div class="sys-log" id="m-log" aria-label="Latest simulated events"></div>
+              <div class="sys-actions">
+                <button type="button" id="m-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
+                <button type="button" id="m-step">Next event →</button>
+                <button type="button" id="m-reset">Reset</button>
+              </div>
+              <p class="sys-foot">Synthetic telemetry only. No prices, signals, orders or accounts are connected.</p>
+            </div>
+            <div class="system-stack"><span>HTTPX</span><span>Async I/O</span><span>SQLite</span><span>HTML / JS</span><span>EC2</span></div>
+          </article>
+          <article class="system-card news-card" aria-labelledby="news-title">
+            <div class="sys-intro">
+              <span class="project-tag">02 / RSS + JSON + Discord</span>
+              <h3 id="news-title">Public-news monitoring &amp; alerting</h3>
+              <p>Adapted from my personal War Monitor and Discord alerting work: normalize reports, eliminate duplicates, validate timestamps and format concise notification previews.</p>
+            </div>
+            <div class="sys-screen news-screen" id="news-demo">
+              <div class="sys-toolbar"><div><span class="signal-dot"></span> EVENT INTELLIGENCE <span class="sys-sub">/ DRY RUN</span></div><span class="sys-label">Fictional reports</span></div>
+              <div class="sys-metrics">
+                <div><span>Received</span><strong id="n-received">4</strong></div>
+                <div><span>Accepted</span><strong id="n-unique">3</strong></div>
+                <div><span>Alert previews</span><strong id="n-alerts">3</strong></div>
+              </div>
+              <div class="news-flow"><span>RSS / JSON</span><b>→</b><span>Normalize</span><b>→</b><span>Dedup</span><b>→</b><span>Preview</span></div>
+              <div class="news-tabs" role="group" aria-label="Filter alert receipts">
+                <button type="button" data-feed-filter="all" aria-pressed="true">All</button><button type="button" data-feed-filter="preview" aria-pressed="false">Previews</button><button type="button" data-feed-filter="filtered" aria-pressed="false">Filtered</button>
+              </div>
+              <div class="news-feed" id="n-feed" aria-label="Simulated news receipts"></div>
+              <div class="discord-sample" id="n-preview" aria-live="polite">
+                <div class="discord-head"><span class="discord-avatar" aria-hidden="true">◈</span><b>Event Monitor</b><span>APP</span><small>PREVIEW · NOT SENT</small></div>
+                <div class="discord-embed"><b id="n-title">Regional rail timetable updated</b><p id="n-detail">A fictional public notice was normalized for review.</p><span id="n-meta">Transport · public feed · new record</span></div>
+              </div>
+              <div class="sys-actions">
+                <button type="button" id="n-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
+                <button type="button" id="n-step">Next report →</button>
+                <button type="button" id="n-reset">Reset</button>
+              </div>
+              <p class="sys-foot">All stories and sources are fictional. Alerts are local previews, never sent.</p>
+            </div>
+            <div class="system-stack"><span>Node.js</span><span>Python</span><span>RSS / JSON</span><span>Dedup</span><span>Discord</span></div>
+          </article>
+        </div>
         <div class="project-support">
           <div>
             <strong
