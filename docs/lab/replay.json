@@ -1,0 +1,234 @@
+[
+  {
+    "title": "Late batch",
+    "run": "LAB-01",
+    "orders": 5438,
+    "delivered": 4943,
+    "naive": 4943,
+    "facts": 27093,
+    "rejected": 146,
+    "raw": 27770,
+    "audit": [
+      [
+        "LAB-01",
+        "20251229T000000Z/capacity.parquet",
+        252,
+        "de2b85d4b0c84c37ec6d74683802afea3c705423e8ab51bede5b74b2890f800d",
+        "COMMITTED",
+        0
+      ],
+      [
+        "LAB-01",
+        "20251229T000000Z/events.parquet",
+        11121,
+        "30857f2359ba7fbcd7fc2302cfa0e368a9ce97f6160751c981b242bc31d3414f",
+        "COMMITTED",
+        146
+      ],
+      [
+        "LAB-01",
+        "20251229T000000Z/invoices.parquet",
+        5521,
+        "7992d39f869c3407a5e6fd017d371f425e1e04ef9fdfae65f8c885f8ea0c3741",
+        "COMMITTED",
+        0
+      ],
+      [
+        "LAB-01",
+        "20251229T000000Z/orders.parquet",
+        5438,
+        "3760fb3b00fd5f2be144cb3223c0aa9d1506e05ce036c50a4fb41907ce766d5c",
+        "COMMITTED",
+        0
+      ],
+      [
+        "LAB-01",
+        "20251229T000000Z/snapshots.parquet",
+        5438,
+        "daa0dd5c39f92108742bb9ed553e8a1a9f89bb453d1b8e3b82e53d82ee1e9a3d",
+        "COMMITTED",
+        0
+      ]
+    ],
+    "trace": [
+      [
+        "O-000017",
+        "En route",
+        "En route",
+        "R-O-000017",
+        "2025-12-01 12:39:00",
+        "2025-12-01 12:40:00"
+      ],
+      [
+        "O-000029",
+        "Canceled",
+        "Canceled",
+        "P-O-000029",
+        "2025-12-01 18:50:00",
+        "2025-12-01 18:51:00"
+      ],
+      [
+        "O-000031",
+        "Delivered",
+        "Delivered",
+        "P-O-000031",
+        "2025-12-01 19:38:00",
+        "2025-12-01 19:39:00"
+      ]
+    ]
+  },
+  {
+    "title": "Load failed",
+    "run": "LAB-02",
+    "orders": 5438,
+    "delivered": 4943,
+    "naive": 4943,
+    "facts": 27093,
+    "rejected": 146,
+    "raw": 27770,
+    "audit": [
+      [
+        "LAB-02",
+        "20251229T060000Z/events.parquet",
+        670,
+        "e8556c7e5e46f54ca7fa7be77e52be12159af1f908f5e9c90361457e7f9c2f55",
+        "FAILED",
+        0
+      ]
+    ],
+    "trace": [
+      [
+        "O-000017",
+        "En route",
+        "En route",
+        "R-O-000017",
+        "2025-12-01 12:39:00",
+        "2025-12-01 12:40:00"
+      ],
+      [
+        "O-000029",
+        "Canceled",
+        "Canceled",
+        "P-O-000029",
+        "2025-12-01 18:50:00",
+        "2025-12-01 18:51:00"
+      ],
+      [
+        "O-000031",
+        "Delivered",
+        "Delivered",
+        "P-O-000031",
+        "2025-12-01 19:38:00",
+        "2025-12-01 19:39:00"
+      ]
+    ]
+  },
+  {
+    "title": "Retry committed",
+    "run": "LAB-03",
+    "orders": 5438,
+    "delivered": 5438,
+    "naive": 5279,
+    "facts": 33025,
+    "rejected": 146,
+    "raw": 33878,
+    "audit": [
+      [
+        "LAB-03",
+        "20251229T060000Z/events.parquet",
+        670,
+        "e8556c7e5e46f54ca7fa7be77e52be12159af1f908f5e9c90361457e7f9c2f55",
+        "COMMITTED",
+        0
+      ],
+      [
+        "LAB-03",
+        "20251229T060000Z/snapshots.parquet",
+        5438,
+        "7832dec297f39b7dc97484515917e3cf16c6b15c299ea89981ffcfaa8a2df194",
+        "COMMITTED",
+        0
+      ]
+    ],
+    "trace": [
+      [
+        "O-000017",
+        "Delivered",
+        "Delivered",
+        "P-O-000017",
+        "2025-12-01 13:36:00",
+        "2025-12-29 04:00:00"
+      ],
+      [
+        "O-000029",
+        "Delivered",
+        "Delivered",
+        "P-O-000029",
+        "2025-12-01 18:50:00",
+        "2025-12-29 04:00:00"
+      ],
+      [
+        "O-000031",
+        "Delivered",
+        "Shipped",
+        "P-O-000031",
+        "2025-12-01 19:38:00",
+        "2025-12-01 19:39:00"
+      ]
+    ]
+  },
+  {
+    "title": "Replay verified",
+    "run": "LAB-04",
+    "orders": 5438,
+    "delivered": 5438,
+    "naive": 5279,
+    "facts": 33025,
+    "rejected": 146,
+    "raw": 33878,
+    "audit": [
+      [
+        "LAB-04",
+        "20251229T060000Z/events.parquet",
+        670,
+        "e8556c7e5e46f54ca7fa7be77e52be12159af1f908f5e9c90361457e7f9c2f55",
+        "COMMITTED",
+        0
+      ],
+      [
+        "LAB-04",
+        "20251229T060000Z/snapshots.parquet",
+        5438,
+        "7832dec297f39b7dc97484515917e3cf16c6b15c299ea89981ffcfaa8a2df194",
+        "COMMITTED",
+        0
+      ]
+    ],
+    "trace": [
+      [
+        "O-000017",
+        "Delivered",
+        "Delivered",
+        "P-O-000017",
+        "2025-12-01 13:36:00",
+        "2025-12-29 04:00:00"
+      ],
+      [
+        "O-000029",
+        "Delivered",
+        "Delivered",
+        "P-O-000029",
+        "2025-12-01 18:50:00",
+        "2025-12-29 04:00:00"
+      ],
+      [
+        "O-000031",
+        "Delivered",
+        "Shipped",
+        "P-O-000031",
+        "2025-12-01 19:38:00",
+        "2025-12-01 19:39:00"
+      ]
+    ]
+  }
+]
