@@ -31,8 +31,8 @@
           <div>
             <h1>Data modeling, BI &amp;<br /><em>systems integration.</em></h1>
             <p>
-              I’m Matthew Cicco. I build reliable reporting, reconcile data
-              across systems and trace operational issues back to their source.
+              I’m Matthew Cicco. I build dashboards and trace discrepancies back
+              to the records that caused them.
             </p>
             <div class="links">
               <a href="#lab" class="btn">Explore Scenario Lab <span>↓</span></a
@@ -44,6 +44,7 @@
           <img src="assets/network.svg" alt="" width="620" height="420" />
         </div>
       </section>
+      <section id="batch" aria-label="Batch comparison"></section>
       <section id="lab" class="wrap">
         <div class="sectionhead">
           <div>
@@ -61,6 +62,35 @@
             alerts.</span
           ><strong>Trace events →</strong></a
         >
+      </section>
+      <section class="wrap" id="archive">
+        <div class="intro">
+          <h2>Tableau dashboards</h2>
+          <p>
+            Preview five dashboards built with synthetic data. Open any workbook
+            in Tableau Public to explore the details.
+          </p>
+        </div>
+        <div id="originals"></div>
+        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
+        <details class="archive-notes" id="archive-notes">
+          <summary>Original SQL studies</summary>
+          <h3 id="delivery-status">Delivery status</h3>
+          <p>
+            Receipt order left 3,417 deliveries open. Ranking by event time
+            brought that down to 606.
+            <a href="lab/?case=webhook">Try the webhook simulation →</a>
+          </p>
+          <h3 id="trade-log">Trade log</h3>
+          <p>
+            Removing 49 repeated settlements reduced the synthetic log to 1,423
+            distinct positions.
+            <a
+              href="https://github.com/Cloud-Data92/Portfolio/blob/main/trade-log/models.sql"
+              >Read the original SQL on GitHub ↗</a
+            >
+          </p>
+        </details>
       </section>
       <section class="wrap band" id="experience">
         <div>
@@ -135,35 +165,6 @@
             </p>
           </div>
         </div>
-      </section>
-      <section class="wrap" id="archive">
-        <div class="intro">
-          <h2>Tableau dashboards</h2>
-          <p>
-            Choose a preview, then open the live workbook to explore its
-            synthetic data.
-          </p>
-        </div>
-        <div id="originals"></div>
-        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
-        <details class="archive-notes" id="archive-notes">
-          <summary>Original SQL studies</summary>
-          <h3 id="delivery-status">Delivery status</h3>
-          <p>
-            Receipt order left 3,417 deliveries open. Ranking by event time
-            brought that down to 606.
-            <a href="lab/?case=webhook">Try the webhook simulation →</a>
-          </p>
-          <h3 id="trade-log">Trade log</h3>
-          <p>
-            Removing 49 repeated settlements reduced the synthetic log to 1,423
-            distinct positions.
-            <a
-              href="https://github.com/Cloud-Data92/Portfolio/blob/main/trade-log/models.sql"
-              >Read the original SQL on GitHub ↗</a
-            >
-          </p>
-        </details>
       </section>
     </main>
     <footer></footer>

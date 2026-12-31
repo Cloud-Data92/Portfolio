@@ -4,8 +4,22 @@ export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const candidates = document.querySelectorAll(
-    "#lab .sectionhead, #cases > *, .band > div:first-child, .story, #archive .intro, .workbook, footer .wrap",
+    "#lab .sectionhead, #cases > *, .band > div:first-child, .story, #archive .intro, footer .wrap",
   );
+  // Reveal plot geometry once. The data labels stay in place.
+  const charts = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.24) continue;
+        charts.unobserve(entry.target);
+        if (!reduced.matches) entry.target.classList.add("drawn");
+      }
+    },
+    { threshold: 0.24 },
+  );
+  document
+    .querySelectorAll(".case .visual")
+    .forEach((chart) => charts.observe(chart));
   const reveal = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting, boundingClientRect } of entries) {
       if (!isIntersecting) continue;

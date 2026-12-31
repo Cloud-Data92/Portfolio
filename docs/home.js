@@ -1,3 +1,4 @@
+import { initStory } from "./story.js";
 import { initGallery } from "./gallery.js";
 import { initMotion } from "./motion.js";
 import { shell, read, fail, tableau } from "./lab/shell.js";
@@ -14,6 +15,8 @@ try {
   document.querySelector("#cases").innerHTML = Object.entries(cases)
     .map(([key, s], i) => {
       const r = s.run(data, defaults(s));
+      if (key === "pipeline")
+        initStory(document.querySelector("#batch"), r.rows);
       return `<article class="case"><a class="case-body" href="lab/?case=${key}"><div class="casehead"><span class="num">0${i + 1}</span><h3>${s.name}</h3><span class="go">↗</span></div><p>${s.question}</p><div class="visual">${preview(key, r)}</div><strong>${r.correct}</strong><small>${s.stack}</small></a>${related[key] ? `<div class="vizlinks"><b>Tableau</b>${dashboardLinks(key)}</div>` : ""}</article>`;
     })
     .join("");
