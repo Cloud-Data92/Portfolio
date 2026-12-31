@@ -39,7 +39,7 @@ The first drop is stamped 20251229T000000Z. The 060000Z drop contains delayed we
 | LAB-03 | Retry both files | 33,878 | 33,025 | 5,438 |
 | LAB-04 | Repeat late drop | 33,878 | 33,025 | 5,438 |
 
-146 invalid receipts stay quarantined. Counting by arrival would close 5,279. Failure rows count attempted input, including rolled back data. load_audit stores real load timestamps. replay.json omits wall-clock times so it regenerates deterministically. The walkthrough reads that file and never writes to a database. For another retry, open the generated database read/write in Python and call `warehouse.run.load(db, "20251229T060000Z", "LAB-05")` with a fresh run ID. Run from the repo root. Batches are immutable. An altered file should be restored from the same seed or given a fresh batch ID.
+146 invalid receipts stay quarantined. Counting by arrival would close 5,279. Failure rows count attempted input, including rolled back data. load_audit stores real load timestamps. The public replay.json uses the paired CSV digest and omits wall-clock times because Parquet encodings can vary across platforms. The loader verifies each actual Parquet checksum and stores it in raw.load_audit. The walkthrough reads that file and never writes to a database. For another retry, open the generated database read/write in Python and call `warehouse.run.load(db, "20251229T060000Z", "LAB-05")` with a fresh run ID. Run from the repo root. Batches are immutable. An altered file should be restored from the same seed or given a fresh batch ID.
 
 ## Snowflake port
 

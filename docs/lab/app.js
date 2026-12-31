@@ -415,7 +415,7 @@ function replay() {
       run,
       source,
       rows,
-      checksum,
+      csv_sha256: checksum,
       status,
       rejects,
     }),
@@ -478,16 +478,16 @@ function replay() {
     panel(
       "Load audit",
       table(
-        ["File", "Rows", "Result", "Rejected", "SHA-256 prefix"],
+        ["File", "Rows", "Result", "Rejected", "Paired CSV SHA-256 prefix"],
         audit.map((x) => [
           x.source,
           x.rows,
           x.status,
           x.rejects,
-          x.checksum.slice(0, 12),
+          x.csv_sha256.slice(0, 12),
         ]),
       ) + download("audit", "Audit CSV"),
-      "Attempted rows · actual load timestamps are stored in raw.load_audit. Full digests in CSV.",
+      "Attempted rows · actual load timestamps are stored in raw.load_audit. Export includes full paired CSV digests. Parquet digests stay in the local audit.",
     ) +
     panel(
       "Reproduce the run",

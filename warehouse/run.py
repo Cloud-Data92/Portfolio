@@ -82,8 +82,12 @@ def exercise(db, manifest, root=ROOT):
         facts, = db.execute("SELECT count(*) FROM analytics.facts").fetchone()
         rejected, = db.execute("SELECT count(*) FROM staging.rejections").fetchone()
         raw, = db.execute("SELECT count(*) FROM raw.receipts").fetchone()
-        rows = db.execute("""SELECT run_id,source_file,row_count,checksum,status,rejection_count
-                           FROM raw.load_audit WHERE run_id=? ORDER BY source_file""",[run]).fetchall()
+        # Parquet encodings can vary by platform. The actual load audit retains
+        # the exact Parquet digest. Publish the paired canonical CSV digest.
+        rows = db.execute("""SELECT a.run_id, a.source_file, a.row_count, m.csv_sha256,
+                                  a.status, a.rejection_count
+                           FROM raw.load_audit a JOIN raw.manifest m USING (source_file)
+                           WHERE a.run_id=? ORDER BY a.source_file""", [run]).fetchall()
         trace = db.execute("""SELECT order_id,status,latest_received,record_id,event_at,ingested_at
              FROM analytics.deliveries WHERE order_id IN ('O-000017','O-000029','O-000031')
              ORDER BY order_id""").fetchall()
