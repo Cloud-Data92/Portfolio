@@ -130,7 +130,6 @@ input[type="search"] {
   color: white;
   background: var(--blue);
   border-color: transparent;
-  transition: background 0.18s;
 }
 .btn span,
 .go {
