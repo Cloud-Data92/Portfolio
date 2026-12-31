@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="../assets/mark.svg" type="image/svg+xml" />
+    <title>Transaction triage | Matthew Cicco</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script type="module" src="triage.js"></script>
+  </head>
+  <body>
+    <header></header>
+    <main class="wrap triage">
+      <div class="toolbar top">
+        <a href="./?case=risk">← Risk signals</a
+        ><span class="badge">Synthetic data</span>
+      </div>
+      <div class="eyebrow">Transaction triage</div>
+      <h1>Which transactions need a second look?</h1>
+      <p>
+        Move the threshold, then inspect the evidence. These illustrative scores
+        prioritize human review. They cannot establish fraud or block a
+        transaction.
+      </p>
+      <section class="triage-panel" aria-label="Illustrative review queue">
+        <div class="queue">
+          <div class="threshold">
+            <label for="limit">Review threshold</label
+            ><output id="level" for="limit">60 points</output>
+          </div>
+          <input
+            id="limit"
+            type="range"
+            min="5"
+            max="100"
+            step="5"
+            value="60"
+            aria-describedby="rule"
+          />
+          <p id="rule">Review at or above the threshold.</p>
+          <p class="summary" role="status"></p>
+          <div
+            id="samples"
+            role="group"
+            aria-label="Select a transaction"
+          ></div>
+        </div>
+        <div class="factors" aria-live="polite" aria-atomic="true"></div>
+      </section>
+      <details class="explain">
+        <summary>How the examples work</summary>
+        <p>
+          Six fictional transactions use the shared ledger’s first six seeds for
+          typical amounts. Amount multiples, ten-minute receipt histories,
+          devices and point values are invented for this exercise. “Typical”
+          represents a simulated prior purchase median. The score adds the
+          points shown, up to 100.
+        </p>
+        <p>
+          Count an attempt ID once even if a receipt arrives twice. A missing ID
+          stops scoring until the record can be repaired. Compare the receipt
+          replay with the repeated attempts to see why this matters. There are
+          no verified fraud labels or performance claims.
+        </p>
+        <a href="triage-model.js">Read the scoring code →</a>
+      </details>
+    </main>
+    <footer></footer>
+  </body>
+</html>

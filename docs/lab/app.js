@@ -83,7 +83,7 @@ function shellTop(title, question, intro) {
   )
     .map(([k, v]) => option(k, v.name, key))
     .join("")}</select></div>
- <div class="sectionhead"><div><div class="eyebrow">${title} &nbsp; / &nbsp; Synthetic data</div><h1>${question}</h1><p>${intro}</p>${related[key] ? `<div class="vizlinks"><b>Related Tableau workbooks · separate data</b>${dashboardLinks(key)}</div>` : ""}</div></div>`;
+ <div class="sectionhead"><div><div class="eyebrow">${title} &nbsp; / &nbsp; Synthetic data</div><h1>${question}</h1><p>${intro}</p>${related[key] ? `<div class="vizlinks"><b>Related Tableau workbooks · separate data</b>${dashboardLinks(key)}</div>` : key === "risk" ? '<div class="vizlinks"><a href="triage.html">Related case · Transaction triage →</a></div>' : ""}</div></div>`;
 }
 function controls() {
   return `<aside class="controls"><div class="toolbar"><h2>Scenario</h2><button id="reset">Reset</button></div>${s.controls.map(({ key: k, label, options, date, min, max, step, unit }) => `<label>${label}${options ? `<select data-k="${k}">${options.map((x) => option(x, x, c[k])).join("")}</select>` : date ? `<input data-k="${k}" type="date" min="2025-12-01" max="2025-12-28" value="${c[k]}">` : `<output>${c[k]}${unit}</output><input data-k="${k}" type="range" value="${c[k]}" min="${min}" max="${max}" step="${step}">`}</label>`).join("")}
@@ -101,7 +101,7 @@ function sqlBlock() {
     (m) =>
       `<span class="${m.startsWith("--") ? "comment" : "keyword"}">${m}</span>`,
   );
-  return `<section class="panel" id="sql"><div class="toolbar"><h2>SQL evidence</h2><button id="copy">Copy SQL</button></div><p>Validated locally in DuckDB. BigQuery and Snowflake have not been run. ${warehouse ? "Recorded local run." : "Controls recalculate in JavaScript."}</p><pre tabindex="0"><code>${code}</code></pre><a href="sql/${key}.sql" download>Download query ↓</a></section>`;
+  return `<section class="panel" id="sql" tabindex="-1"><div class="toolbar"><h2>SQL evidence</h2><button id="copy">Copy SQL</button></div>${key === "pipeline" ? '<p>Match the expected IDs to accepted events in both directions. The first anti join finds missing IDs. Reversing it finds unexpected IDs even when totals match. <a href="../lineage.html#pipeline">Metric definitions →</a></p>' : ""}<p>Validated locally in DuckDB. BigQuery and Snowflake have not been run. ${warehouse ? "Recorded local run." : "Controls recalculate in JavaScript."}</p><pre tabindex="0"><code>${code}</code></pre><a href="sql/${key}.sql" download>Download query ↓</a></section>`;
 }
 function charts() {
   let left = "",
@@ -601,6 +601,11 @@ try {
     c = defaults(s);
     log("Loaded defaults");
     scenario();
+  }
+  if (location.hash === "#sql") {
+    await document.fonts.ready;
+    $("#sql").focus({ preventScroll: true });
+    $("#sql").scrollIntoView();
   }
 } catch (e) {
   fail(e);

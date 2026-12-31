@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <title>About Matthew Cicco | Analytics &amp; integration</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module">
+      import { shell } from "./lab/shell.js";
+      shell("./");
+      document
+        .querySelector('nav a[href="./about.html"]')
+        .setAttribute("aria-current", "page");
+    </script>
+  </head>
+  <body class="home about ready">
+    <header></header>
+    <main>
+      <div class="about-lead">
+        <div class="wrap">
+          <div>
+            <div class="eyebrow">About me &nbsp; / &nbsp; Matthew Cicco</div>
+            <h1>
+              When two systems<br />
+              <em>tell different stories.</em>
+            </h1>
+          </div>
+          <div>
+            <p>
+              I start with the decision someone needs to make. Then I follow one
+              record from the source to the report, looking for the first place
+              its meaning changes.
+            </p>
+            <a href="./#lab">Explore my work →</a>
+          </div>
+        </div>
+      </div>
+      <section class="wrap approach">
+        <div>
+          <h2>How I work</h2>
+          <p>
+            Nearly seven years of professional SQL work have taught me to ask
+            what a number represents before trying to explain why it changed.
+          </p>
+        </div>
+        <div class="steps-copy">
+          <article>
+            <h3>Define what counts</h3>
+            <p>
+              Is a sale counted when an order is placed, when payment clears or
+              after refunds? I agree on the event, time window and unit of
+              measurement, then build those rules into SQL models and BI
+              reports.
+            </p>
+          </article>
+          <article>
+            <h3>Follow the handoff</h3>
+            <p>
+              I compare what the upstream system sent with what the downstream
+              system recorded. I helped design a BigQuery table for webhooks and
+              built a Python tool to find missing data. In a billing review,
+              matching charges to delivery records exposed a six-month
+              discrepancy that led to about $500K in one-time recovery.
+            </p>
+          </article>
+          <article>
+            <h3>Test the decision</h3>
+            <p>
+              I built reporting for a network handling more than 20 million
+              deliveries a year. To plan capacity nationwide, I compared
+              historical demand with market coverage. An overall total can hide
+              a local shortage, so the model needs to show where demand exceeds
+              supply.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="independent">
+        <div class="wrap approach">
+          <h2>Independent projects</h2>
+          <div>
+            <p>
+              I deployed a Python event service on AWS EC2, checked API health
+              after restarts and tracked processing delays. I also built alert
+              rules to filter repeats. My warehouse projects use DuckDB and dbt
+              to test models with synthetic data.
+            </p>
+            <div class="links">
+              <a href="lab/events.html">Event replay →</a
+              ><a href="lab/?case=warehouse">Warehouse lab →</a
+              ><a href="./#contact">Get in touch →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>

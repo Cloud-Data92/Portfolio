@@ -1,3 +1,4 @@
+import { initContact } from "./contact.js";
 import { initStory } from "./story.js";
 import { initGallery } from "./gallery.js";
 import { initMotion } from "./motion.js";
@@ -8,6 +9,7 @@ import { cases } from "./lab/catalog.js";
 import { preview } from "./lab/plots.js";
 const initialHash = location.hash;
 shell();
+initContact(document.querySelector("#inquiry"));
 initGallery(document.querySelector("#originals"));
 document.querySelector("#tableau-profile").href = tableau;
 try {
@@ -17,7 +19,7 @@ try {
       const r = s.run(data, defaults(s));
       if (key === "pipeline")
         initStory(document.querySelector("#batch"), r.rows);
-      return `<article class="case"><a class="case-body" href="lab/?case=${key}"><div class="casehead"><span class="num">0${i + 1}</span><h3>${s.name}</h3><span class="go">↗</span></div><p>${s.question}</p><div class="visual">${preview(key, r)}</div><strong>${r.correct}</strong><small>${s.stack}</small></a>${related[key] ? `<div class="vizlinks"><b>Tableau</b>${dashboardLinks(key)}</div>` : ""}</article>`;
+      return `<article class="case"><a class="case-body" href="lab/?case=${key}"><div class="casehead"><span class="num">0${i + 1}</span><h3>${s.name}</h3><span class="go">↗</span></div><p>${s.question}</p><div class="visual">${preview(key, r)}</div><strong>${r.correct}</strong><small>${s.stack}</small></a>${related[key] ? `<div class="vizlinks"><b>Tableau</b>${dashboardLinks(key)}</div>` : key === "risk" ? '<div class="vizlinks"><a href="lab/triage.html">Try transaction triage →</a></div>' : ""}</article>`;
     })
     .join("");
 } catch (e) {

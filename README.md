@@ -15,6 +15,8 @@ I built these independent investigations around a single synthetic order ledger.
 | [Billing reconciliation](https://cloud-data92.github.io/Portfolio/lab/?case=billing) | Freeze an old rate card and inspect the new exceptions. |
 | [Contribution margin](https://cloud-data92.github.io/Portfolio/lab/?case=commerce) | Compare paid acquisition costs with net contribution by product. |
 
+[Transaction triage](https://cloud-data92.github.io/Portfolio/lab/triage.html) is a companion to Risk signals. Move the review threshold and compare repeated attempts with duplicate receipts. Six illustrative transactions use the shared ledger’s first six seeds for baseline amounts. Missing IDs go to data repair. The scoring examples have no verified fraud labels. [Scoring logic](docs/lab/triage-model.js) · [Tests](tests/triage.test.mjs)
+
 ## [Replay a failed warehouse load](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
 
 A late batch fails after the event merge. Follow the rollback, retry and second replay. Delivery totals recover while the fact count stays stable on replay.
@@ -45,7 +47,7 @@ python -c "from pathlib import Path as P; from warehouse.batches import build; f
 
 Download scenario inputs as CSV. Register each with DuckDB using its button name in lowercase, for example `CREATE VIEW manifest AS FROM read_csv_auto('synthetic-pipeline-manifest.csv');` and similarly for packets. Run the corresponding query in docs/lab/sql. CSV times are UTC and monetary inputs are cents. Local tests compare the queries with the JavaScript models using the same synthetic inputs. Snowflake SQL is an unexecuted personal project. BigQuery execution is unverified. dbt and DuckDB here are personal projects.
 
-## Professional experience
+## [Professional experience](https://cloud-data92.github.io/Portfolio/about.html)
 
 I build reporting and trace discrepancies across operational systems. One audit uncovered a six-month carrier billing issue that led to approximately $500K in one-time recovery.
 
