@@ -21,6 +21,7 @@
       content="Explore Matthew Cicco’s interactive SQL, reporting and integration case studies with reproducible synthetic data."
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="systems.css" />
     <script type="module" src="home.js"></script>
   </head>
   <body class="home">
@@ -68,140 +69,274 @@
         id="projects"
         aria-labelledby="projects-title"
       >
-        <div class="sectionhead project-intro">
+        <div class="sectionhead project-intro" id="project-demos">
           <div>
-            <div class="eyebrow">Selected independent work</div>
+            <div class="eyebrow">Independent projects</div>
             <h2 id="projects-title">From data to working systems.</h2>
             <p>
-              Personal projects that extend my BI and data modeling experience
-              into software, cloud operations and reliable automation.
+              Follow a flight, trace a delayed write or catch a repeated headline. Each replay runs locally with
+              synthetic data.
             </p>
           </div>
-          <span class="badge">Personal projects</span>
-        </div>
-        <div class="systems-heading" id="project-demos">
-          <div><div class="eyebrow">Interactive recreations</div>
-          <h3>See the systems in action.</h3>
-          <p>These interactive examples recreate my personal projects with synthetic data. Everything runs in your browser.</p></div>
-          <span class="badge">No live connections</span>
         </div>
         <div class="systems-grid">
-          <article class="system-card aviation-card" aria-labelledby="aviation-title">
-            <div class="sys-intro aviation-intro">
-              <div><span class="project-tag">01 / Geospatial event visualization</span>
-              <h3 id="aviation-title">Civilian aircraft tracker</h3>
-              <p>Select an aircraft to follow its path across a fictional coastline. Each update adds another point to its track.</p></div>
-              <span class="badge">Fictional civil aircraft · sample geography</span>
+          <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
+            <div class="sys-intro">
+              <div>
+                <span class="project-tag">01 &nbsp; / &nbsp; Position history</span>
+                <h3 id="aviation-title">Civilian aircraft tracker</h3>
+              </div>
+              <p>
+                Pick a flight and move through its altitude profile. The map, flight phase and timestamp follow the
+                same position report.
+              </p>
             </div>
             <div class="aviation-console" id="aviation-demo">
-              <div class="aviation-bar"><span><i></i> AIRSPACE REPLAY</span><span>Illustrative · offline</span></div>
+              <div class="aviation-bar">
+                <span><i></i> AIRSPACE REPLAY</span><span>Fictional aircraft and map</span>
+              </div>
               <div class="aviation-body">
                 <div class="aviation-map">
-                  <svg viewBox="0 0 720 378" role="img" aria-label="Fictional coastal geography with three animated civilian aircraft" id="a-map">
+                  <svg
+                    viewBox="0 0 720 378"
+                    role="img"
+                    aria-label="Fictional coastal geography with three animated civilian aircraft"
+                    id="a-map"
+                  >
                     <defs>
-                      <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#b7c9d0" stroke-opacity=".28"/></pattern>
-                      <filter id="map-shadow"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".24"/></filter>
+                      <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                        <path d="M36 0H0V36" fill="none" stroke="#b7c9d0" stroke-opacity=".28" />
+                      </pattern>
+                      <filter id="map-shadow">
+                        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".24" />
+                      </filter>
                     </defs>
-                    <rect width="720" height="378" fill="#dce9ed"/>
-                    <path d="M0 0H465L451 32 489 66 468 94 512 126 481 153 496 185 459 212 443 252 383 262 370 300 330 316 306 378H0Z" fill="#eaf0e7" stroke="#b9c9c3" stroke-width="2"/>
-                    <path d="M560 26l41 21 31-5 22 31-43 22-35-18-27-24z M553 243l28-18 42 13 11 30-29 25-43-12z" fill="#eaf0e7" stroke="#b9c9c3"/>
-                    <rect width="720" height="378" fill="url(#map-grid)"/>
-                    <g fill="none" stroke="#c1cdc6" stroke-width="1.4"><path d="M0 104L116 131 177 83 292 107 386 78 462 92M12 282L103 210 215 239 340 200 459 212M84 0L116 131 103 210 140 378M285 0L292 107 340 200 306 378M0 339L103 210 177 83 200 0"/></g>
-                    <g fill="#667b7e" font-size="11" font-weight="600" letter-spacing="1.2"><text x="112" y="92">NORTH BAY</text><text x="257" y="276">CEDAR POINT</text><text x="582" y="217" transform="rotate(-12 582 217)">OUTER SOUND</text></g>
-                    <g fill="#77918d"><circle cx="177" cy="83" r="3.5"/><circle cx="292" cy="250" r="3.5"/><circle cx="103" cy="210" r="3.5"/></g>
+                    <rect width="720" height="378" fill="#dce9ed" />
+                    <path
+                      d="M0 0H465L451 32 489 66 468 94 512 126 481 153 496 185 459 212 443 252 383 262 370 300 330 316 306 378H0Z"
+                      fill="#eaf0e7"
+                      stroke="#b9c9c3"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M560 26l41 21 31-5 22 31-43 22-35-18-27-24z M553 243l28-18 42 13 11 30-29 25-43-12z"
+                      fill="#eaf0e7"
+                      stroke="#b9c9c3"
+                    />
+                    <rect width="720" height="378" fill="url(#map-grid)" />
+                    <g fill="none" stroke="#c1cdc6" stroke-width="1.4">
+                      <path
+                        d="M0 104L116 131 177 83 292 107 386 78 462 92M12 282L103 210 215 239 340 200 459 212M84 0L116 131 103 210 140 378M285 0L292 107 340 200 306 378M0 339L103 210 177 83 200 0"
+                      />
+                    </g>
+                    <g fill="#40595e" font-size="11" font-weight="600" letter-spacing="1.2">
+                      <text x="112" y="92">NORTH BAY</text>
+                      <text x="257" y="276">CEDAR POINT</text>
+                      <text x="582" y="217" transform="rotate(-12 582 217)">OUTER SOUND</text>
+                    </g>
+                    <g fill="#77918d">
+                      <circle cx="177" cy="83" r="3.5" />
+                      <circle cx="292" cy="250" r="3.5" />
+                      <circle cx="103" cy="210" r="3.5" />
+                    </g>
                     <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
                     <g id="a-planes"></g>
-                    <g transform="translate(673 28)" fill="#546c75"><path d="M0 0L-5 12 0 9 5 12Z"/><text x="-4" y="-3" font-size="10">N</text></g>
-                    <g font-size="10" fill="#53666d"><text x="15" y="359">SCHEMATIC MAP · NOT REAL FLIGHT DATA</text></g>
+                    <g transform="translate(673 28)" fill="#546c75">
+                      <path d="M0 0L-5 12 0 9 5 12Z" />
+                      <text x="-4" y="-3" font-size="10">N</text>
+                    </g>
+                    <g font-size="10" fill="#334b50">
+                      <text x="15" y="359">SCHEMATIC MAP · NOT REAL FLIGHT DATA</text>
+                    </g>
                   </svg>
-                  <div class="aviation-map-label"><span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span></div>
+                  <div class="aviation-map-label">
+                    <span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span>
+                  </div>
                 </div>
                 <aside class="aviation-side" aria-label="Select simulated aircraft">
                   <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
                   <div id="a-flight-list"></div>
-                  <div class="flight-detail"><span>SELECTED RECORD</span><strong id="a-flight-id">DEMO 01</strong><div id="a-detail">Sample position update</div><small>Position history · synthetic replay</small></div>
+                  <div class="flight-detail">
+                    <span id="a-flight-id"></span><strong id="a-height"></strong>
+                    <div id="a-detail"></div>
+                  </div>
                 </aside>
               </div>
-              <div class="aviation-controls">
-                <div class="sys-actions"><button type="button" id="a-play" class="sys-primary" aria-pressed="false">▶ Play replay</button><button type="button" id="a-step">Next update →</button><button type="button" id="a-reset">Reset</button></div>
-                <span>Moving markers · selectable records · local simulation</span>
+              <div class="altitude">
+                <div class="pair"><b>Altitude history</b><span>12 reports · 5 s apart</span></div>
+                <div id="a-history" role="group" aria-label="Inspect a flight report"></div>
+              </div>
+              <div class="deck">
+                <div class="sys-actions">
+                  <button id="a-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                  <button id="a-step" type="button" aria-label="Next position report">Next →</button>
+                  <button id="a-reset" type="button" aria-label="Reset position report replay">Reset</button>
+                </div>
+                <input id="a-seek" type="range" aria-label="Seek to position report" min="1" max="12" value="1" />
+                <span id="a-counter"></span>
               </div>
             </div>
-            <div class="system-stack"><span>Event feeds</span><span>Geospatial UI</span><span>Record identity</span><span>JavaScript / SVG</span></div>
+            <details class="notes">
+              <summary>How the map follows a moving record</summary>
+              <p>
+                Each aircraft keeps a stable ID across 12 fictional reports. The SVG map interpolates between reports
+                for smooth movement. Only the numbered observations enter the history. Selecting one restores the same
+                position for every aircraft, so you can compare tracks at a shared time. No location service is
+                connected.
+              </p>
+            </details>
           </article>
-          <article class="system-card market-card" aria-labelledby="market-title">
+          <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
             <div class="sys-intro">
-              <span class="project-tag">02 / Python + AWS EC2</span>
-              <h3 id="market-title">PolyBot telemetry</h3>
-              <p>I built PolyBot to process events asynchronously and track API health. This simulation shows how the service handles late or repeated updates.</p>
+              <div>
+                <span class="project-tag">02 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
+                <h3 id="market-title">PolyBot telemetry</h3>
+              </div>
+              <p>
+                I built PolyBot as a personal market-data processor. In this simulation, pause at event 16 to see why
+                an API can respond while writes fall behind.
+              </p>
             </div>
             <div class="sys-screen market-screen" id="market-demo">
-              <div class="sys-toolbar"><div><span class="signal-dot"></span> POLYBOT <span class="sys-sub">/ OBSERVABILITY</span></div><span class="sys-label">Simulated replay</span></div>
-              <div class="sys-metrics">
-                <div><span>Events received</span><strong id="m-received">1</strong></div>
-                <div><span>Persisted</span><strong id="m-persisted">1</strong></div>
-                <div><span>Latest latency</span><strong id="m-latency">92<small> ms</small></strong></div>
+              <div class="console-top">
+                <b>PolyBot <span>/ Event processing</span></b
+                ><span>Synthetic replay</span>
               </div>
-              <div class="sys-chart">
-                <div class="chart-caption"><span>Sample market index <small>· synthetic units</small></span><strong id="m-index">100.0</strong></div>
-                <svg id="m-chart" viewBox="0 0 500 156" preserveAspectRatio="none" role="img" aria-label="Illustrative market index history">
-                  <defs><linearGradient id="pulse-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
-                  <g stroke="#33465d" stroke-width="1" stroke-dasharray="4 5"><path d="M0 20H500M0 64H500M0 108H500M0 150H500"/></g>
-                  <path id="m-area" fill="url(#pulse-fill)"/><polyline id="m-line" fill="none" stroke="#6bb8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle id="m-point" r="4.8" fill="#fff" stroke="#6bb8ff" stroke-width="2"/>
-                </svg>
-                <div class="chart-ticks"><span>Replay start</span><span id="m-counter">01 / 12</span><span>Replay end</span></div>
+              <div class="deck">
+                <div class="sys-actions">
+                  <button id="m-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                  <button id="m-step" type="button" aria-label="Next market receipt">Next →</button>
+                  <button id="m-reset" type="button" aria-label="Reset market receipt replay">Reset</button>
+                </div>
+                <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="12" value="1" />
+                <span id="m-counter"></span>
               </div>
-              <div class="sys-log-head"><span>Event stream</span><span id="m-health">Healthy</span></div>
-              <div class="sys-log" id="m-log" aria-label="Latest simulated events"></div>
-              <div class="sys-actions">
-                <button type="button" id="m-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
-                <button type="button" id="m-step">Next event →</button>
-                <button type="button" id="m-reset">Reset</button>
+              <div class="pipeline-strip">
+                <div>API received<strong id="m-received"></strong></div>
+                <div>Screened out<strong id="m-excluded"></strong></div>
+                <div>Write queue<strong id="m-queue"></strong></div>
+                <div>SQLite stored<strong id="m-persisted"></strong></div>
               </div>
-              <p class="sys-foot">Synthetic telemetry only. No prices, signals, orders or accounts are connected.</p>
+              <div class="ops-grid">
+                <div class="trace-panel">
+                  <div class="pair"><b>API response time</b><strong id="m-latency"></strong></div>
+                  <div class="pair"><span id="m-health"></span><span id="m-peak"></span></div>
+                  <div class="chart-hint">Select a point to inspect · Slow above 250 ms</div>
+                  <svg
+                    id="m-chart"
+                    viewBox="0 0 620 228"
+                    role="img"
+                    aria-label="Synthetic API latency by receipt"
+                  ></svg>
+                  <div class="pair"><span>Stored index · synthetic units</span><b id="m-index"></b></div>
+                  <svg id="m-trend" viewBox="0 0 620 60" aria-hidden="true"></svg>
+                </div>
+                <div class="trace-inspector">
+                  <div class="pair"><b>Receipt inspector</b><span id="m-badge"></span></div>
+                  <div id="m-record"></div>
+                  <div id="m-log" aria-label="Recent receipts"></div>
+                </div>
+              </div>
+              <div class="jump">
+                <span>Inspect</span><button data-tick="5">Repeated ID</button
+                ><button data-tick="16">Writer paused</button><button data-tick="19">Queue drained</button
+                ><button data-tick="21">Late event</button>
+              </div>
+              <p class="sys-foot">Offline simulation only. No prices, signals, orders or accounts are connected.</p>
             </div>
-            <div class="system-stack"><span>HTTPX</span><span>Async I/O</span><span>SQLite</span><span>HTML / JS</span><span>EC2</span></div>
+            <details class="notes">
+              <summary>Deployment, persistence and replay tests</summary>
+              <p>
+                I deployed the original Python service to Ubuntu on AWS EC2. I used SSH and rsync to update the
+                service, managed its Python environment and checked API health after restarts. The service used HTTPX,
+                an asynchronous queue and SQLite persistence.
+              </p>
+              <p>
+                This browser model uses 36 synthetic receipts. It screens repeated IDs and events more than two
+                seconds old. The simulated writer drains up to two records per tick when available. At every step,
+                received equals screened out plus queued plus stored. Seeking rebuilds that state from the beginning
+                without touching a server.
+              </p>
+            </details>
           </article>
-          <article class="system-card news-card" aria-labelledby="news-title">
+          <article class="system-card news-card" aria-labelledby="news-title" id="news">
             <div class="sys-intro">
-              <span class="project-tag">03 / RSS + JSON + Discord</span>
-              <h3 id="news-title">Public-news monitoring &amp; alerting</h3>
-              <p>Two sources can report the same story. This simulation shows how I check timestamps and filter repeats before preparing a Discord notification.</p>
+              <div>
+                <span class="project-tag">03 &nbsp; / &nbsp; RSS, JSON and Discord</span>
+                <h3 id="news-title">Public news monitor</h3>
+              </div>
+              <p>
+                Two sources can describe the same story. Select a receipt to see which headline reached the preview
+                and why another was held back.
+              </p>
             </div>
             <div class="sys-screen news-screen" id="news-demo">
-              <div class="discord-window">
-                <div class="discord-top"><span class="discord-logo">✦</span><b>Event Monitor</b><span>Demo workspace</span></div>
-                <div class="discord-layout">
-                  <div class="discord-rail"><span>CHANNELS</span><b># &nbsp; alert-feed</b><span># &nbsp; system-log</span><span># &nbsp; source-status</span><div><i></i> Local preview</div></div>
-                  <div class="discord-main">
-                    <div class="discord-channel"><b># alert-feed</b><span>SIMULATED</span></div>
-                    <div class="discord-date">REPLAY SESSION</div>
-                    <div id="n-chat" class="discord-chat"></div>
-                    <div class="discord-sample" id="n-preview">
-                      <div class="discord-head"><span class="discord-avatar" aria-hidden="true">◈</span><b>Event Monitor</b><span>APP</span><small>INSPECTED RECEIPT</small></div>
-                      <div class="discord-embed"><b id="n-title">Regional rail timetable updated</b><p id="n-detail">A fictional public notice was normalized for review.</p><span id="n-meta">Transport · public feed · new record</span></div>
-                    </div>
-                    <div class="discord-input"><span>Message #alert-feed</span><b>↗</b></div>
+              <div class="console-top"><b>✦ &nbsp; Event Monitor</b><span>Discord · dry run</span></div>
+              <div class="deck">
+                <div class="sys-actions">
+                  <button id="n-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                  <button id="n-step" type="button" aria-label="Next news receipt">Next →</button>
+                  <button id="n-reset" type="button" aria-label="Reset news receipt replay">Reset</button>
+                </div>
+                <input id="n-seek" type="range" aria-label="Seek to news receipt" min="1" max="12" value="1" />
+                <span id="n-counter"></span>
+              </div>
+              <div class="discord-layout">
+                <div class="discord-rail">
+                  <strong>Channels</strong>
+                  <div role="group" aria-label="News workspace channel">
+                    <button data-channel="alerts"># alert-feed</button><button data-channel="log"># system-log</button
+                    ><button data-channel="sources"># source-status</button>
+                  </div>
+                  <label for="n-source">Source</label>
+                  <select id="n-source">
+                    <option value="">All sources</option>
+                  </select>
+                  <div id="n-counts">
+                    <span>Received <b id="n-received"></b></span><span>Fresh unique <b id="n-unique"></b></span
+                    ><span>Previews <b id="n-alerts"></b></span>
+                  </div>
+                </div>
+                <div class="discord-main">
+                  <div class="pair"><b id="n-heading"></b><span>Fictional feeds</span></div>
+                  <div id="n-chat"></div>
+                </div>
+                <div class="routing">
+                  <div class="pair"><b>Receipt history</b><span id="n-match"></span></div>
+                  <div class="news-tabs" role="group" aria-label="Filter alert receipts">
+                    <button data-feed-filter="all">All</button><button data-feed-filter="preview">Previews</button
+                    ><button data-feed-filter="filtered">Filtered</button>
+                  </div>
+                  <div id="n-feed" class="news-feed"></div>
+                  <div id="n-preview">
+                    <b id="n-title"></b>
+                    <div id="n-meta"></div>
+                    <p id="n-detail"></p>
                   </div>
                 </div>
               </div>
-              <div class="discord-statline"><span>Received <b id="n-received">4</b></span><span>Unique <b id="n-unique">3</b></span><span>Previews <b id="n-alerts">3</b></span></div>
-              <div class="news-tabs" role="group" aria-label="Filter alert receipts">
-                <button type="button" data-feed-filter="all" aria-pressed="true">All</button><button type="button" data-feed-filter="preview" aria-pressed="false">Previews</button><button type="button" data-feed-filter="filtered" aria-pressed="false">Filtered</button>
-              </div>
-              <div class="news-feed" id="n-feed" aria-label="Simulated news receipts"></div>
-              <div class="sys-actions">
-                <button type="button" id="n-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
-                <button type="button" id="n-step">Next report →</button>
-                <button type="button" id="n-reset">Reset</button>
-              </div>
-              <p class="sys-foot">All stories and sources are fictional. Alerts are local previews, never sent.</p>
+              <p class="sys-foot">All stories and sources are fictional. No notifications leave this browser.</p>
             </div>
-            <div class="system-stack"><span>Node.js</span><span>Python</span><span>RSS / JSON</span><span>Dedup</span><span>Discord</span></div>
+            <details class="notes">
+              <summary>How a report becomes a notification</summary>
+              <p>
+                I worked with API and RSS feeds, Python, Node.js and Discord alert formatting. Here the replay
+                converts two input formats to one timestamp and headline, then removes punctuation and normalizes case
+                for matching.
+              </p>
+              <p>
+                The example rejects reports older than a minute, suppresses repeated headlines across sources and
+                allows one preview per source every six seconds. Filtering the display preserves the original
+                decisions. <a href="lab/events.html">Test cooldowns and a SQLite restart →</a>
+              </p>
+            </details>
           </article>
         </div>
-        <div class="story-subheading"><span class="eyebrow">Behind the systems</span><h3>How the pieces fit together.</h3><p>Explore the cloud, data-quality and workflow decisions behind the demonstrations.</p></div>
+        <div class="story-subheading">
+          <span class="eyebrow">More engineering detail</span>
+          <h3>What happens after a restart?</h3>
+          <p>Inspect the architecture, change an alert cooldown or retry a failed warehouse load.</p>
+        </div>
         <div class="project-grid">
           <article class="project-card">
             <div class="project-visual cloud-visual">

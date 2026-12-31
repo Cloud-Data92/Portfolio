@@ -5,7 +5,7 @@ export function initMotion() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const scrollLinked = CSS.supports("animation-timeline: view()");
   const candidates = document.querySelectorAll(
-    "#projects .sectionhead, .systems-heading, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch .band, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
+    "#projects .sectionhead, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch .band, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
   );
   // Reveal plot geometry once. The data labels stay in place.
   const charts = new IntersectionObserver(
