@@ -2664,3 +2664,54 @@ footer .wrap {
 @media(max-width:640px){.aviation-intro{align-items:flex-start;flex-direction:column;gap:8px}.aviation-body{grid-template-columns:1fr}.aviation-side{border-left:0;border-top:1px solid #c4d3d7;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.flight-head{grid-column:1/-1;margin:0}.flight-detail{margin:0;padding:7px 0 0;border-top:0}.aviation-map svg{min-height:0}.aviation-map-label{top:5px;left:5px;padding:4px 6px;font-size:9px}.aviation-map-label>span:first-child{font-size:13px}.aviation-controls{padding:8px 10px}.discord-layout{grid-template-columns:78px minmax(0,1fr)}.discord-rail{padding:8px 4px}.discord-rail b{padding:5px 2px}.discord-main{padding:0 5px 6px}.discord-top{padding:7px}.chat-embed{padding:5px}.news-screen .discord-head small{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.flight-marker{transition:none}.chat-message{animation:none}}
 @media(min-width:901px){.market-screen{display:flex;flex-direction:column}.market-screen .sys-chart svg{height:clamp(160px,18vw,252px)}.market-screen .sys-log{margin-bottom:10px}.market-screen .sys-actions{margin-top:auto}.market-screen .sys-foot{margin-bottom:3px}}
+
+/* A continuous, native-scroll portfolio story, with no scroll snapping or forced navigation. */
+.home header{isolation:isolate}
+.reading-line{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#2e65d8;transform-origin:left;transform:scaleX(0);pointer-events:none}
+.home header nav a[aria-current="location"]{color:#2456be;font-weight:700}
+.home .systems-heading{margin:36px 0 24px}
+.story-subheading{margin:70px 0 20px}
+.story-subheading h3,.tableau-overview-title h3{font-size:clamp(25px,3vw,36px);letter-spacing:-.042em;margin:7px 0;line-height:1.14;color:#10213a}
+.story-subheading p,.tableau-overview-title p{margin:0;color:#536784;font-size:15px;line-height:1.55}
+.home .systems-grid{grid-template-columns:1fr;gap:28px}
+.home .system-card{border-radius:24px}
+.home .aviation-card .sys-intro{padding:27px 29px 24px}
+.home .market-card,.home .news-card{isolation:isolate}
+.home .market-card .sys-intro,.home .news-card .sys-intro{min-height:0}
+.home .market-screen,.home .news-screen{margin:0 18px 0;max-width:none}
+.tableau-overview-title{margin:45px 0 18px}
+.tableau-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tableau-overview-card{display:block;overflow:hidden;background:#fff;border-radius:15px;border:1px solid #d8e4ef;box-shadow:0 9px 25px #19345709;text-decoration:none;color:#1e3556;transition:transform .2s,box-shadow .2s}
+.tableau-overview-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f4f7fa;border-bottom:1px solid #dce5ef}
+.tableau-overview-card>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;padding:13px 15px;align-items:center}
+.tableau-overview-card small{font-size:10px;letter-spacing:.06em;font-weight:650;color:#536784;grid-column:1/-1}
+.tableau-overview-card b{font-size:15px;line-height:1.25}.tableau-overview-card>span>span{color:#2456be;font-weight:750}
+.tableau-overview-card:hover{transform:translateY(-3px);box-shadow:0 14px 32px #19345718}
+.tableau-overview-card:focus-visible{outline:3px solid #2864dd;outline-offset:3px}
+@media(min-width:901px){
+ .home .market-card,.home .news-card{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.4fr);align-items:center;padding:25px 24px 25px}
+ .home .market-card .sys-intro,.home .news-card .sys-intro{grid-column:1;grid-row:1;align-self:center;padding:0 24px 0 4px}
+ .home .market-card .sys-intro h3,.home .news-card .sys-intro h3{font-size:clamp(26px,3.1vw,40px);line-height:1.09}
+ .home .market-card .sys-intro p,.home .news-card .sys-intro p{font-size:16px;line-height:1.65}
+ .home .market-card .sys-screen,.home .news-card .sys-screen{grid-column:2;grid-row:1/3;margin:0;padding:18px;align-self:stretch}
+ .home .market-card .system-stack,.home .news-card .system-stack{grid-column:1;grid-row:2;align-self:start;padding:6px 20px 0 4px}
+ .home .market-card .sys-chart svg{height:195px}
+ .home .news-card{background:#f8fafc}
+ .home .news-screen{padding:14px}
+ .home .discord-layout{grid-template-columns:136px minmax(0,1fr)}
+ .home .discord-chat{min-height:125px}
+}
+@media(max-width:900px){
+ .home .systems-grid{gap:18px}.home .system-card{border-radius:18px}
+ .home .market-card .sys-screen,.home .news-card .sys-screen{margin:0 12px}
+ .home .aviation-card .sys-intro{padding:21px 20px}
+ .story-subheading{margin-top:42px}
+ .tableau-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media(max-width:480px){
+ .home .market-card .sys-screen,.home .news-card .sys-screen{margin:0 7px}
+ .home .aviation-card .sys-intro{padding:19px 15px}
+ .home .systems-heading{margin:26px 0 17px}
+ .tableau-overview{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.tableau-overview-card{transition:none}.tableau-overview-card:hover{transform:none}}

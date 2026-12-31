@@ -4,7 +4,7 @@ export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const candidates = document.querySelectorAll(
-    "#projects .sectionhead, .project-card, .project-support, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, footer .wrap",
+    "#projects .sectionhead, .systems-heading, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch .band, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
   );
   // Reveal plot geometry once. The data labels stay in place.
   const charts = new IntersectionObserver(
@@ -38,7 +38,7 @@ export function initMotion() {
         { once: true },
       );
     }
-  });
+  }, {rootMargin: "0px 0px -8% 0px"});
   const sync = () => {
     reveal.disconnect();
     let lastTop = -1,
@@ -57,4 +57,28 @@ export function initMotion() {
   };
   reduced.addEventListener("change", sync);
   sync();
+  // A passive reading indicator never hijacks scrolling or changes URL/history.
+  const header = document.querySelector("header");
+  const progress = document.createElement("div");
+  progress.className = "reading-line";
+  progress.setAttribute("aria-hidden","true");
+  header.append(progress);
+  const links = [...header.querySelectorAll('nav a[href^="#"], a.btn[href^="#"]')];
+  const chapters = links.map(link => ({link, section:document.querySelector(link.getAttribute("href"))})).filter(c=>c.section);
+  let pending = false;
+  function update() {
+    pending = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = "scaleX(" + Math.min(1, Math.max(0,max>0?scrollY/max:0)) + ")";
+    const current = chapters.filter(c => c.section.getBoundingClientRect().top <= Math.min(220,innerHeight*.38)).at(-1);
+    for (const {link} of chapters) {
+      if (link === current?.link) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+  function queue() { if(!pending){pending=true;requestAnimationFrame(update);} }
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue,{passive:true});
+  if ("ResizeObserver" in window) new ResizeObserver(queue).observe(document.querySelector("main"));
+  update();
 }

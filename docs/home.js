@@ -5,7 +5,7 @@ import { initStory } from "./story.js";
 import { initGallery } from "./gallery.js";
 import { initMotion } from "./motion.js";
 import { shell, read, fail, tableau } from "./lab/shell.js";
-import { dashboardLinks, related } from "./lab/links.js";
+import { dashboardLinks, related, dashboards, dashboardURL } from "./lab/links.js";
 import { ledger, defaults } from "./lab/core.js";
 import { cases } from "./lab/catalog.js";
 import { preview } from "./lab/plots.js";
@@ -13,6 +13,8 @@ const initialHash = location.hash;
 shell();
 initContact(document.querySelector("#inquiry"));
 initGallery(document.querySelector("#originals"));
+document.querySelector("#tableau-overview").innerHTML = Object.entries(dashboards)
+  .map(([id, [title, , img]], i) => `<a class="tableau-overview-card" href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer"><img src="assets/${img}.png" alt="" width="1600" height="1200" loading="lazy"><span><small>0${i + 1} / WORKBOOK</small><b>${title}</b><span aria-hidden="true">↗</span></span></a>`).join("");
 initProjects().catch(console.error);
 initSystems();
 document.querySelector("#tableau-profile").href = tableau;

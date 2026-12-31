@@ -26,7 +26,7 @@
   <body class="home">
     <header></header>
     <main>
-      <section class="hero">
+      <section class="hero" id="top" aria-label="Introduction">
         <div class="wrap">
           <div>
             <h1>Data modeling, BI &amp;<br /><em>systems integration.</em></h1>
@@ -79,6 +79,129 @@
           </div>
           <span class="badge">Personal projects</span>
         </div>
+        <div class="systems-heading" id="project-demos">
+          <div><div class="eyebrow">Interactive recreations</div>
+          <h3>See the systems in action.</h3>
+          <p>Scroll to watch the interfaces come to life. These browser-based demonstrations use fictional data inspired by my earlier personal projects, not live services or original screenshots.</p></div>
+          <span class="badge">No live connections</span>
+        </div>
+        <div class="systems-grid">
+          <article class="system-card aviation-card" aria-labelledby="aviation-title">
+            <div class="sys-intro aviation-intro">
+              <div><span class="project-tag">01 / Geospatial event visualization</span>
+              <h3 id="aviation-title">Aircraft tracker: a moving map</h3>
+              <p>Inspired by my independent aircraft-monitoring work. This browser recreation visualizes position updates as moving tracks with a selectable record history.</p></div>
+              <span class="badge">Fictional civil aircraft · sample geography</span>
+            </div>
+            <div class="aviation-console" id="aviation-demo">
+              <div class="aviation-bar"><span><i></i> AIRSPACE REPLAY</span><span>Illustrative · offline</span></div>
+              <div class="aviation-body">
+                <div class="aviation-map">
+                  <svg viewBox="0 0 720 378" role="img" aria-label="Fictional coastal geography with three animated civilian aircraft" id="a-map">
+                    <defs>
+                      <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#b7c9d0" stroke-opacity=".28"/></pattern>
+                      <filter id="map-shadow"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".24"/></filter>
+                    </defs>
+                    <rect width="720" height="378" fill="#dce9ed"/>
+                    <path d="M0 0H465L451 32 489 66 468 94 512 126 481 153 496 185 459 212 443 252 383 262 370 300 330 316 306 378H0Z" fill="#eaf0e7" stroke="#b9c9c3" stroke-width="2"/>
+                    <path d="M560 26l41 21 31-5 22 31-43 22-35-18-27-24z M553 243l28-18 42 13 11 30-29 25-43-12z" fill="#eaf0e7" stroke="#b9c9c3"/>
+                    <rect width="720" height="378" fill="url(#map-grid)"/>
+                    <g fill="none" stroke="#c1cdc6" stroke-width="1.4"><path d="M0 104L116 131 177 83 292 107 386 78 462 92M12 282L103 210 215 239 340 200 459 212M84 0L116 131 103 210 140 378M285 0L292 107 340 200 306 378M0 339L103 210 177 83 200 0"/></g>
+                    <g fill="#667b7e" font-size="11" font-weight="600" letter-spacing="1.2"><text x="112" y="92">NORTH BAY</text><text x="257" y="276">CEDAR POINT</text><text x="582" y="217" transform="rotate(-12 582 217)">OUTER SOUND</text></g>
+                    <g fill="#77918d"><circle cx="177" cy="83" r="3.5"/><circle cx="292" cy="250" r="3.5"/><circle cx="103" cy="210" r="3.5"/></g>
+                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
+                    <g id="a-planes"></g>
+                    <g transform="translate(673 28)" fill="#546c75"><path d="M0 0L-5 12 0 9 5 12Z"/><text x="-4" y="-3" font-size="10">N</text></g>
+                    <g font-size="10" fill="#53666d"><text x="15" y="359">SCHEMATIC MAP · NOT REAL FLIGHT DATA</text></g>
+                  </svg>
+                  <div class="aviation-map-label"><span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span></div>
+                </div>
+                <aside class="aviation-side" aria-label="Select simulated aircraft">
+                  <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
+                  <div id="a-flight-list"></div>
+                  <div class="flight-detail"><span>SELECTED RECORD</span><strong id="a-flight-id">DEMO 01</strong><div id="a-detail">Sample position update</div><small>Position history · synthetic replay</small></div>
+                </aside>
+              </div>
+              <div class="aviation-controls">
+                <div class="sys-actions"><button type="button" id="a-play" class="sys-primary" aria-pressed="false">▶ Play replay</button><button type="button" id="a-step">Next update →</button><button type="button" id="a-reset">Reset</button></div>
+                <span>Moving markers · selectable records · local simulation</span>
+              </div>
+            </div>
+            <div class="system-stack"><span>Event feeds</span><span>Geospatial UI</span><span>Record identity</span><span>JavaScript / SVG</span></div>
+          </article>
+          <article class="system-card market-card" aria-labelledby="market-title">
+            <div class="sys-intro">
+              <span class="project-tag">02 / Python + AWS EC2</span>
+              <h3 id="market-title">PolyBot: market-data telemetry</h3>
+              <p>Historical personal trading-system project. The engineering focus is asynchronous ingestion, state persistence, API health and operational visibility.</p>
+            </div>
+            <div class="sys-screen market-screen" id="market-demo">
+              <div class="sys-toolbar"><div><span class="signal-dot"></span> POLYBOT <span class="sys-sub">/ OBSERVABILITY</span></div><span class="sys-label">Simulated replay</span></div>
+              <div class="sys-metrics">
+                <div><span>Events received</span><strong id="m-received">1</strong></div>
+                <div><span>Persisted</span><strong id="m-persisted">1</strong></div>
+                <div><span>Latest latency</span><strong id="m-latency">92<small> ms</small></strong></div>
+              </div>
+              <div class="sys-chart">
+                <div class="chart-caption"><span>Sample market index <small>· synthetic units</small></span><strong id="m-index">100.0</strong></div>
+                <svg id="m-chart" viewBox="0 0 500 156" preserveAspectRatio="none" role="img" aria-label="Illustrative market index history">
+                  <defs><linearGradient id="pulse-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="#33465d" stroke-width="1" stroke-dasharray="4 5"><path d="M0 20H500M0 64H500M0 108H500M0 150H500"/></g>
+                  <path id="m-area" fill="url(#pulse-fill)"/><polyline id="m-line" fill="none" stroke="#6bb8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle id="m-point" r="4.8" fill="#fff" stroke="#6bb8ff" stroke-width="2"/>
+                </svg>
+                <div class="chart-ticks"><span>Replay start</span><span id="m-counter">01 / 12</span><span>Replay end</span></div>
+              </div>
+              <div class="sys-log-head"><span>Event stream</span><span id="m-health">Healthy</span></div>
+              <div class="sys-log" id="m-log" aria-label="Latest simulated events"></div>
+              <div class="sys-actions">
+                <button type="button" id="m-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
+                <button type="button" id="m-step">Next event →</button>
+                <button type="button" id="m-reset">Reset</button>
+              </div>
+              <p class="sys-foot">Synthetic telemetry only. No prices, signals, orders or accounts are connected.</p>
+            </div>
+            <div class="system-stack"><span>HTTPX</span><span>Async I/O</span><span>SQLite</span><span>HTML / JS</span><span>EC2</span></div>
+          </article>
+          <article class="system-card news-card" aria-labelledby="news-title">
+            <div class="sys-intro">
+              <span class="project-tag">03 / RSS + JSON + Discord</span>
+              <h3 id="news-title">Public-news monitoring &amp; alerting</h3>
+              <p>Adapted from my personal War Monitor and Discord alerting work: normalize reports, eliminate duplicates, validate timestamps and format concise notification previews.</p>
+            </div>
+            <div class="sys-screen news-screen" id="news-demo">
+              <div class="discord-window">
+                <div class="discord-top"><span class="discord-logo">✦</span><b>Event Monitor</b><span>Demo workspace</span></div>
+                <div class="discord-layout">
+                  <div class="discord-rail"><span>CHANNELS</span><b># &nbsp; alert-feed</b><span># &nbsp; system-log</span><span># &nbsp; source-status</span><div><i></i> Local preview</div></div>
+                  <div class="discord-main">
+                    <div class="discord-channel"><b># alert-feed</b><span>SIMULATED</span></div>
+                    <div class="discord-date">REPLAY SESSION</div>
+                    <div id="n-chat" class="discord-chat"></div>
+                    <div class="discord-sample" id="n-preview">
+                      <div class="discord-head"><span class="discord-avatar" aria-hidden="true">◈</span><b>Event Monitor</b><span>APP</span><small>INSPECTED RECEIPT</small></div>
+                      <div class="discord-embed"><b id="n-title">Regional rail timetable updated</b><p id="n-detail">A fictional public notice was normalized for review.</p><span id="n-meta">Transport · public feed · new record</span></div>
+                    </div>
+                    <div class="discord-input"><span>Message #alert-feed</span><b>↗</b></div>
+                  </div>
+                </div>
+              </div>
+              <div class="discord-statline"><span>Received <b id="n-received">4</b></span><span>Unique <b id="n-unique">3</b></span><span>Previews <b id="n-alerts">3</b></span></div>
+              <div class="news-tabs" role="group" aria-label="Filter alert receipts">
+                <button type="button" data-feed-filter="all" aria-pressed="true">All</button><button type="button" data-feed-filter="preview" aria-pressed="false">Previews</button><button type="button" data-feed-filter="filtered" aria-pressed="false">Filtered</button>
+              </div>
+              <div class="news-feed" id="n-feed" aria-label="Simulated news receipts"></div>
+              <div class="sys-actions">
+                <button type="button" id="n-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
+                <button type="button" id="n-step">Next report →</button>
+                <button type="button" id="n-reset">Reset</button>
+              </div>
+              <p class="sys-foot">All stories and sources are fictional. Alerts are local previews, never sent.</p>
+            </div>
+            <div class="system-stack"><span>Node.js</span><span>Python</span><span>RSS / JSON</span><span>Dedup</span><span>Discord</span></div>
+          </article>
+        </div>
+        <div class="story-subheading"><span class="eyebrow">Behind the systems</span><h3>How the pieces fit together.</h3><p>Explore the cloud, data-quality and workflow decisions behind the demonstrations.</p></div>
         <div class="project-grid">
           <article class="project-card">
             <div class="project-visual cloud-visual">
@@ -233,128 +356,6 @@
             </div>
           </article>
         </div>
-        <div class="systems-heading" id="project-demos">
-          <div><div class="eyebrow">Personal engineering / interactive recreations</div>
-          <h3>See the systems in action.</h3>
-          <p>Replay synthetic events through the interfaces. These are new, browser-based demonstrations inspired by my earlier personal projects, not live services or original production screenshots.</p></div>
-          <span class="badge">No live connections</span>
-        </div>
-        <div class="systems-grid">
-          <article class="system-card aviation-card" aria-labelledby="aviation-title">
-            <div class="sys-intro aviation-intro">
-              <div><span class="project-tag">01 / Geospatial event visualization</span>
-              <h3 id="aviation-title">Aircraft tracker: a moving map</h3>
-              <p>Inspired by my independent aircraft-monitoring work. This browser recreation visualizes position updates as moving tracks with a selectable record history.</p></div>
-              <span class="badge">Fictional civil aircraft · sample geography</span>
-            </div>
-            <div class="aviation-console" id="aviation-demo">
-              <div class="aviation-bar"><span><i></i> AIRSPACE REPLAY</span><span>Illustrative · offline</span></div>
-              <div class="aviation-body">
-                <div class="aviation-map">
-                  <svg viewBox="0 0 720 378" role="img" aria-label="Fictional coastal geography with three animated civilian aircraft" id="a-map">
-                    <defs>
-                      <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#b7c9d0" stroke-opacity=".28"/></pattern>
-                      <filter id="map-shadow"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".24"/></filter>
-                    </defs>
-                    <rect width="720" height="378" fill="#dce9ed"/>
-                    <path d="M0 0H465L451 32 489 66 468 94 512 126 481 153 496 185 459 212 443 252 383 262 370 300 330 316 306 378H0Z" fill="#eaf0e7" stroke="#b9c9c3" stroke-width="2"/>
-                    <path d="M560 26l41 21 31-5 22 31-43 22-35-18-27-24z M553 243l28-18 42 13 11 30-29 25-43-12z" fill="#eaf0e7" stroke="#b9c9c3"/>
-                    <rect width="720" height="378" fill="url(#map-grid)"/>
-                    <g fill="none" stroke="#c1cdc6" stroke-width="1.4"><path d="M0 104L116 131 177 83 292 107 386 78 462 92M12 282L103 210 215 239 340 200 459 212M84 0L116 131 103 210 140 378M285 0L292 107 340 200 306 378M0 339L103 210 177 83 200 0"/></g>
-                    <g fill="#667b7e" font-size="11" font-weight="600" letter-spacing="1.2"><text x="112" y="92">NORTH BAY</text><text x="257" y="276">CEDAR POINT</text><text x="582" y="217" transform="rotate(-12 582 217)">OUTER SOUND</text></g>
-                    <g fill="#77918d"><circle cx="177" cy="83" r="3.5"/><circle cx="292" cy="250" r="3.5"/><circle cx="103" cy="210" r="3.5"/></g>
-                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
-                    <g id="a-planes"></g>
-                    <g transform="translate(673 28)" fill="#546c75"><path d="M0 0L-5 12 0 9 5 12Z"/><text x="-4" y="-3" font-size="10">N</text></g>
-                    <g font-size="10" fill="#53666d"><text x="15" y="359">SCHEMATIC MAP · NOT REAL FLIGHT DATA</text></g>
-                  </svg>
-                  <div class="aviation-map-label"><span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span></div>
-                </div>
-                <aside class="aviation-side" aria-label="Select simulated aircraft">
-                  <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
-                  <div id="a-flight-list"></div>
-                  <div class="flight-detail"><span>SELECTED RECORD</span><strong id="a-flight-id">DEMO 01</strong><div id="a-detail">Sample position update</div><small>Position history · synthetic replay</small></div>
-                </aside>
-              </div>
-              <div class="aviation-controls">
-                <div class="sys-actions"><button type="button" id="a-play" class="sys-primary" aria-pressed="false">▶ Play replay</button><button type="button" id="a-step">Next update →</button><button type="button" id="a-reset">Reset</button></div>
-                <span>Moving markers · selectable records · local simulation</span>
-              </div>
-            </div>
-            <div class="system-stack"><span>Event feeds</span><span>Geospatial UI</span><span>Record identity</span><span>JavaScript / SVG</span></div>
-          </article>
-          <article class="system-card market-card" aria-labelledby="market-title">
-            <div class="sys-intro">
-              <span class="project-tag">02 / Python + AWS EC2</span>
-              <h3 id="market-title">PolyBot: market-data telemetry</h3>
-              <p>Historical personal trading-system project. The engineering focus is asynchronous ingestion, state persistence, API health and operational visibility.</p>
-            </div>
-            <div class="sys-screen market-screen" id="market-demo">
-              <div class="sys-toolbar"><div><span class="signal-dot"></span> POLYBOT <span class="sys-sub">/ OBSERVABILITY</span></div><span class="sys-label">Simulated replay</span></div>
-              <div class="sys-metrics">
-                <div><span>Events received</span><strong id="m-received">1</strong></div>
-                <div><span>Persisted</span><strong id="m-persisted">1</strong></div>
-                <div><span>Latest latency</span><strong id="m-latency">92<small> ms</small></strong></div>
-              </div>
-              <div class="sys-chart">
-                <div class="chart-caption"><span>Sample market index <small>· synthetic units</small></span><strong id="m-index">100.0</strong></div>
-                <svg id="m-chart" viewBox="0 0 500 156" preserveAspectRatio="none" role="img" aria-label="Illustrative market index history">
-                  <defs><linearGradient id="pulse-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#60a5fa" stop-opacity=".38"/><stop offset="100%" stop-color="#60a5fa" stop-opacity="0"/></linearGradient></defs>
-                  <g stroke="#33465d" stroke-width="1" stroke-dasharray="4 5"><path d="M0 20H500M0 64H500M0 108H500M0 150H500"/></g>
-                  <path id="m-area" fill="url(#pulse-fill)"/><polyline id="m-line" fill="none" stroke="#6bb8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle id="m-point" r="4.8" fill="#fff" stroke="#6bb8ff" stroke-width="2"/>
-                </svg>
-                <div class="chart-ticks"><span>Replay start</span><span id="m-counter">01 / 12</span><span>Replay end</span></div>
-              </div>
-              <div class="sys-log-head"><span>Event stream</span><span id="m-health">Healthy</span></div>
-              <div class="sys-log" id="m-log" aria-label="Latest simulated events"></div>
-              <div class="sys-actions">
-                <button type="button" id="m-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
-                <button type="button" id="m-step">Next event →</button>
-                <button type="button" id="m-reset">Reset</button>
-              </div>
-              <p class="sys-foot">Synthetic telemetry only. No prices, signals, orders or accounts are connected.</p>
-            </div>
-            <div class="system-stack"><span>HTTPX</span><span>Async I/O</span><span>SQLite</span><span>HTML / JS</span><span>EC2</span></div>
-          </article>
-          <article class="system-card news-card" aria-labelledby="news-title">
-            <div class="sys-intro">
-              <span class="project-tag">03 / RSS + JSON + Discord</span>
-              <h3 id="news-title">Public-news monitoring &amp; alerting</h3>
-              <p>Adapted from my personal War Monitor and Discord alerting work: normalize reports, eliminate duplicates, validate timestamps and format concise notification previews.</p>
-            </div>
-            <div class="sys-screen news-screen" id="news-demo">
-              <div class="discord-window">
-                <div class="discord-top"><span class="discord-logo">✦</span><b>Event Monitor</b><span>Demo workspace</span></div>
-                <div class="discord-layout">
-                  <div class="discord-rail"><span>CHANNELS</span><b># &nbsp; alert-feed</b><span># &nbsp; system-log</span><span># &nbsp; source-status</span><div><i></i> Local preview</div></div>
-                  <div class="discord-main">
-                    <div class="discord-channel"><b># alert-feed</b><span>SIMULATED</span></div>
-                    <div class="discord-date">REPLAY SESSION</div>
-                    <div id="n-chat" class="discord-chat"></div>
-                    <div class="discord-sample" id="n-preview">
-                      <div class="discord-head"><span class="discord-avatar" aria-hidden="true">◈</span><b>Event Monitor</b><span>APP</span><small>INSPECTED RECEIPT</small></div>
-                      <div class="discord-embed"><b id="n-title">Regional rail timetable updated</b><p id="n-detail">A fictional public notice was normalized for review.</p><span id="n-meta">Transport · public feed · new record</span></div>
-                    </div>
-                    <div class="discord-input"><span>Message #alert-feed</span><b>↗</b></div>
-                  </div>
-                </div>
-              </div>
-              <div class="discord-statline"><span>Received <b id="n-received">4</b></span><span>Unique <b id="n-unique">3</b></span><span>Previews <b id="n-alerts">3</b></span></div>
-              <div class="news-tabs" role="group" aria-label="Filter alert receipts">
-                <button type="button" data-feed-filter="all" aria-pressed="true">All</button><button type="button" data-feed-filter="preview" aria-pressed="false">Previews</button><button type="button" data-feed-filter="filtered" aria-pressed="false">Filtered</button>
-              </div>
-              <div class="news-feed" id="n-feed" aria-label="Simulated news receipts"></div>
-              <div class="sys-actions">
-                <button type="button" id="n-play" class="sys-primary" aria-pressed="false">▶ Play replay</button>
-                <button type="button" id="n-step">Next report →</button>
-                <button type="button" id="n-reset">Reset</button>
-              </div>
-              <p class="sys-foot">All stories and sources are fictional. Alerts are local previews, never sent.</p>
-            </div>
-            <div class="system-stack"><span>Node.js</span><span>Python</span><span>RSS / JSON</span><span>Dedup</span><span>Discord</span></div>
-          </article>
-        </div>
         <div class="project-support">
           <div>
             <strong
@@ -392,11 +393,12 @@
         <div class="intro">
           <h2>Tableau dashboards</h2>
           <p>
-            Explore five dashboards built with synthetic data. Select a preview
-            to open the workbook.
+            Explore five dashboards built with synthetic data. The featured preview plays automatically; scroll down for the complete collection.
           </p>
         </div>
         <div id="originals"></div>
+        <div class="tableau-overview-title"><h3>Browse the full Tableau collection.</h3><p>Every workbook is visible below, with no tab changes needed.</p></div>
+        <div id="tableau-overview" class="tableau-overview" aria-label="All five Tableau workbook previews"></div>
         <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
         <details class="archive-notes" id="archive-notes">
           <summary>More case studies</summary>
