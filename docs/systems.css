@@ -289,7 +289,7 @@
 /* PolyBot */
 .pipeline-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin: 24px var(--inset);
   color: var(--muted);
 }
@@ -562,7 +562,7 @@
   padding: 14px;
   background: #202127;
   border-radius: 9px;
-  min-height: 150px;
+  min-height: 210px;
   font-size: 13px;
 }
 #n-meta {
@@ -580,15 +580,19 @@
   .discord-rail {
     grid-column: 1/-1;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto 1fr auto 1fr;
     align-items: center;
+  }
+  .discord-rail strong,
+  .discord-rail [role="group"] {
+    grid-column: 1/-1;
   }
   .discord-rail > div {
     flex-direction: row;
     flex-wrap: wrap;
   }
   .discord-rail label {
-    grid-area: 1/2;
+    grid-area: auto;
     margin: 0;
   }
   #n-counts {
@@ -678,7 +682,7 @@
     gap: 12px 0;
     margin-block: 16px;
   }
-  .pipeline-strip > div:nth-child(3) {
+  .pipeline-strip > div:nth-child(odd) {
     padding: 0;
     border: 0;
   }
@@ -733,7 +737,7 @@
     gap: 3px;
   }
   .discord-main {
-    min-height: 350px;
+    min-height: 422px;
   }
   .chat-message:nth-child(n + 3) {
     display: none;
@@ -789,9 +793,229 @@
     height: 200px;
   }
   #n-preview {
-    min-height: 184px;
+    min-height: 228px;
   }
   #m-record {
     min-height: 174px;
+  }
+}
+/* Keep the controls adjacent to their simulated pipeline. */
+.pipeline-strip > div + div:before {
+  content: "→";
+  position: absolute;
+  left: -12px;
+  top: 35%;
+  background: #0a1929;
+  color: #b4c9dc;
+  padding: 1px 4px;
+}
+#m-p95 {
+  white-space: nowrap;
+  font-size: clamp(23px, 2.6vw, 36px);
+}
+.writer-bar,
+#m-instruction {
+  margin: 0 var(--inset);
+  font-size: 13px;
+}
+.writer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--edge);
+}
+.writer-bar button {
+  white-space: nowrap;
+}
+#m-time {
+  font-weight: 670;
+}
+#m-summary,
+#m-instruction {
+  color: var(--muted);
+}
+#m-instruction {
+  margin-bottom: 14px;
+}
+#m-speed {
+  background: #162c42;
+}
+#m-writer[aria-pressed="true"] {
+  border-color: #ffcf8a;
+  color: #ffcf8a;
+}
+.news-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 14px var(--inset);
+  margin: 0;
+  background: #1e1f24;
+  gap: 10px 16px;
+  font-size: 12px;
+  color: #eeeffb;
+}
+.news-path li + li:before {
+  content: "→";
+  color: #b3b7c1;
+  margin-right: 16px;
+}
+.news-path [data-active] {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.news-path [data-pending] {
+  color: #b9bdc8;
+}
+.chat-message > span:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.chat-embed .embed-fields,
+#n-meta {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.embed-fields strong,
+#n-meta b {
+  display: block;
+  color: #f3f4ff;
+}
+.chat-embed .embed-stamp {
+  border-top: 1px solid #464753;
+  padding-top: 5px;
+}
+#n-stage {
+  margin: 6px 0;
+  font-weight: 650;
+}
+.empty-feed {
+  padding: 22px 16px;
+  border: 1px solid #595b6a;
+  border-radius: 8px;
+}
+.empty-feed p,
+.news-feed {
+  color: var(--muted);
+}
+.news-feed {
+  font-size: 13px;
+}
+.discord-main {
+  min-height: 620px;
+}
+.aviation-bar {
+  flex-wrap: wrap;
+  --hover: #385a68;
+  --accent: #a5e2fc;
+  --edge: #537783;
+}
+.aviation-bar div {
+  display: flex;
+  gap: 6px;
+}
+.aviation-bar button[aria-pressed="true"] {
+  border-color: #a5e2fc;
+}
+.map-credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  justify-content: space-between;
+  padding: 10px var(--inset);
+  font-size: 12px;
+  color: var(--muted);
+}
+.map-credit a {
+  color: #185f78;
+  text-decoration: underline;
+}
+@media (max-width: 1000px) {
+  .pipeline-strip > div {
+    font-size: 13px;
+  }
+  #m-p95 {
+    font-size: 21px;
+  }
+  .discord-rail > div[role="group"] {
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  .pipeline-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pipeline-strip > div + div:before {
+    display: none;
+  }
+  .pipeline-strip > div:last-child {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pipeline-strip > div {
+    font-size: 12px;
+  }
+  .writer-bar {
+    font-size: 12px;
+  }
+  #m-summary {
+    display: block;
+  }
+  #m-instruction {
+    min-height: 42px;
+    margin-top: 10px;
+  }
+  .market-screen .deck {
+    grid-template-columns: 1fr auto auto;
+  }
+  .market-screen .sys-actions {
+    grid-column: 1/-1;
+  }
+  .market-screen select {
+    padding-inline: 7px;
+  }
+  .news-path {
+    gap: 6px 9px;
+  }
+  .news-path li + li:before {
+    margin-right: 9px;
+  }
+  .discord-main {
+    min-height: 415px;
+  }
+  #n-meta {
+    gap: 4px;
+  }
+  .aviation-bar button {
+    min-width: 68px;
+  }
+}
+@media (max-width: 379px) {
+  .discord-main {
+    min-height: 432px;
+  }
+  .writer-bar {
+    min-height: 74px;
+  }
+  .news-screen .chat-message {
+    padding: 7px 0;
+  }
+  .news-screen .chat-icon {
+    display: none;
+  }
+  .market-screen .deck {
+    gap: 6px;
+  }
+  .aviation-bar div {
+    width: 100%;
+    justify-content: space-between;
   }
 }

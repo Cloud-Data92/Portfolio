@@ -2,6 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   flightReading,
+  flightTracks,
+  flightPosition,
+  setWriter,
   marketEvents,
   marketState,
   newsEvents,
@@ -86,6 +89,35 @@ test("all civilian observations share timestamps, and flight phases match record
         r.phase,
         diff > 0 ? "Climbing" : diff < 0 ? "Descending" : "Level",
       );
+    }
+  }
+});
+
+test("writer overrides preserve past receipts and drain the queue in order", () => {
+  const held = setWriter(new Map(), 1, false);
+  const recovered = setWriter(held, 7, true);
+  assert.equal(marketState(6, held).accepted.length, 0);
+  assert.deepEqual(marketState(6, recovered), marketState(6, held));
+  const next = marketState(7, recovered);
+  assert.deepEqual(
+    next.accepted.map((r) => r.tick),
+    [1, 2],
+  );
+  assert.equal(next.queue.length, 4);
+  assert.equal(marketState(16).p95, 430);
+  assert.equal(marketState(36).p95, 430);
+  assert.equal(marketState(36, recovered).accepted.length, 30);
+  assert.equal(marketState(36, held).queue.length, 30);
+  assert.equal(marketState(36, held).late, 3);
+  assert.equal(marketState(36, held).duplicates, 3);
+});
+test("the map's synthetic tracks stay visible and separated between reports", () => {
+  for (let k = 0; k <= 110; k++) {
+    const points = flightTracks.map((t) => flightPosition(t, 1 + k / 10));
+    for (const [i, p] of points.entries()) {
+      assert.ok(p.x >= 20 && p.x <= 700 && p.y >= 20 && p.y <= 358);
+      for (const q of points.slice(i + 1))
+        assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 36);
     }
   }
 });

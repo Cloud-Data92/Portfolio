@@ -28,7 +28,16 @@ export const marketEvents = responseTimes.map((latency, i) => {
     writer: ![14, 15, 16, 26, 27, 28, 29].includes(tick),
   };
 });
-export function marketState(n) {
+// A change applies from the selected receipt onward. Scrubbing never loses the earlier history.
+export function setWriter(schedule, tick, ready) {
+  const next = new Map(schedule);
+  for (let i = tick; i <= marketEvents.length; i++) {
+    if (ready && i > tick) next.delete(i);
+    else next.set(i, ready);
+  }
+  return next;
+}
+export function marketState(n, schedule = new Map()) {
   const rows = [],
     seen = new Set(),
     accepted = [],
@@ -36,7 +45,7 @@ export function marketState(n) {
   let late = 0,
     duplicates = 0;
   for (const event of marketEvents.slice(0, n)) {
-    const row = { ...event };
+    const row = { ...event, writer: schedule.get(event.tick) ?? event.writer };
     rows.push(row);
     if (seen.has(row.id)) {
       row.status = "Duplicate";
@@ -57,7 +66,9 @@ export function marketState(n) {
       }
     row.depth = queue.length;
   }
-  return { rows, accepted, queue, late, duplicates };
+  const times = rows.map((r) => r.latency).sort((a, b) => a - b);
+  const p95 = times[Math.ceil(times.length * 0.95) - 1] ?? 0;
+  return { rows, accepted, queue, late, duplicates, p95 };
 }
 
 // Distinct source formats converge on a single normalized story key.
@@ -152,17 +163,17 @@ export const flightTracks = [
     id: "DEMO 02",
     name: "Sample aircraft B",
     color: "#9a5a18",
-    start: [570, 310],
-    end: [175, 86],
-    curve: 18,
+    start: [609, 332],
+    end: [195, 135],
+    curve: 24,
   },
   {
     id: "DEMO 03",
     name: "Sample aircraft C",
     color: "#24755e",
-    start: [54, 135],
-    end: [630, 235],
-    curve: 18,
+    start: [171, 68],
+    end: [648, 209],
+    curve: -54,
   },
 ];
 export function flightPosition(track, n) {

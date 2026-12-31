@@ -40,3 +40,5 @@ DuckDB is the local default. Snowflake and dbt are personal projects. Snowflake 
 ## Hosting
 
 GitHub Pages publishes only `docs/` after validation on `main`. Keep the same files for a custom domain. The [optional contact backend](worker/README.md) stays outside the published directory. The public form creates drafts only.
+
+The [civilian replay basemap](docs/assets/new-england.svg) uses [Natural Earth public-domain data](https://www.naturalearthdata.com/about/terms-of-use/) at 1:10m. Land, roads, urban areas and state boundaries are clipped to southern New England and projected locally. All routes and observations are fictional screen-space fixtures.

@@ -30,40 +30,43 @@
       <section class="hero" id="top" aria-label="Introduction">
         <div class="wrap">
           <div>
-            <h1>Data modeling, BI &amp;<br /><em>systems integration.</em></h1>
+            <div class="eyebrow">Matthew Cicco &nbsp; / &nbsp; Data analytics</div>
+            <h1>Data modeling &amp;<br />systems integration.</h1>
             <p>
-              I’m Matthew Cicco. I connect data across systems and build SQL
-              models that give teams reliable answers to complex
-              business&nbsp;questions.
+              I use SQL to model capacity and reconcile billing. I help design BigQuery tables for API events and
+              build Tableau dashboards that surface discrepancies.
             </p>
             <div class="links">
-              <a href="#projects" class="btn"
-                >Explore my projects <span>↓</span></a
-              >
-              <a href="#batch" class="btn light"
-                >See data reconciliation <span>→</span></a
-              >
+              <a href="#batch" class="btn">Trace a batch <span>↓</span></a>
+              <a href="#archive" class="btn light">View Tableau <span>→</span></a>
             </div>
           </div>
-          <img src="assets/network.svg" alt="" width="620" height="420" />
+          <div id="lineage-teaser" aria-label="Interactive synthetic event lineage" role="group">
+            <div class="teaser-title"><strong>Event lineage</strong><span>Synthetic data</span></div>
+            <div id="feed-flow" role="img" aria-label="Loading the batch comparison">Loading event data…</div>
+            <div class="teaser-inspect" hidden>
+              <div class="pick-change">
+                <b>Changed IDs</b>
+                <div>
+                  <button aria-label="Previous changed ID">←</button> <span id="trace-count"></span
+                  ><button aria-label="Next changed ID">→</button>
+                </div>
+              </div>
+              <div class="trace-values" aria-live="polite" aria-atomic="true"></div>
+            </div>
+          </div>
         </div>
       </section>
-      <section
-        class="wrap proof"
-        id="experience"
-        aria-label="Professional experience"
-      >
+      <section class="wrap proof" id="experience" aria-label="Professional experience">
         <div>
           <h2>Professional experience</h2>
           <a href="#about">About me →</a>
         </div>
         <div><strong>Nearly 7 years</strong><span>working with SQL</span></div>
         <div><strong>20M+</strong><span>annual deliveries supported</span></div>
-        <div>
-          <strong>~$500K</strong
-          ><span>one-time billing recovery across six months of charges</span>
-        </div>
+        <div><strong>~$500K</strong><span>one-time billing recovery across six months of charges</span></div>
       </section>
+      <section id="batch" aria-label="Batch comparison"></section>
       <section
         class="wrap projects"
         id="projects"
@@ -74,122 +77,16 @@
             <div class="eyebrow">Independent projects</div>
             <h2 id="projects-title">From data to working systems.</h2>
             <p>
-              Follow a flight, trace a delayed write or catch a repeated headline. Each replay runs locally with
+              Trace a delayed write, filter repeated alerts or follow a fictional flight. Each replay runs locally with
               synthetic data.
             </p>
           </div>
         </div>
         <div class="systems-grid">
-          <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
-            <div class="sys-intro">
-              <div>
-                <span class="project-tag">01 &nbsp; / &nbsp; Position history</span>
-                <h3 id="aviation-title">Civilian aircraft tracker</h3>
-              </div>
-              <p>
-                Pick a flight and move through its altitude profile. The map, flight phase and timestamp follow the
-                same position report.
-              </p>
-            </div>
-            <div class="aviation-console" id="aviation-demo">
-              <div class="aviation-bar">
-                <span><i></i> AIRSPACE REPLAY</span><span>Fictional aircraft and map</span>
-              </div>
-              <div class="aviation-body">
-                <div class="aviation-map">
-                  <svg
-                    viewBox="0 0 720 378"
-                    role="img"
-                    aria-label="Fictional coastal geography with three animated civilian aircraft"
-                    id="a-map"
-                  >
-                    <defs>
-                      <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                        <path d="M36 0H0V36" fill="none" stroke="#b7c9d0" stroke-opacity=".28" />
-                      </pattern>
-                      <filter id="map-shadow">
-                        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".24" />
-                      </filter>
-                    </defs>
-                    <rect width="720" height="378" fill="#dce9ed" />
-                    <path
-                      d="M0 0H465L451 32 489 66 468 94 512 126 481 153 496 185 459 212 443 252 383 262 370 300 330 316 306 378H0Z"
-                      fill="#eaf0e7"
-                      stroke="#b9c9c3"
-                      stroke-width="2"
-                    />
-                    <path
-                      d="M560 26l41 21 31-5 22 31-43 22-35-18-27-24z M553 243l28-18 42 13 11 30-29 25-43-12z"
-                      fill="#eaf0e7"
-                      stroke="#b9c9c3"
-                    />
-                    <rect width="720" height="378" fill="url(#map-grid)" />
-                    <g fill="none" stroke="#c1cdc6" stroke-width="1.4">
-                      <path
-                        d="M0 104L116 131 177 83 292 107 386 78 462 92M12 282L103 210 215 239 340 200 459 212M84 0L116 131 103 210 140 378M285 0L292 107 340 200 306 378M0 339L103 210 177 83 200 0"
-                      />
-                    </g>
-                    <g fill="#40595e" font-size="11" font-weight="600" letter-spacing="1.2">
-                      <text x="112" y="92">NORTH BAY</text>
-                      <text x="257" y="276">CEDAR POINT</text>
-                      <text x="582" y="217" transform="rotate(-12 582 217)">OUTER SOUND</text>
-                    </g>
-                    <g fill="#77918d">
-                      <circle cx="177" cy="83" r="3.5" />
-                      <circle cx="292" cy="250" r="3.5" />
-                      <circle cx="103" cy="210" r="3.5" />
-                    </g>
-                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
-                    <g id="a-planes"></g>
-                    <g transform="translate(673 28)" fill="#546c75">
-                      <path d="M0 0L-5 12 0 9 5 12Z" />
-                      <text x="-4" y="-3" font-size="10">N</text>
-                    </g>
-                    <g font-size="10" fill="#334b50">
-                      <text x="15" y="359">SCHEMATIC MAP · NOT REAL FLIGHT DATA</text>
-                    </g>
-                  </svg>
-                  <div class="aviation-map-label">
-                    <span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span>
-                  </div>
-                </div>
-                <aside class="aviation-side" aria-label="Select simulated aircraft">
-                  <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
-                  <div id="a-flight-list"></div>
-                  <div class="flight-detail">
-                    <span id="a-flight-id"></span><strong id="a-height"></strong>
-                    <div id="a-detail"></div>
-                  </div>
-                </aside>
-              </div>
-              <div class="altitude">
-                <div class="pair"><b>Altitude history</b><span>12 reports · 5 s apart</span></div>
-                <div id="a-history" role="group" aria-label="Inspect a flight report"></div>
-              </div>
-              <div class="deck">
-                <div class="sys-actions">
-                  <button id="a-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
-                  <button id="a-step" type="button" aria-label="Next position report">Next →</button>
-                  <button id="a-reset" type="button" aria-label="Reset position report replay">Reset</button>
-                </div>
-                <input id="a-seek" type="range" aria-label="Seek to position report" min="1" max="12" value="1" />
-                <span id="a-counter"></span>
-              </div>
-            </div>
-            <details class="notes">
-              <summary>How the map follows a moving record</summary>
-              <p>
-                Each aircraft keeps a stable ID across 12 fictional reports. The SVG map interpolates between reports
-                for smooth movement. Only the numbered observations enter the history. Selecting one restores the same
-                position for every aircraft, so you can compare tracks at a shared time. No location service is
-                connected.
-              </p>
-            </details>
-          </article>
           <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
             <div class="sys-intro">
               <div>
-                <span class="project-tag">02 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
+                <span class="project-tag">01 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
                 <h3 id="market-title">PolyBot telemetry</h3>
               </div>
               <p>
@@ -208,15 +105,29 @@
                   <button id="m-step" type="button" aria-label="Next market receipt">Next →</button>
                   <button id="m-reset" type="button" aria-label="Reset market receipt replay">Reset</button>
                 </div>
-                <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="12" value="1" />
+                <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="36" value="1" />
                 <span id="m-counter"></span>
+                <select id="m-speed" aria-label="PolyBot replay speed">
+                  <option value="0.5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                </select>
               </div>
-              <div class="pipeline-strip">
+              <div class="pipeline-strip" aria-label="Simulated processing stages">
                 <div>API received<strong id="m-received"></strong></div>
-                <div>Screened out<strong id="m-excluded"></strong></div>
+                <div>Validated<strong id="m-normalized"></strong></div>
                 <div>Write queue<strong id="m-queue"></strong></div>
                 <div>SQLite stored<strong id="m-persisted"></strong></div>
+                <div>API p95<strong id="m-p95"></strong></div>
               </div>
+              <div class="writer-bar">
+                <div>
+                  <span id="m-time"></span> · <b id="m-excluded"></b> screened out <span id="m-summary"></span>
+                </div>
+                <button type="button" id="m-writer" aria-pressed="false">Hold writes</button>
+              </div>
+              <div id="m-instruction" role="status">Hold writes and advance the replay to see the queue grow.</div>
               <div class="ops-grid">
                 <div class="trace-panel">
                   <div class="pair"><b>API response time</b><strong id="m-latency"></strong></div>
@@ -239,7 +150,7 @@
               </div>
               <div class="jump">
                 <span>Inspect</span><button data-tick="5">Repeated ID</button
-                ><button data-tick="16">Writer paused</button><button data-tick="19">Queue drained</button
+                ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
                 ><button data-tick="21">Late event</button>
               </div>
               <p class="sys-foot">Offline simulation only. No prices, signals, orders or accounts are connected.</p>
@@ -252,17 +163,19 @@
                 an asynchronous queue and SQLite persistence.
               </p>
               <p>
-                This browser model uses 36 synthetic receipts. It screens repeated IDs and events more than two
-                seconds old. The simulated writer drains up to two records per tick when available. At every step,
-                received equals screened out plus queued plus stored. Seeking rebuilds that state from the beginning
-                without touching a server.
+                This browser model normalizes 36 synthetic receipts to an ID, timestamp and sample value. The API p95
+                is the nearest-rank 95th percentile of response times so far. It screens repeated IDs and events more
+                than two seconds old. The simulated writer drains up to two records per tick when available. At every
+                step, received equals screened out plus queued plus stored. Seeking rebuilds that state from the
+                beginning without touching a server. Writer changes apply at the selected receipt. Reset restores the
+                original schedule.
               </p>
             </details>
           </article>
           <article class="system-card news-card" aria-labelledby="news-title" id="news">
             <div class="sys-intro">
               <div>
-                <span class="project-tag">03 &nbsp; / &nbsp; RSS, JSON and Discord</span>
+                <span class="project-tag">02 &nbsp; / &nbsp; RSS, JSON and Discord</span>
                 <h3 id="news-title">Public news monitor</h3>
               </div>
               <p>
@@ -271,16 +184,24 @@
               </p>
             </div>
             <div class="sys-screen news-screen" id="news-demo">
-              <div class="console-top"><b>✦ &nbsp; Event Monitor</b><span>Discord · dry run</span></div>
+              <div class="console-top"><b>✦ &nbsp; Event Monitor</b><span>Discord simulation · dry run</span></div>
               <div class="deck">
                 <div class="sys-actions">
                   <button id="n-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
                   <button id="n-step" type="button" aria-label="Next news receipt">Next →</button>
                   <button id="n-reset" type="button" aria-label="Reset news receipt replay">Reset</button>
                 </div>
-                <input id="n-seek" type="range" aria-label="Seek to news receipt" min="1" max="12" value="1" />
+                <input id="n-seek" type="range" aria-label="Seek to news receipt" min="1" max="16" value="1" />
                 <span id="n-counter"></span>
               </div>
+              <ol class="news-path" aria-label="Notification pipeline">
+                <li>RSS / JSON</li>
+                <li>Normalize</li>
+                <li>Check age</li>
+                <li>Deduplicate</li>
+                <li>Rate limit</li>
+                <li>Format preview</li>
+              </ol>
               <div class="discord-layout">
                 <div class="discord-rail">
                   <strong>Channels</strong>
@@ -291,6 +212,10 @@
                   <label for="n-source">Source</label>
                   <select id="n-source">
                     <option value="">All sources</option>
+                  </select>
+                  <label for="n-category">Category</label>
+                  <select id="n-category">
+                    <option value="">All categories</option>
                   </select>
                   <div id="n-counts">
                     <span>Received <b id="n-received"></b></span><span>Fresh unique <b id="n-unique"></b></span
@@ -311,6 +236,7 @@
                   <div id="n-preview">
                     <b id="n-title"></b>
                     <div id="n-meta"></div>
+                    <div id="n-stage"></div>
                     <p id="n-detail"></p>
                   </div>
                 </div>
@@ -328,6 +254,116 @@
                 The example rejects reports older than a minute, suppresses repeated headlines across sources and
                 allows one preview per source every six seconds. Filtering the display preserves the original
                 decisions. <a href="lab/events.html">Test cooldowns and a SQLite restart →</a>
+              </p>
+            </details>
+          </article>
+          <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
+            <div class="sys-intro">
+              <div>
+                <span class="project-tag">03 &nbsp; / &nbsp; Position history</span>
+                <h3 id="aviation-title">Civilian aircraft tracker</h3>
+              </div>
+              <p>
+                Pick a flight and move through its altitude profile. The map, flight phase and timestamp follow the
+                same position report.
+              </p>
+            </div>
+            <div class="aviation-console" id="aviation-demo">
+              <div class="aviation-bar">
+                <span>Southern New England · Fictional flights</span>
+                <div role="group" aria-label="Map layers">
+                  <button id="a-trails" aria-pressed="true">Trails</button>
+                  <button id="a-labels" aria-pressed="true">Places</button>
+                  <button id="a-zoom" aria-pressed="false">Follow</button>
+                </div>
+              </div>
+              <div class="aviation-body">
+                <div class="aviation-map">
+                  <svg
+                    viewBox="0 0 720 378"
+                    role="img"
+                    aria-label="Fictional civilian tracks over southern New England"
+                    id="a-map"
+                  >
+                    <defs>
+                      <filter id="map-shadow">
+                        <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".2" />
+                      </filter>
+                    </defs>
+                    <image href="assets/new-england.svg" width="720" height="378" />
+                    <g
+                      id="a-places"
+                      fill="#445664"
+                      font-size="14"
+                      font-weight="540"
+                      stroke="#fff"
+                      stroke-width="3"
+                      paint-order="stroke"
+                    >
+                      <circle cx="300" cy="111" r="4" />
+                      <text x="291" y="106" text-anchor="end">Boston</text>
+                      <circle cx="154" cy="138" r="3" />
+                      <text x="154" y="157" text-anchor="middle">Worcester</text>
+                      <circle cx="231" cy="255" r="4" />
+                      <text x="221" y="260" text-anchor="end">Providence</text>
+                      <circle cx="377" cy="218" r="3" />
+                      <text x="366" y="222" text-anchor="end">Plymouth</text>
+                      <text x="448" y="316" font-size="12" letter-spacing="2">CAPE COD</text>
+                      <text x="541" y="153" font-size="12" letter-spacing="2" fill="#435e6f" stroke="none">
+                        ATLANTIC OCEAN
+                      </text>
+                    </g>
+                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
+                    <g id="a-planes"></g>
+                    <g transform="translate(673 28)" fill="#546c75">
+                      <path d="M0 0L-5 12 0 9 5 12Z" />
+                      <text x="-4" y="-3" font-size="10">N</text>
+                    </g>
+                  </svg>
+                  <div class="aviation-map-label">
+                    <span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span>
+                  </div>
+                </div>
+                <aside class="aviation-side" aria-label="Select simulated aircraft">
+                  <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
+                  <div id="a-flight-list"></div>
+                  <div class="flight-detail">
+                    <span id="a-flight-id"></span><strong id="a-height"></strong>
+                    <div id="a-detail"></div>
+                  </div>
+                </aside>
+              </div>
+              <div class="map-credit">
+                <span>Simulated tracks · No location feed</span
+                ><a
+                  href="https://www.naturalearthdata.com/about/terms-of-use/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Made with Natural Earth ↗</a
+                >
+              </div>
+              <div class="altitude">
+                <div class="pair"><b>Altitude history</b><span>12 reports · 5 s apart</span></div>
+                <div id="a-history" role="group" aria-label="Inspect a flight report"></div>
+              </div>
+              <div class="deck">
+                <div class="sys-actions">
+                  <button id="a-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                  <button id="a-step" type="button" aria-label="Next position report">Next →</button>
+                  <button id="a-reset" type="button" aria-label="Reset position report replay">Reset</button>
+                </div>
+                <input id="a-seek" type="range" aria-label="Seek to position report" min="1" max="12" value="1" />
+                <span id="a-counter"></span>
+              </div>
+            </div>
+            <details class="notes">
+              <summary>How the map follows a moving record</summary>
+              <p>
+                Each aircraft keeps a stable ID across 12 fictional reports. The SVG map interpolates between reports
+                for smooth movement. Only the numbered observations enter the history. Selecting one restores the same
+                position for every aircraft, so you can compare tracks at a shared time. The public-domain Natural
+                Earth basemap uses a local equirectangular projection. The paths are invented in screen space
+                independently of the map. Follow zooms in on the selected aircraft.
               </p>
             </details>
           </article>
@@ -507,12 +543,11 @@
           </div>
         </div>
       </section>
-      <section id="batch" aria-label="Batch comparison"></section>
       <section id="lab" class="wrap">
         <div class="sectionhead">
           <div>
             <h2>Scenario Lab</h2>
-            <p>Change a rule. Follow the records. See what changes.</p>
+            <p>Explore six business questions, from reconciling invoices to forecasting capacity. Change an assumption and inspect the affected records.</p>
           </div>
           <span class="badge">Synthetic data</span>
         </div>
@@ -607,9 +642,6 @@
             <a href="https://www.linkedin.com/in/matthew-cicco/"
               >Contact me on LinkedIn ↗</a
             >
-            <p class="quiet-note">
-              Pricing available on request for independent projects.
-            </p>
           </div>
           <div id="inquiry">
             <p>Email delivery is off. Contact me on LinkedIn.</p>

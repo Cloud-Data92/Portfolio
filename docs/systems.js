@@ -2,6 +2,7 @@ import {
   pad,
   clock,
   marketState,
+  setWriter,
   marketEvents,
   newsState,
   newsEvents,
@@ -45,12 +46,20 @@ function player(root, prefix, total, initial, render, onStop = () => {}) {
     pause();
     draw(n);
   }
+  const speed = find("speed");
+  if (speed)
+    speed.onchange = () => {
+      if (timer) {
+        stop();
+        start();
+      }
+    };
   function start() {
     if (timer) return;
     if (index === total) draw(1);
     timer = setInterval(
       () => (index === total ? pause() : draw(index + 1, true)),
-      2000,
+      2000 / Number(speed?.value ?? 1),
     );
     play.setAttribute("aria-pressed", "true");
     play.textContent = "Ⅱ Pause";
@@ -86,6 +95,7 @@ function player(root, prefix, total, initial, render, onStop = () => {}) {
 function initMarket(root) {
   const $ = (s) => root.querySelector("#m-" + s);
   const text = (id, t) => ($(id).textContent = t);
+  let schedule = new Map();
   const chart = $("chart");
   chart.addEventListener("click", (e) => {
     const rect = chart.getBoundingClientRect();
@@ -99,8 +109,29 @@ function initMarket(root) {
   const y = (v) => 192 - v * 0.344;
   const path = (points) => points.map((p) => p.join(",")).join(" ");
   function render(n) {
-    const { rows, accepted, queue, late, duplicates } = marketState(n);
+    const { rows, accepted, queue, late, duplicates, p95 } = marketState(
+      n,
+      schedule,
+    );
     const row = rows.at(-1);
+    text("normalized", n - late - duplicates);
+    text("p95", p95 + " ms");
+    text("summary", "(" + duplicates + " repeated · " + late + " late)");
+    text("time", clock(row.tick));
+    text("writer", row.writer ? "Hold writes" : "Resume writes");
+    $("writer").setAttribute("aria-pressed", String(!row.writer));
+    text(
+      "instruction",
+      !row.writer
+        ? "Writer paused · " +
+            queue.length +
+            " waiting. Resume to process up to two per tick."
+        : queue.length
+          ? "Writer draining · " +
+            queue.length +
+            " waiting. Advance to process the next records."
+          : "Queue clear. Hold writes to simulate a backlog.",
+    );
     text("received", n);
     text("persisted", accepted.length);
     text("queue", queue.length);
@@ -113,7 +144,7 @@ function initMarket(root) {
         " · Writer " +
         (row.writer ? "ready" : "paused"),
     );
-    text("index", accepted.at(-1).value.toFixed(1));
+    text("index", accepted.at(-1)?.value.toFixed(1) ?? "No writes");
     const pts = rows.map((r) => [x(r.tick), y(r.latency)]);
     // All chart and history markup comes from the fixed numeric fixtures.
     chart.innerHTML = `
@@ -133,8 +164,9 @@ function initMarket(root) {
         " milliseconds. Dashed line marks 250 milliseconds.",
     );
     const trend = accepted.map((r) => [x(r.tick), 54 - (r.value - 100) * 15]);
-    $("trend").innerHTML =
-      `<polyline points="${path(trend)}" fill="none" stroke="#70e2bd" stroke-width="3"/><circle cx="${trend.at(-1)[0]}" cy="${trend.at(-1)[1]}" r="4" fill="#70e2bd"/>`;
+    $("trend").innerHTML = !trend.length
+      ? ""
+      : `<polyline points="${path(trend)}" fill="none" stroke="#70e2bd" stroke-width="3"/><circle cx="${trend.at(-1)[0]}" cy="${trend.at(-1)[1]}" r="4" fill="#70e2bd"/>`;
     text("badge", row.status);
     const reason = {
       Stored:
@@ -156,7 +188,17 @@ function initMarket(root) {
       )
       .join("");
   }
+  $("reset").addEventListener("click", () => schedule.clear());
   const replay = player(root, "m", marketEvents.length, 16, render);
+  $("writer").onclick = () => {
+    replay.pause();
+    schedule = setWriter(
+      schedule,
+      +$("seek").value,
+      $("writer").getAttribute("aria-pressed") === "true",
+    );
+    replay.redraw();
+  };
   root.addEventListener("click", (e) => {
     const btn = e.target.closest("[data-tick]");
     if (!btn) return;
@@ -176,23 +218,27 @@ function initNews(root) {
   };
   let channel = "alerts",
     filter = "all";
-  const source = $("source");
+  const source = $("source"),
+    category = $("category");
+  for (const kind of new Set(newsEvents.map((row) => row.kind)))
+    category.add(new Option(kind, kind));
   sources.forEach((s) => source.add(new Option(s, s)));
   function detail(row) {
     text(
       "title",
       row ? pad(row.tick) + " · " + row.status : "No matching receipts",
     );
-    text(
-      "meta",
-      row
-        ? row.source +
-            " · Published " +
-            clock(row.published) +
-            " · Received " +
-            clock(row.at)
-        : "",
-    );
+    $("meta").innerHTML = row
+      ? `<span>Published<b>${clock(row.published)}</b></span><span>Received<b>${clock(row.at)}</b></span><span>Age<b>${row.at - row.published} s</b></span>`
+      : "";
+    const stage = { Preview: 5, Duplicate: 3, Throttled: 4, Stale: 2 }[
+      row?.status
+    ];
+    root.querySelectorAll(".news-path li").forEach((li, i) => {
+      li.toggleAttribute("data-active", i === stage);
+      li.toggleAttribute("data-pending", i > stage);
+    });
+    text("stage", row ? row.source + " · " + row.kind : "");
     text(
       "detail",
       row
@@ -210,7 +256,11 @@ function initNews(root) {
   }
   function render(n) {
     const all = newsState(n);
-    const rows = all.filter((r) => !source.value || source.value === r.source);
+    const rows = all.filter(
+      (r) =>
+        (!source.value || source.value === r.source) &&
+        (!category.value || category.value === r.kind),
+    );
     const previews = rows.filter((r) => r.status === "Preview");
     text("received", rows.length);
     text(
@@ -236,7 +286,13 @@ function initNews(root) {
         .reverse()
         .map(
           (r) =>
-            `<button class="chat-message" data-receipt="${r.tick}"><span class="chat-icon" aria-hidden="true">✦</span><span><span class="chat-author">Event Monitor <small>APP</small> <time>${clock(r.at)}</time></span><span class="chat-embed"><b>${r.title}</b><span>${r.kind} · ${r.source} · Preview</span></span></span></button>`,
+            `<button class="chat-message" data-receipt="${r.tick}">
+              <span class="chat-icon" aria-hidden="true">✦</span>
+              <span><span class="chat-author">Event Monitor <small>APP</small> <time>${clock(r.at)}</time></span>
+                <span class="chat-embed"><b>${r.title}</b>
+                <span class="embed-fields"><span>Source<strong>${r.source}</strong></span><span>Category<strong>${r.kind}</strong></span></span>
+                <span class="embed-stamp">Preview · ${clock(r.published)} · #${pad(r.tick)}</span></span>
+              </span></button>`,
         )
         .join("");
     } else if (channel === "sources") {
@@ -258,7 +314,9 @@ function initNews(root) {
         )
         .join("");
     }
-    if (!chat.children.length) chat.textContent = "No matching updates yet.";
+    if (!chat.children.length)
+      chat.innerHTML =
+        '<div class="empty-feed"><b>No updates in this view</b><p>Advance the replay or change the source or category.</p></div>';
     const matches = rows
       .filter(
         (r) =>
@@ -273,6 +331,8 @@ function initNews(root) {
           `<button class="receipt news-row" data-receipt="${r.tick}"><span>${pad(r.tick)} · ${r.title}</span><b>${r.status}</b></button>`,
       )
       .join("");
+    if (!matches.length)
+      $("feed").textContent = "No receipts match these filters.";
     $("feed").scrollTop = 0;
     detail(matches[0]);
   }
@@ -281,7 +341,7 @@ function initNews(root) {
     replay.pause();
     replay.redraw();
   }
-  source.onchange = update;
+  source.onchange = category.onchange = update;
   root.addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -307,7 +367,7 @@ function initAviation(root) {
   let selected = 0,
     frame,
     shown = 5;
-  const routes = ["Cedar coast", "North Bay", "Outer Sound"];
+  const routes = ["Outbound", "Inbound", "Coastal"];
   const marks = flightTracks.map((track, i) => {
     const trace = document.createElementNS(
       "http://www.w3.org/2000/svg",
@@ -340,6 +400,18 @@ function initAviation(root) {
   });
   function plot(t) {
     shown = t;
+    if ($("zoom").getAttribute("aria-pressed") === "true") {
+      const { x, y } = flightPosition(flightTracks[selected], t);
+      $("map").setAttribute(
+        "viewBox",
+        [
+          Math.max(0, Math.min(x - 216, 288)),
+          Math.max(0, Math.min(y - 113.4, 151.2)),
+          432,
+          226.8,
+        ].join(" "),
+      );
+    } else $("map").setAttribute("viewBox", "0 0 720 378");
     flightTracks.forEach((track, i) => {
       const { group, trace } = marks[i],
         pos = flightPosition(track, t);
@@ -401,6 +473,19 @@ function initAviation(root) {
     cancelAnimationFrame(frame);
     plot(+$("seek").value);
   });
+  for (const [button, layer] of [
+    ["trails", "traces"],
+    ["labels", "places"],
+    ["zoom", null],
+  ]) {
+    $(button).onclick = () => {
+      replay.pause();
+      const active = $(button).getAttribute("aria-pressed") !== "true";
+      $(button).setAttribute("aria-pressed", String(active));
+      if (layer) $(layer).style.display = active ? "" : "none";
+      else plot(shown);
+    };
+  }
 }
 export function initSystems() {
   initAviation(document.querySelector("#aviation-demo"));
