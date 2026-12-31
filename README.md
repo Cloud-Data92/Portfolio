@@ -9,9 +9,9 @@ I built these independent investigations around a single synthetic order ledger.
 | Investigation | What to try |
 | --- | --- |
 | [Pipeline reliability](https://cloud-data92.github.io/Portfolio/lab/?case=pipeline) | Start with 216 rows on both sides. Find the 12 missing IDs and their replacements. |
-| [Webhook integration](https://cloud-data92.github.io/Portfolio/lab/?case=webhook) | Replay a dispatch after delivery and compare the receipt clock with business time. |
-| [Capacity planning](https://cloud-data92.github.io/Portfolio/lab/?case=capacity) | Change flex coverage and see which markets lose usable slots. |
-| [Risk signals](https://cloud-data92.github.io/Portfolio/lab/?case=risk) | Tighten the threshold and check precision against injected labels. |
+| [Webhook integration](https://cloud-data92.github.io/Portfolio/lab/?case=webhook) | Replay an out-of-order update and compare the status by event time and arrival time. |
+| [Capacity planning](https://cloud-data92.github.io/Portfolio/lab/?case=capacity) | Change available capacity and see where demand exceeds supply. |
+| [Risk signals](https://cloud-data92.github.io/Portfolio/lab/?case=risk) | Change the risk threshold and compare the size and precision of the review queue. |
 | [Billing reconciliation](https://cloud-data92.github.io/Portfolio/lab/?case=billing) | Freeze an old rate card and inspect the new exceptions. |
 | [Contribution margin](https://cloud-data92.github.io/Portfolio/lab/?case=commerce) | Compare paid acquisition costs with net contribution by product. |
 

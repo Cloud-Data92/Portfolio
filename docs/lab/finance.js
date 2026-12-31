@@ -18,7 +18,7 @@ export const risk = {
   name: "Risk signals",
   tag: "Investigation",
   stack: "SQL · Entity matching",
-  question: "Which records merit a closer look?",
+  question: "How does the risk threshold change the review queue?",
   intro:
     "Test potential fraud triage without treating a flag as proof. Change identity matching and measure review burden.",
   user: "An operations reviewer checking synthetic fulfillment anomalies.",
@@ -296,7 +296,7 @@ export const commerce = {
   name: "Contribution margin",
   tag: "Commerce",
   stack: "SQL · Unit economics",
-  question: "Does more revenue mean more contribution?",
+  question: "How much revenue is left after variable costs?",
   intro:
     "Trace order value through discounts, refunds and variable cost. Compare product economics across acquisition cohorts.",
   user: "Commerce analyst deciding where to invest acquisition spend.",

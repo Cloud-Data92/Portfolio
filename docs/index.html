@@ -31,8 +31,9 @@
           <div>
             <h1>Data modeling, BI &amp;<br /><em>systems integration.</em></h1>
             <p>
-              I’m Matthew Cicco. I build dashboards and trace discrepancies back
-              to the records that caused them.
+              I’m Matthew Cicco. I connect data across systems and build SQL
+              models that give teams reliable answers to complex
+              business&nbsp;questions.
             </p>
             <div class="links">
               <a href="#lab" class="btn">Explore Scenario Lab <span>↓</span></a
@@ -49,7 +50,10 @@
         <div class="sectionhead">
           <div>
             <h2>Scenario Lab</h2>
-            <p>Change the inputs, follow the records and inspect the SQL.</p>
+            <p>
+              Change a business rule, see how the results shift and check the
+              SQL.
+            </p>
           </div>
           <span class="badge">Synthetic data</span>
         </div>
@@ -57,9 +61,7 @@
         <a class="warehouse" id="operations" href="lab/events.html"
           ><span class="num">Ops</span
           ><b>Event Pipelines &amp; Cloud Operations</b
-          ><span
-            >Replay API and RSS bulletins through SQLite and inspect dry-run
-            alerts.</span
+          ><span>Filter duplicate events and preview alerts in a dry run.</span
           ><strong>Trace events →</strong></a
         >
       </section>
@@ -77,8 +79,8 @@
           <summary>Original SQL studies</summary>
           <h3 id="delivery-status">Delivery status</h3>
           <p>
-            Receipt order left 3,417 deliveries open. Ranking by event time
-            brought that down to 606.
+            Processing updates as they arrived left 3,417 deliveries open.
+            Sorting by when events happened brought that down to 606.
             <a href="lab/?case=webhook">Try the webhook simulation →</a>
           </p>
           <h3 id="trade-log">Trade log</h3>
@@ -127,7 +129,14 @@
               BigQuery and SQL Server · Tableau (6+ years) · Looker (4+) · Excel
               (10+) · Splunk (2+) · APIs and webhooks
             </p>
-            <p>My independent projects also use DuckDB and dbt.</p>
+          </div>
+          <div class="story">
+            <h3>Independent projects</h3>
+            <p>
+              In my personal work, I deployed a Python event service on AWS EC2.
+              I also use DuckDB and dbt to build and test models with synthetic
+              data.
+            </p>
           </div>
         </div>
       </section>
@@ -141,8 +150,8 @@
           <div class="story">
             <h3>Tableau &amp; BigQuery reporting</h3>
             <p>
-              Get a dashboard, the SQL behind each metric and a tie-out to your
-              source totals. <a href="#archive">View dashboards →</a>
+              Get a dashboard, the SQL behind each metric and checks against
+              your source records. <a href="#archive">View dashboards →</a>
             </p>
           </div>
           <div class="story">

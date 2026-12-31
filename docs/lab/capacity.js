@@ -22,7 +22,7 @@ export const capacity = {
   name: "Capacity planning",
   tag: "Network planning",
   stack: "SQL · Python · Forecasting",
-  question: "Where will available slots fall short?",
+  question: "Where will demand exceed capacity?",
   intro:
     "Demand can fit across the network while a single market runs short. Allocate slots by market and service window.",
   user: "Network planner setting supply commitments for the next week.",

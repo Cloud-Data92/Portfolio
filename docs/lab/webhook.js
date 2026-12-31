@@ -21,7 +21,7 @@ export const webhook = {
   name: "Webhook integration",
   tag: "Event processing",
   stack: "SQL · Webhooks · Python",
-  question: "Which status should the customer see?",
+  question: "Which status is correct when updates arrive out of order?",
   intro:
     "A dispatch replay can reopen a completed delivery. Follow the messages and test which system should win.",
   user: "Integration analyst investigating inconsistent order and delivery records.",
