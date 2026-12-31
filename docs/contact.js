@@ -14,11 +14,11 @@ export function fieldError(name, value, invalidEmail = false) {
     (invalidEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text))
   )
     return "Enter an email address such as name@example.com.";
-  if (name === "message" && !text) return "Describe what you’d like help with.";
+  if (name === "message" && !text) return "Please enter a message.";
   return "";
 }
 export function initContact(container, prepareDelivery) {
-  container.innerHTML = `<form method="post" novalidate aria-label="Project inquiry">
+  container.innerHTML = `<form method="post" novalidate aria-label="Professional contact">
  ${fields
    .map(([id, title, type, auto, len, optional]) => {
      const attrs = `id="ask-${id}" name="${id}" autocomplete="${auto}" maxlength="${len}" aria-describedby="err-${id}" ${optional ? "" : "required"}`;

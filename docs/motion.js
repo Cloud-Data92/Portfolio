@@ -4,7 +4,7 @@ export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const candidates = document.querySelectorAll(
-    "#lab .sectionhead, #cases > *, .band > div:first-child, .story, #archive .intro, footer .wrap",
+    "#projects .sectionhead, .project-card, .project-support, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, footer .wrap",
   );
   // Reveal plot geometry once. The data labels stay in place.
   const charts = new IntersectionObserver(

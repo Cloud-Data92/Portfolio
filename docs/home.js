@@ -1,3 +1,4 @@
+import { initProjects } from "./projects.js";
 import { initContact } from "./contact.js";
 import { initStory } from "./story.js";
 import { initGallery } from "./gallery.js";
@@ -11,6 +12,7 @@ const initialHash = location.hash;
 shell();
 initContact(document.querySelector("#inquiry"));
 initGallery(document.querySelector("#originals"));
+initProjects().catch(console.error);
 document.querySelector("#tableau-profile").href = tableau;
 try {
   const data = ledger(await read("ledger.json", "json"));

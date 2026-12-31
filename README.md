@@ -1,6 +1,6 @@
 [![Matthew Cicco — Data modeling, BI and systems integration](docs/assets/github-banner.png)](https://cloud-data92.github.io/Portfolio/)
 
-[Portfolio](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [Services](https://cloud-data92.github.io/Portfolio/#services) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
+[Portfolio](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [Independent projects](https://cloud-data92.github.io/Portfolio/#projects) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
 # Scenario Lab
 
@@ -58,7 +58,7 @@ In nearly seven years at a national retailer, I worked across:
 - **Carrier management support:** performance reporting, pilot analysis, invoice audits and billing discrepancies
 - **Capacity planning:** a nationwide approach built from historical demand and market coverage data
 
-[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
+[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
 ## [Event Pipelines & Cloud Operations](https://cloud-data92.github.io/Portfolio/lab/events.html)
 
