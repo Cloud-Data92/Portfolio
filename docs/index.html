@@ -4,9 +4,18 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <meta property="og:image" content="https://cloud-data92.github.io/Portfolio/assets/social-preview.png" />
-    <meta property="og:image:alt" content="Matthew Cicco, data modeling, BI and systems integration" />
-    <title>Matthew Cicco | Data modeling, BI &amp; systems integration</title>
+    <meta
+      property="og:image"
+      content="https://cloud-data92.github.io/Portfolio/assets/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Matthew Cicco, data modeling, BI and systems integration"
+    />
+    <meta property="og:title" content="Matthew Cicco Analytics" />
+    <title>
+      Matthew Cicco Analytics | Data modeling, BI &amp; systems integration
+    </title>
     <meta
       name="description"
       content="Explore Matthew Cicco’s interactive SQL, reporting and integration case studies with reproducible synthetic data."
@@ -94,7 +103,10 @@
           <p>
             Find the first step where totals diverge. Get a record-level
             exception file, corrected query and repeatable checks.
-            <a href="lab/?case=pipeline">See an example →</a>
+            <a
+              href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"
+              >Open Pipeline Health in Tableau ↗</a
+            >
           </p>
           <h3>API &amp; webhook validation</h3>
           <p>
@@ -105,12 +117,31 @@
         </div>
       </section>
       <section class="wrap" id="archive">
-        <h2>Project archive</h2>
+        <h2>Tableau dashboards</h2>
         <p>
-          Original independent projects, Tableau workbooks and source code. All
-          records are synthetic.
+          Explore the original workbooks on Tableau Public. These independent
+          projects use separate synthetic datasets.
         </p>
         <div id="originals"></div>
+        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
+        <details class="archive-notes" id="archive-notes">
+          <summary>Original SQL studies</summary>
+          <h3 id="delivery-status">Delivery status</h3>
+          <p>
+            Receipt order left 3,417 deliveries open. Ranking by event time
+            brought that down to 606.
+            <a href="lab/?case=webhook">Try the webhook simulation →</a>
+          </p>
+          <h3 id="trade-log">Trade log</h3>
+          <p>
+            Removing 49 repeated settlements reduced the synthetic log to 1,423
+            distinct positions.
+            <a
+              href="https://github.com/Cloud-Data92/Portfolio/blob/main/trade-log/models.sql"
+              >Read the original SQL on GitHub ↗</a
+            >
+          </p>
+        </details>
       </section>
     </main>
     <footer></footer>

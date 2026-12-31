@@ -12,3 +12,7 @@ build: generate test
 	git diff --exit-code -- docs/lab/ledger.json docs/lab/replay.json
 preview:
 	$(PYTHON) -m http.server 8742 --bind 127.0.0.1 --directory docs
+
+.PHONY: cloudflare
+cloudflare:
+	$(PYTHON) scripts/cloudflare.py

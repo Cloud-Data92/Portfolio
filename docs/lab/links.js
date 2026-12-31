@@ -1,0 +1,44 @@
+// The public portfolio stays on GitHub Pages until a custom domain is live.
+export const portfolio = "https://cloud-data92.github.io/Portfolio/";
+const author = "https://public.tableau.com/app/profile/matthew.cicco/viz/";
+export const dashboards = {
+  pipeline: [
+    "Pipeline health",
+    "Pipelinehealth/Pipelinehealth",
+    "pipeline-health",
+  ],
+  contribution: [
+    "Contribution margin",
+    "Contributionmargin_17986000727950/Contributionmargin",
+    "contribution-margin",
+  ],
+  commerce: [
+    "E-commerce performance",
+    "E-commerceperformance_17985954725420/E-commerceperformance",
+    "commerce-dashboard",
+  ],
+  delivery: [
+    "Last-mile delivery",
+    "Last-miledelivery/Last-miledelivery",
+    "delivery-dashboard",
+  ],
+  map: [
+    "Community heat map",
+    "Last-miledelivery/Communityheatmap",
+    "delivery-map",
+  ],
+};
+export const dashboardURL = (id) => author + dashboards[id][1];
+export const related = {
+  pipeline: ["pipeline"],
+  commerce: ["contribution", "commerce"],
+  capacity: ["delivery", "map"],
+};
+export function dashboardLinks(key) {
+  return (related[key] || [])
+    .map(
+      (id) =>
+        `<a href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer">${dashboards[id][0]} ↗</a>`,
+    )
+    .join("");
+}

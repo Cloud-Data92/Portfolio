@@ -1,3 +1,4 @@
+import { dashboardLinks, related } from "./links.js";
 import { shell, read, fail } from "./shell.js";
 import { cases } from "./catalog.js";
 import { ledger, defaults, group, sum, pct, money, ratio } from "./core.js";
@@ -82,7 +83,7 @@ function shellTop(title, question, intro) {
   )
     .map(([k, v]) => option(k, v.name, key))
     .join("")}</select></div>
- <div class="sectionhead"><div><div class="eyebrow">${title} &nbsp; / &nbsp; Synthetic data</div><h1>${question}</h1><p>${intro}</p></div></div>`;
+ <div class="sectionhead"><div><div class="eyebrow">${title} &nbsp; / &nbsp; Synthetic data</div><h1>${question}</h1><p>${intro}</p>${related[key] ? `<div class="vizlinks"><b>Related Tableau workbooks · separate data</b>${dashboardLinks(key)}</div>` : ""}</div></div>`;
 }
 function controls() {
   return `<aside class="controls"><div class="toolbar"><h2>Scenario</h2><button id="reset">Reset</button></div>${s.controls.map(({ key: k, label, options, date, min, max, step, unit }) => `<label>${label}${options ? `<select data-k="${k}">${options.map((x) => option(x, x, c[k])).join("")}</select>` : date ? `<input data-k="${k}" type="date" min="2025-12-01" max="2025-12-28" value="${c[k]}">` : `<output>${c[k]}${unit}</output><input data-k="${k}" type="range" value="${c[k]}" min="${min}" max="${max}" step="${step}">`}</label>`).join("")}

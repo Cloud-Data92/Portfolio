@@ -1,6 +1,6 @@
 [![Matthew Cicco — Data modeling, BI and systems integration](docs/assets/github-banner.png)](https://cloud-data92.github.io/Portfolio/)
 
-[Explore the Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [Services](https://cloud-data92.github.io/Portfolio/#services) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
+[Portfolio](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [Services](https://cloud-data92.github.io/Portfolio/#services) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
 # Scenario Lab
 
@@ -35,7 +35,7 @@ make build
 make preview
 ```
 
-Open [the portfolio](http://127.0.0.1:8742/) or [warehouse replay](http://127.0.0.1:8742/lab/?case=warehouse). Only Python is needed to preview the checked-in site. GitHub Pages serves docs directly. Run `make generate` to rebuild the ledger, paired CSV/Parquet batches and database or `make test` to compare the models. The build checks tracked evidence for drift. For an isolated larger run use:
+Open [the local preview](http://127.0.0.1:8742/) or [warehouse replay](http://127.0.0.1:8742/lab/?case=warehouse). Only Python is needed to preview the checked-in site. GitHub Pages serves docs directly. Run `make generate` to rebuild the ledger, paired CSV/Parquet batches and database or `make test` to compare the models. The build checks tracked evidence for drift. For an isolated larger run use:
 
 ```sh
 mkdir -p build
@@ -56,19 +56,29 @@ In nearly seven years at a national retailer, I worked across:
 - **Carrier management support:** performance reporting, pilot analysis, invoice audits and billing discrepancies
 - **Capacity planning:** a nationwide approach built from historical demand and market coverage data
 
-[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau Public](https://public.tableau.com/app/profile/matthew.cicco/vizzes) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
+[Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
 
-## Original projects
+## Live dashboards and project studies
 
 [![Tableau dashboard with one tile per data load and the wrong records in the selected load](docs/assets/pipeline-health.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
 
 | Project | Question | Built with |
 | --- | --- | --- |
-| [Pipeline health](pipeline-health/) | Can a balanced batch still be wrong? | SQL, Python, Tableau |
-| [Delivery status](delivery-status/) | What happens when the last scan is wrong? | BigQuery SQL, Python |
-| [Contribution margin](contribution-margin/) | Which growth paid for itself? | dbt, SQL, Python, Tableau |
-| [Commerce margin](commerce-margin/) | Sales grew 14.43%. What did it cost in margin? | Tableau, SQL, Python |
-| [Trade log and market data bot](trade-log/) | Can a trading bot's log be trusted? | BigQuery SQL, Python |
-| [Delivery map](delivery-map/) | Which carrier and area should we check first? | Tableau |
+| [Pipeline health](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth) | Can a balanced batch still be wrong? | SQL, Python, Tableau |
+| [Delivery status](https://cloud-data92.github.io/Portfolio/lab/?case=webhook) | What happens when the last scan is wrong? | BigQuery SQL, Python |
+| [Contribution margin](https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin) | Which growth paid for itself? | dbt, SQL, Python, Tableau |
+| [Commerce margin](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance) | Sales grew 14.43%. What did it cost in margin? | Tableau, SQL, Python |
+| [Trade log and market data bot](https://cloud-data92.github.io/Portfolio/#trade-log) | Can a trading bot's log be trusted? | BigQuery SQL, Python |
+| [Delivery dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Last-miledelivery) and [map](https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Communityheatmap) | Which carrier and area should we check first? | Tableau |
+
+[Original source files](#source-files)
 
 These are independent projects using synthetic data. They contain no employer or client code or records. The SQL runs locally in DuckDB, including the BigQuery examples, which have not been run in BigQuery.
+
+## Source files
+
+[Pipeline](pipeline-health/) · [Delivery status](delivery-status/) · [Contribution](contribution-margin/) · [Commerce](commerce-margin/) · [Trade log](trade-log/) · [Delivery map](delivery-map/)
+
+## Static hosting
+
+GitHub Pages serves `docs/` under `/Portfolio/`. For a Cloudflare Pages build, run `make cloudflare` from the repository root and use `build/cloudflare` as the output directory. This copies only static assets and creates a ZIP for local inspection. No warehouse, credentials, server functions or cloud account are needed for the build. Set `SITE_ORIGIN` to the HTTPS origin of the custom domain only after the domain is active. Otherwise Cloudflare preview builds use `CF_PAGES_URL` for social images. The GitHub Pages portfolio link remains independent.

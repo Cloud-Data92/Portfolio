@@ -4,13 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
-    <meta property="og:image" content="https://cloud-data92.github.io/Portfolio/assets/social-preview.png" />
-    <meta property="og:image:alt" content="Matthew Cicco, data modeling, BI and systems integration" />
+    <meta
+      property="og:image"
+      content="https://cloud-data92.github.io/Portfolio/assets/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Matthew Cicco, data modeling, BI and systems integration"
+    />
     <title>KPI lineage | Matthew Cicco</title>
     <link rel="stylesheet" href="style.css" />
     <script type="module">
       import { shell } from "./lab/shell.js";
-      shell();
+      shell("./");
     </script>
   </head>
   <body>
@@ -141,7 +147,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
         <h2>Original Tableau workbooks</h2>
         <p>
           <a
-            href="https://github.com/Cloud-Data92/Portfolio/tree/main/pipeline-health"
+            href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"
             >Pipeline health</a
           >
           uses synthetic source events and receipts in model.sql. RunID and Feed
@@ -151,7 +157,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
         </p>
         <p>
           <a
-            href="https://github.com/Cloud-Data92/Portfolio/tree/main/commerce-margin"
+            href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance"
             >Commerce</a
           >
           uses orders.csv at OrderID grain. Net sales subtract Discount and
@@ -161,7 +167,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
         </p>
         <p>
           <a
-            href="https://github.com/Cloud-Data92/Portfolio/tree/main/contribution-margin"
+            href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin"
             >Contribution</a
           >
           uses those same orders. model.sql adds channel fees and fulfillment.
@@ -172,7 +178,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
         </p>
         <p>
           <a
-            href="https://github.com/Cloud-Data92/Portfolio/tree/main/delivery-map"
+            href="https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Communityheatmap"
             >Delivery map</a
           >
           uses deliveries.csv at DeliveryID grain. Community, Zone and Carrier
