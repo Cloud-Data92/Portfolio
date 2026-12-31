@@ -1,0 +1,38 @@
+name: Validate analytics
+on:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: make build
+  archive:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project: [commerce-margin, contribution-margin, pipeline-health, trade-log, delivery-status, contribution-margin/dbt]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - working-directory: ${{ matrix.project }}
+        env:
+          DBT_SEND_ANONYMOUS_USAGE_STATS: 'false'
+        run: |
+          python -m pip install -r requirements.txt
+          if [ -f verify.py ]; then python verify.py
+          elif [ -f dbt_project.yml ]; then dbt build --profiles-dir . && python check.py
+          else python run.py
+          fi

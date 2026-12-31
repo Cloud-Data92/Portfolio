@@ -1,125 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matthew Cicco | Data Analytics and System Integrations</title>
-<meta name="description" content="Data analytics, data modeling and system integrations by Matthew Cicco, with BigQuery SQL, Python and Tableau projects.">
-<style>
-  :root { --bg: #fcfbf8; --ink: #122e38; --muted: #52656d; --accent: #007166; --line: #d4dddb; }
-  * { box-sizing: border-box; margin: 0; }
-  body { background: var(--bg); color: var(--ink); font: 17px/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
-  header { background: #0b3336; color: #f1faf7; padding: 76px 0 68px; }
-  h1 { font-size: clamp(38px, 6vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
-  h1 span { color: #9ef5c8; display: block; }
-  header p { max-width: 620px; margin-top: 22px; color: #c9dfdf; font-size: 19px; }
-  nav { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px 26px; }
-  nav a { color: #f1faf7; }
-  .project { display: grid; grid-template-columns: 1.25fr 1fr; gap: 44px; align-items: center; padding: 56px 0; border-bottom: 1px solid var(--line); }
-  .project.text { grid-template-columns: 1fr; }
-  .project img { display: block; width: 100%; height: auto; border-radius: 8px; }
-  .stack { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
-  h2 { font-size: 29px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 12px; }
-  .project p + p { margin-top: 14px; }
-  .about { padding: 56px 0; max-width: 720px; }
-  .about p + p { margin-top: 14px; }
-  footer { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 15px; }
-  @media (max-width: 760px) {
-    header { padding: 52px 0 46px; }
-    .project { grid-template-columns: 1fr; gap: 22px; padding: 40px 0; }
-  }
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap">
-    <h1>Matthew Cicco <span>Data Analytics<br>and System Integrations</span></h1>
-    <p>I enjoy solving complex data and systems problems, tracing issues across upstream and downstream processes, and figuring out why numbers don’t match.</p>
-    <nav>
-      <a href="https://public.tableau.com/app/profile/matthew.cicco/vizzes">Tableau Public</a>
-      <a href="https://github.com/Cloud-Data92/Portfolio">Code on GitHub</a>
-      <a href="https://www.linkedin.com/in/matthew-cicco/">LinkedIn</a>
-      <a href="https://contra.com/matthew_cicco_mxlifhdf">Services on Contra</a>
-    </nav>
-  </div>
-</header>
-
-<main class="wrap">
-  <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"><img src="assets/pipeline-health.png" width="1600" height="1200" alt="Tableau dashboard with one tile per load and the wrong records in the selected load"></a>
-    <div>
-      <p class="stack">SQL, Python, Tableau</p>
-      <h2>Can a balanced batch still be wrong?</h2>
-      <p>A load finished early with matching row counts and totals. Comparing record IDs showed five missing orders and five that should not have been there.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/pipeline-health">View the project</a></p>
-    </div>
-  </article>
-
-  <article class="project">
-    <img src="assets/delivery-status.png" width="1600" height="1200" loading="lazy" alt="Event trace where a dispatch scan arrives hours after the delivery scan">
-    <div>
-      <p class="stack">BigQuery SQL, Python</p>
-      <h2>When the last scan is wrong</h2>
-      <p>A late scan can make a finished delivery look open. Ranking scans by when they happened kept 2,811 closed deliveries out of the open queue.</p>
-      <p><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/delivery-status">Read the SQL and checks</a></p>
-    </div>
-  </article>
-
-  <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin"><img src="assets/contribution-margin.png" width="1600" height="1200" loading="lazy" alt="Tableau contribution waterfall with product drivers, buyer value and a fee slider"></a>
-    <div>
-      <p class="stack">dbt, SQL, Python, Tableau</p>
-      <h2>Which growth paid for itself?</h2>
-      <p>Q4 sales rose 13.30%, but contribution fell by $8,967.94 after fees and fulfillment. The dashboard traces the drop to cost lines and products, and lets you test a different Marketplace fee. A dbt version adds tests and documentation.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/contribution-margin">View the project</a></p>
-    </div>
-  </article>
-
-  <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance"><img src="assets/commerce-dashboard.png" width="1600" height="1200" loading="lazy" alt="Tableau dashboard showing Marketplace sales growing while its margin fell from 42.5% to 36.6%"></a>
-    <div>
-      <p class="stack">Tableau, SQL, Python</p>
-      <h2>What did growth cost in margin?</h2>
-      <p>Sales grew 14.43% while gross margin slipped from 45.09% to 42.04%. The model and dashboard trace most of that growth, and a falling margin, to one channel.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance">Open the live dashboard</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/commerce-margin">View the project</a></p>
-    </div>
-  </article>
-
-  <article class="project text">
-    <div>
-      <p class="stack">BigQuery SQL, Python</p>
-      <h2>Can the trade log be trusted?</h2>
-      <p>A bot's log can repeat a settlement after a restart or miss minutes of prices. Using the table layout from PolyBot, a trading bot I ran in early 2026, and a synthetic log, this model rebuilds one trusted row per position.</p>
-      <p><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/trade-log">Read the SQL and checks</a></p>
-    </div>
-  </article>
-
-  <article class="project">
-    <a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Communityheatmap"><img src="assets/delivery-map.png" width="1600" height="1200" loading="lazy" alt="Tableau street map of Chicago shaded by late delivery rate"></a>
-    <div>
-      <p class="stack">Tableau</p>
-      <h2>Where did service slip?</h2>
-      <p>A 91.34% on-time rate hid a local problem. One carrier was on time for 74.98% of its West Side deliveries, against 90.81% elsewhere.</p>
-      <p><a href="https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Communityheatmap">Open the live map</a> &nbsp; <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/delivery-map">View the project</a></p>
-    </div>
-  </article>
-
-  <section class="about">
-    <h2>Background</h2>
-    <p>In nearly seven years at a national retailer, I built SQL models, dashboards and automated reporting for a network handling 20+ million deliveries a year.</p>
-    <p><strong>System integrations:</strong> I defined requirements, helped design a BigQuery table for webhook data, validated source data and supported platform configuration. I also built a Python tool that showed data missing from a delivery platform’s interface.</p>
-    <p><strong>Carrier management support:</strong> I reported on carrier performance, analyzed pilots to guide selection and pricing, and audited invoices. One audit found a six-month billing error.</p>
-    <p><strong>Capacity planning:</strong> I designed and rolled out a nationwide approach using historical demand and market coverage data.</p>
-    <p>Earlier experience includes operational data analysis and IT support. BBA in Information Systems, Kennesaw State University.</p>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">These are independent projects using synthetic data, with no employer or client records. The map uses public City of Chicago boundaries.</div>
-</footer>
-
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matthew Cicco | Data modeling, BI &amp; systems integration</title>
+    <meta
+      name="description"
+      content="Explore Matthew Cicco’s interactive SQL, reporting and integration case studies with reproducible synthetic data."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="home.js"></script>
+  </head>
+  <body class="home">
+    <header></header>
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <div>
+            <h1>Data modeling, BI &amp;<br /><em>systems integration.</em></h1>
+            <p>
+              I’m Matthew Cicco. I build reliable reporting, reconcile data
+              across systems and trace operational issues back to their source.
+            </p>
+            <div class="links">
+              <a href="#lab" class="btn">Explore Scenario Lab <span>↓</span></a
+              ><a href="#services" class="btn light"
+                >View services <span>→</span></a
+              >
+            </div>
+          </div>
+          <img src="assets/network.svg" alt="" width="620" height="420" />
+        </div>
+      </section>
+      <section id="lab" class="wrap">
+        <div class="sectionhead">
+          <div>
+            <h2>Scenario Lab</h2>
+            <p>Change the inputs, follow the records and inspect the SQL.</p>
+          </div>
+          <span class="badge">Synthetic data</span>
+        </div>
+        <div class="grid" id="cases" role="status">Loading scenarios…</div>
+      </section>
+      <section class="wrap band" id="experience">
+        <div>
+          <h2>Experience</h2>
+          <p>
+            Nearly seven years of professional SQL work across analytics,
+            reporting and system integrations.
+          </p>
+        </div>
+        <div>
+          <h3>Reporting for 20+ million deliveries a year</h3>
+          <p>
+            I built models and reporting for corporate and field teams, analyzed
+            carrier performance and designed a nationwide capacity planning
+            approach using historical demand and market coverage.
+          </p>
+          <h3>Approximately $500K in one-time recovery</h3>
+          <p>
+            I identified a six-month carrier billing discrepancy by
+            investigating how charges matched delivery records.
+          </p>
+          <h3>Integration validation</h3>
+          <p>
+            I defined requirements, helped design a BigQuery table for webhook
+            data, validated source records and built a Python tool to surface
+            missing delivery data.
+          </p>
+          <p>
+            BigQuery and SQL Server · Tableau (6+ years) · Looker (4+) · Excel
+            (10+) · Splunk (2+) · APIs and webhooks
+          </p>
+          <p>My independent projects also use DuckDB and dbt.</p>
+        </div>
+      </section>
+      <section class="wrap band" id="services">
+        <div>
+          <h2>Services</h2>
+          <p>Start with one decision, report or broken handoff.</p>
+          <a class="btn" href="#contact">Discuss a project <span>↗</span></a>
+        </div>
+        <div>
+          <h3>Tableau &amp; BigQuery reporting</h3>
+          <p>
+            Get a dashboard, the SQL behind each metric and a tie-out to your
+            source totals. <a href="#archive">View dashboards →</a>
+          </p>
+          <h3>SQL discrepancy investigation</h3>
+          <p>
+            Find the first step where totals diverge. Get a record-level
+            exception file, corrected query and repeatable checks.
+            <a href="lab/?case=pipeline">See an example →</a>
+          </p>
+          <h3>API &amp; webhook validation</h3>
+          <p>
+            Trace missing or out-of-order events with a mapping table, replay
+            tests and a reconciliation of final states.
+            <a href="lab/?case=webhook">See an example →</a>
+          </p>
+        </div>
+      </section>
+      <section class="wrap" id="archive">
+        <h2>Project archive</h2>
+        <p>
+          Original independent projects, Tableau workbooks and source code. All
+          records are synthetic.
+        </p>
+        <div id="originals"></div>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
 </html>

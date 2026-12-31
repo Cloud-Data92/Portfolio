@@ -2,6 +2,34 @@
 
 **Data Analytics | BigQuery SQL | Data Modeling | Tableau | System Integrations**
 
+## Scenario Lab
+
+Start with [the batch investigation](docs/lab/pipeline.js), [webhook precedence](docs/lab/webhook.js) or [capacity allocation](docs/lab/capacity.js). Explore risk triage, billing and contribution in the same interface. All use one synthetic ledger. The [warehouse runbook](warehouse/README.md) follows five feeds through a failed load, retry and replay. The [lineage guide](docs/lineage.html) connects metrics to source keys.
+
+### Run locally
+
+Use Python 3.12+, Node 22+ and Make. No frontend install or credentials. From this folder on macOS or Linux:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+make build
+make preview
+```
+
+Open [the portfolio](http://127.0.0.1:8742/) or [warehouse replay](http://127.0.0.1:8742/lab/?case=warehouse). Only Python is needed to preview the checked-in site. GitHub Pages serves docs directly. Run `make generate` to rebuild the ledger, paired CSV/Parquet batches and database or `make test` to compare the models. The build checks tracked evidence for drift. For an isolated larger run use:
+
+```sh
+mkdir -p build
+python scripts/generate.py --scale 10 --output build/large.json
+python -c "from pathlib import Path as P; from warehouse.batches import build; from warehouse.run import exercise; import duckdb; root=P('build/large'); print(exercise(duckdb.connect(),build(root,P('build/large.json')),root))"
+```
+
+Download scenario inputs as CSV. Register each with DuckDB using its button name in lowercase, for example `CREATE VIEW manifest AS FROM read_csv_auto('synthetic-pipeline-manifest.csv');` and similarly for packets. Run the corresponding query in docs/lab/sql. CSV times are UTC and monetary inputs are cents. Local tests compare the queries with the JavaScript models using the same synthetic inputs. Snowflake SQL is an unexecuted personal project. BigQuery execution is unverified. dbt and DuckDB here are personal projects.
+
+## Professional experience
+
 I enjoy solving complex data and systems problems, tracing issues across upstream and downstream processes, and figuring out why numbers don't match.
 
 In nearly seven years at a national retailer, I worked across:
