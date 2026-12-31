@@ -1,3 +1,4 @@
+import { initMotion } from "./motion.js";
 import { shell, read, fail, tableau } from "./lab/shell.js";
 import {
   dashboards,
@@ -41,3 +42,5 @@ function openStudy() {
 }
 openStudy();
 window.addEventListener("hashchange", openStudy);
+
+initMotion();
