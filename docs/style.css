@@ -156,7 +156,7 @@ button:hover {
   display: grid;
   grid-template-columns: 1.09fr 1fr;
   align-items: center;
-  min-height: 455px;
+  min-height: clamp(455px, 34vw, 525px);
   padding: 42px 0;
   position: relative;
 }
@@ -747,8 +747,7 @@ dialog p {
   min-height: 36px;
   font-size: 13px;
 }
-.scroll,
-pre {
+.scroll {
   overflow: auto;
   max-width: 100%;
   margin: 14px 0;
@@ -840,21 +839,6 @@ dd {
   margin: 0;
   color: #465870;
 }
-pre {
-  background: #112039;
-  color: #ddecff;
-  padding: 20px;
-  border-radius: 9px;
-  font:
-    13px/1.7 ui-monospace,
-    monospace;
-}
-.keyword {
-  color: #80d4ff;
-}
-.comment {
-  color: #a7daca;
-}
 dialog {
   border: none;
   border-radius: 15px;
@@ -893,7 +877,6 @@ dialog form {
 .replay .bars > div {
   grid-template-columns: 125px 1fr 45px;
 }
-#sql a,
 .panel a {
   font-size: 14px;
   font-weight: 600;
@@ -1087,13 +1070,13 @@ p a {
     scroll-behavior: smooth;
   }
   .entering:not(:focus-within) {
-    animation: arrive 620ms cubic-bezier(0.2, 0.72, 0.2, 1) var(--delay, 0ms)
+    animation: arrive 560ms cubic-bezier(0.2, 0.72, 0.2, 1) var(--delay, 0ms)
       backwards;
   }
   @keyframes arrive {
     from {
       opacity: 0;
-      translate: 0 24px;
+      translate: 0 16px;
     }
     to {
       opacity: 1;
@@ -1143,7 +1126,7 @@ td summary {
   color: var(--blue);
   cursor: pointer;
 }
-td details code {
+td details span {
   display: block;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2094,5 +2077,58 @@ footer .wrap {
   .factors p,
   .factors li {
     font-size: 13px;
+  }
+}
+
+.hero h1 {
+  line-height: 1.075;
+}
+#lab h2,
+#archive h2,
+#services h2 {
+  font-size: clamp(32px, 3.2vw, 46px);
+  letter-spacing: -0.05em;
+}
+#lab,
+#archive,
+#services {
+  padding-block: clamp(44px, 5vw, 78px);
+}
+#lab .sectionhead {
+  margin-bottom: 32px;
+}
+#archive .intro p {
+  max-width: 640px;
+}
+#originals {
+  margin-top: 32px;
+}
+.method {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 0;
+  list-style: none;
+  gap: 16px;
+}
+.method li {
+  border-top: 2px solid var(--blue);
+  padding: 14px 12px 0 0;
+  line-height: 1.6;
+  color: var(--muted);
+  font-size: 15px;
+}
+.method strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .method {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-copy > [aria-hidden="false"] {
+    animation: arrive 0.35s ease-out;
   }
 }

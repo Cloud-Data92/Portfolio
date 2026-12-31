@@ -26,20 +26,18 @@
       <h1>From a KPI to its source</h1>
       <p>Independent projects · Synthetic data · DuckDB local validation</p>
       <p>
-        All new scenarios start with the same ordered ledger. The row position
-        defines O-000001 onward. Each simulation applies its own documented
-        perturbations to those orders. Only the warehouse replay shows persisted
-        loads. Older Tableau workbooks keep their original synthetic fixtures
-        and totals.
+        The six main scenarios use one synthetic order ledger. Each changes a
+        different business rule or introduces a specific data issue. The
+        warehouse replay shows recorded local loads. Older Tableau workbooks
+        keep their original synthetic fixtures and totals.
       </p>
       <section class="panel" id="warehouse">
         <h2>Warehouse replay</h2>
         <p>
-          Manifest → raw.receipts by source_file and file_row → staging.valid →
-          analytics.facts by entity and record_id → analytics.deliveries by
-          order_id. The load audit records attempted file counts and rejection
-          counts for each run. Count receipts in RAW and quarantined rows in
-          staging.rejections. A retry has a new run ID.
+          Each batch starts with a list of files. Every receipt keeps its source
+          file and row number. Validation separates rejected rows. The warehouse
+          matches accepted records by entity and ID, then calculates one
+          delivery status per order. Each retry has its own audit entry.
         </p>
         <p>
           Source orders count order facts. Delivered counts final Delivered
@@ -48,41 +46,41 @@
           counts the last ingested message per order. New facts subtract the
           first committed fact count across all five entities.
         </p>
-        <pre tabindex="0">
-SELECT count(*) AS orders, countif(status='Delivered') AS delivered,
-       countif(latest_received='Delivered') AS by_arrival
-FROM analytics.deliveries;
-
-SELECT r.order_id,r.record_id,r.revision,r.status,r.event_at,r.ingested_at,
-       r.source_file,r.file_row,m.checksum
-FROM raw.receipts r JOIN raw.manifest m USING(source_file)
-WHERE order_id IN ('O-000017','O-000029','O-000031')
-ORDER BY order_id,event_at,revision;
-
-SELECT * FROM raw.load_audit ORDER BY loaded_at,source_file;
-SELECT * FROM analytics.billing WHERE lines=0 OR billed_cents&lt;&gt;expected_cents;
-SELECT * FROM analytics.market_day WHERE demand&gt;slots;
-SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
         <p>
           LAB-01 and the failed LAB-02 show 4,943 delivered and 27,093 facts.
           LAB-03 and replay LAB-04 show 5,438 delivered and 33,025 facts. All
           four retain 146 invalid receipts. These counts describe the default
           seed.
         </p>
-        <a href="lab/sql/warehouse.sql">View SQL</a>
+        <a href="lab/?case=warehouse">Explore this scenario →</a>
       </section>
       <section class="panel" id="pipeline">
         <h2>Pipeline reliability</h2>
+        <ol class="method">
+          <li>
+            <strong>01 &nbsp; Check totals</strong>Compare row counts and dollar
+            amounts. A replacement can leave both unchanged.
+          </li>
+          <li>
+            <strong>02 &nbsp; Match IDs</strong>Check each expected ID against
+            the received records. Reverse the comparison to find unexpected IDs.
+          </li>
+          <li>
+            <strong>03 &nbsp; Trace changes</strong>Follow the same event
+            through both systems to see which ID changed and what the record was
+            worth.
+          </li>
+        </ol>
         <p>
-          Orders → manifest + packets. Ingested counts packet rows. Distinct IDs
-          exclude nulls. Rejected counts invalid key, schema, cutoff or clock.
-          Replay rate divides extra copies by packets. Max lag is the longest
-          nonnegative receipt delay in minutes. Compare the selected layer with
-          expected keys in both directions. Coverage divides matched keys by
-          expected keys. Delta subtracts source count from target count.
-          Affected IDs count rows with at least one failure.
+          Ingested counts all received records. Distinct IDs exclude nulls.
+          Rejected counts invalid key, schema, cutoff or clock. Replay rate
+          divides extra copies by packets. Max lag is the longest nonnegative
+          receipt delay in minutes. Compare the selected layer with expected
+          keys in both directions. Coverage divides matched keys by expected
+          keys. Delta subtracts source count from target count. Affected IDs
+          count rows with at least one failure.
         </p>
-        <a href="lab/sql/pipeline.sql">Key reconciliation SQL</a>
+        <a href="lab/?case=pipeline">Explore this scenario →</a>
       </section>
       <section class="panel" id="webhook">
         <h2>Webhook integration</h2>
@@ -95,7 +93,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           includes unresolved links, conflicts, cancellations and identity
           mismatches.
         </p>
-        <a href="lab/sql/webhook.sql">Status SQL</a>
+        <a href="lab/?case=webhook">Explore this scenario →</a>
       </section>
       <section class="panel" id="capacity">
         <h2>Capacity planning</h2>
@@ -108,7 +106,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           divides completions by eligible slots. Cost per completion divides
           core and flex spend by served orders.
         </p>
-        <a href="lab/sql/capacity.sql">Allocation SQL</a>
+        <a href="lab/?case=capacity">Explore this scenario →</a>
       </section>
       <section class="panel" id="risk">
         <h2>Risk signals</h2>
@@ -119,7 +117,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           intersection by flags. Recall divides it by injected labels. No fraud
           outcome is asserted.
         </p>
-        <a href="lab/sql/risk.sql">Scoring SQL</a>
+        <a href="lab/?case=risk">Explore this scenario →</a>
       </section>
       <section class="panel" id="billing">
         <h2>Billing reconciliation</h2>
@@ -130,7 +128,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           absolute variances. Reconciled sums billed amounts on other rows.
           Oldest open takes maximum days since service for the review set.
         </p>
-        <a href="lab/sql/billing.sql">Invoice SQL</a>
+        <a href="lab/?case=billing">Explore this scenario →</a>
       </section>
       <section class="panel" id="commerce">
         <h2>Contribution margin</h2>
@@ -141,7 +139,7 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           results. Divide refunded orders by all orders for return rate. Group
           on product, first-order week or channel.
         </p>
-        <a href="lab/sql/commerce.sql">Contribution SQL</a>
+        <a href="lab/?case=commerce">Explore this scenario →</a>
       </section>
       <section class="panel">
         <h2>Original Tableau workbooks</h2>
@@ -150,10 +148,10 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
             href="https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth"
             >Pipeline health</a
           >
-          uses synthetic source events and receipts in model.sql. RunID and Feed
-          connect load counts, SLA time, repeats, late rows and source minus
-          target comparisons to the Check and Evidence rows in analysis.csv. See
-          the December 12 substitutions by filtering the order load.
+          uses synthetic source events and receipts. The run ID and feed connect
+          load counts, SLA time, repeats, late rows and source minus target
+          comparisons to the Check and Evidence rows in analysis.csv. See the
+          December 12 substitutions by filtering the order load.
         </p>
         <p>
           <a
@@ -170,8 +168,8 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
             href="https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin"
             >Contribution</a
           >
-          uses those same orders. model.sql adds channel fees and fulfillment.
-          Compare Q4 contribution by product and channel, sum movements for the
+          uses those same orders and adds channel fees and fulfillment. Compare
+          Q4 contribution by product and channel, sum movements for the
           waterfall and group buyer contribution by first purchase period.
           analysis.csv drives the workbook. The parallel dbt implementation is a
           personal project.
@@ -185,19 +183,6 @@ SELECT * FROM analytics.route_history WHERE order_id='O-000041';</pre>
           select the population. Divide summed OnTime or Late by all selected
           deliveries. Inspect Exception for the recorded cause.
         </p>
-        <pre tabindex="0">
--- From the repository root
-SELECT Channel, year(OrderDate),sum(NetSales),
-       sum(GrossProfit)/nullif(sum(NetSales),0)
-FROM 'commerce-margin/orders.csv' GROUP BY 1,2;
-
-SELECT Carrier, Zone, sum(OnTime)/count(*) AS on_time
-FROM 'delivery-map/deliveries.csv' GROUP BY 1,2;
-
-SELECT * FROM 'pipeline-health/analysis.csv'
-WHERE Feed='Orders' AND RunDate='2025-12-12';
-
-SELECT * FROM 'contribution-margin/analysis.csv' WHERE Kind='Bridge';</pre>
       </section>
     </main>
     <footer></footer>

@@ -4,7 +4,7 @@
 
 # Scenario Lab
 
-I built these independent investigations around a single synthetic order ledger. Change a rule, inspect a record and compare the result with the SQL.
+I built these independent investigations around a single synthetic order ledger. Change a rule, inspect a record and trace the result to its source.
 
 | Investigation | What to try |
 | --- | --- |
@@ -23,7 +23,7 @@ A late batch fails after the event merge. Follow the rollback, retry and second 
 
 [![Recorded DuckDB replay with 5,438 delivered orders and 33,025 unique facts](docs/assets/warehouse-corrected.png)](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
 
-[Warehouse runbook](warehouse/README.md) · [Metric lineage](https://cloud-data92.github.io/Portfolio/lineage.html) · [SQL models](docs/lab/sql/) · [Tests](tests/)
+[Warehouse runbook](warehouse/README.md) · [Metric lineage](https://cloud-data92.github.io/Portfolio/lineage.html) · [Local models](models/scenarios/) · [Tests](tests/)
 
 ### Run locally
 
@@ -45,7 +45,7 @@ python scripts/generate.py --scale 10 --output build/large.json
 python -c "from pathlib import Path as P; from warehouse.batches import build; from warehouse.run import exercise; import duckdb; root=P('build/large'); print(exercise(duckdb.connect(),build(root,P('build/large.json')),root))"
 ```
 
-Download scenario inputs as CSV. Register each with DuckDB using its button name in lowercase, for example `CREATE VIEW manifest AS FROM read_csv_auto('synthetic-pipeline-manifest.csv');` and similarly for packets. Run the corresponding query in docs/lab/sql. CSV times are UTC and monetary inputs are cents. Local tests compare the queries with the JavaScript models using the same synthetic inputs. Snowflake SQL is an unexecuted personal project. BigQuery execution is unverified. dbt and DuckDB here are personal projects.
+Download scenario inputs as CSV. Register the CSVs in DuckDB using the lowercase button names. Local scenario models live in `models/scenarios` and sample verification queries in `models/validation`. The browser shows business rules and outcomes. It never loads query files. CSV times are UTC and monetary inputs are cents. Local tests compare the queries with the JavaScript models using the same synthetic inputs. Snowflake SQL is an unexecuted personal project. BigQuery execution is unverified. dbt and DuckDB here are personal projects.
 
 ## [Professional experience](https://cloud-data92.github.io/Portfolio/about.html)
 

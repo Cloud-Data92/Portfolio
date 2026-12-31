@@ -25,7 +25,7 @@ export function initStory(section, rows) {
  <h2>${count} rows.<br><span>${changes.length} missing IDs.</span></h2>
  <p>Both tables have the same row count and total ${amounts[0]}. Matching event IDs reveals ${changes.length} substitutions.</p>
  <div class="batch-links"><a href="lab/?case=pipeline">Inspect the batch <span>→</span></a>
- <a href="lab/?case=pipeline#sql">SQL &amp; method <span>→</span></a></div>
+ <a href="lineage.html#pipeline">How it works <span>→</span></a></div>
  </div>
  <div class="insight-figure">
  <div class="insight-tools"><div class="switch" role="group" aria-label="Batch comparison"><button aria-pressed="false">Row counts</button><button aria-pressed="true">Match IDs</button></div><button class="again" aria-label="Replay comparison">↻ &nbsp; Replay</button></div>

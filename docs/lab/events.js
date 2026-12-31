@@ -56,10 +56,20 @@ try {
         if (i === 0) {
           const details = document.createElement("details"),
             summary = document.createElement("summary"),
-            code = document.createElement("code");
+            info = document.createElement("span");
           summary.textContent = value;
-          code.textContent = row[6];
-          details.append(summary, code);
+          const api = row[1] === "API";
+          const original = api
+            ? JSON.parse(row[6])
+            : new DOMParser().parseFromString(row[6], "application/xml");
+          const id = api
+            ? original.id
+            : original.querySelector("guid")?.textContent;
+          const time = api
+            ? original.time
+            : original.querySelector("pubDate")?.textContent;
+          info.textContent = "Source ID · " + (id || "Missing") + " · " + time;
+          details.append(summary, info);
           cell.append(details);
         } else cell.textContent = value || "—";
       });

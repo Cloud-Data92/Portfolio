@@ -20,7 +20,7 @@ def setup(db, manifest):
                            [m["source_file"]]).fetchone()
         if saved != (m["checksum"],):
             raise ValueError("Changed immutable batch. Use a separate lab database.")
-    db.execute(Path("docs/lab/sql/warehouse.sql").read_text())
+    db.execute(Path("models/scenarios/warehouse.sql").read_text())
 
 
 class SimulatedFailure(Exception):

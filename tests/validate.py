@@ -1,4 +1,4 @@
-"""Execute the displayed SQL on exactly the same inputs as the browser."""
+"""Execute the repository SQL on exactly the same inputs as the browser."""
 import json
 import subprocess
 import tempfile
@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as temp:
             path = Path(temp, name + ".json")
             path.write_text(json.dumps(table))
             db.execute(f"CREATE OR REPLACE TABLE {name} AS FROM read_json_auto('{path}',sample_size=-1)")
-        db.execute(Path(f"docs/lab/sql/{key}.sql").read_text())
+        db.execute(Path(f"models/scenarios/{key}.sql").read_text())
         fields = [x[0] for x in db.description]
         actual = db.fetchall()
         want = sorted(fixture["expected"], key=lambda x: x["id"])

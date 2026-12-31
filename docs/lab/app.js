@@ -17,7 +17,6 @@ let c,
   data,
   r,
   base,
-  sql,
   steps,
   step = 0,
   selected,
@@ -94,14 +93,6 @@ function metrics(values, b = []) {
 }
 function decision(a, b, why, action, state) {
   return `<section class="decision"><div class="pairs"><div><small>Naive logic</small><h3>${a}</h3></div><div><small>Corrected logic</small><h3>${b}</h3></div></div><p>${why}</p><div class="rec"><b>${state || "Next step"}</b> ${action}</div></section>`;
-}
-function sqlBlock() {
-  const code = esc(sql).replace(
-    /(--[^\n]*|\b(?:select|with|as|from|join|and|order by|where|create|qualify|partition by|case|when|then|end|group by|union|anti|left|over|view|desc|filter|merge|using|on)\b)/gi,
-    (m) =>
-      `<span class="${m.startsWith("--") ? "comment" : "keyword"}">${m}</span>`,
-  );
-  return `<section class="panel" id="sql" tabindex="-1"><div class="toolbar"><h2>SQL evidence</h2><button id="copy">Copy SQL</button></div>${key === "pipeline" ? '<p>Match the expected IDs to accepted events in both directions. The first anti join finds missing IDs. Reversing it finds unexpected IDs even when totals match. <a href="../lineage.html#pipeline">Metric definitions →</a></p>' : ""}<p>Validated locally in DuckDB. BigQuery and Snowflake have not been run. ${warehouse ? "Recorded local run." : "Controls recalculate in JavaScript."}</p><pre tabindex="0"><code>${code}</code></pre><a href="sql/${key}.sql" download>Download query ↓</a></section>`;
 }
 function charts() {
   let left = "",
@@ -385,14 +376,13 @@ function redraw() {
    .join("")}</div></section>` +
     matrix +
     panel(
-      "Lineage & definitions",
-      `<div class="flow">${s.flow.join(" → ")}</div><p>${s.user} ${s.grain}</p><p>${s.notes}</p>${definitions(s.dictionary)}<p>Baseline overrides · ${Object.entries(
+      "How the metrics work",
+      `<div id="method" class="flow">${s.flow.join(" → ")}</div><p>${s.user} ${s.grain}</p><p>${s.notes}</p>${definitions(s.dictionary)}<p>Baseline settings · ${Object.entries(
         s.baseline,
       )
         .map(([k, v]) => k + " = " + v)
         .join(" · ")}</p><a href="../lineage.html#${key}">KPI lineage →</a>`,
     ) +
-    sqlBlock() +
     panel(
       "Session audit",
       `<p>Changes in this tab · newest first</p><ol>${history.map((v) => "<li>" + esc(v) + "</li>").join("")}</ol>`,
@@ -487,13 +477,12 @@ function replay() {
           x.csv_sha256.slice(0, 12),
         ]),
       ) + download("audit", "Audit CSV"),
-      "Attempted rows · actual load timestamps are stored in raw.load_audit. Export includes full paired CSV digests. Parquet digests stay in the local audit.",
+      "Attempted rows · the audit log records when each file was loaded. Export includes full paired CSV digests. Parquet digests stay in the local audit.",
     ) +
     panel(
-      "Reproduce the run",
-      '<p>Run <code>make generate</code> locally to recreate the timestamped synthetic files and DuckDB database. This page reads their test evidence. Snowflake and dbt are personal projects. Snowflake SQL has not been executed.</p><a href="../lineage.html#warehouse">Trace each KPI to source →</a>',
+      "About this replay",
+      '<p>These results come from a recorded DuckDB run with synthetic data. Snowflake and dbt are personal projects. The Snowflake version has not been run.</p><a href="../lineage.html#warehouse">Trace each KPI to source →</a>',
     ) +
-    sqlBlock() +
     "</div>";
 }
 function exportCsv(k) {
@@ -549,7 +538,7 @@ main.addEventListener("input", (e) => {
     evidence();
   }
 });
-main.addEventListener("click", async (e) => {
+main.addEventListener("click", (e) => {
   const t = e.target.closest("button");
   if (!t) return;
   const d = t.dataset;
@@ -582,17 +571,8 @@ main.addEventListener("click", async (e) => {
     scenario();
     $("#reset").focus({ preventScroll: true });
   }
-  if (t.id === "copy") {
-    try {
-      await navigator.clipboard.writeText(sql);
-      t.textContent = "Copied";
-    } catch {
-      t.textContent = "Select SQL to copy";
-    }
-  }
 });
 try {
-  sql = await read("sql/" + key + ".sql");
   if (warehouse) {
     steps = await read("replay.json", "json");
     replay();
@@ -602,10 +582,12 @@ try {
     log("Loaded defaults");
     scenario();
   }
-  if (location.hash === "#sql") {
+  if (["#method", "#sql"].includes(location.hash)) {
     await document.fonts.ready;
-    $("#sql").focus({ preventScroll: true });
-    $("#sql").scrollIntoView();
+    const method = warehouse
+      ? $(".replay .panel:last-child")
+      : $("#method")?.closest(".panel");
+    method?.scrollIntoView();
   }
 } catch (e) {
   fail(e);

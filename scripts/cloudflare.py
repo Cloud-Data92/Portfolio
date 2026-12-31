@@ -30,7 +30,7 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
         relative = f.relative_to(source)
         if any(p.startswith(".") for p in relative.parts) or not f.is_file():
             continue
-        if f.is_symlink() or f.suffix not in {".html",".js",".css",".svg",".png",".txt",".json",".woff2",".sql"}:
+        if f.is_symlink() or f.suffix not in {".html",".js",".css",".svg",".png",".txt",".json",".woff2"}:
             raise ValueError(f"Unexpected public asset {relative}")
         target = output/relative
         target.parent.mkdir(parents=True,exist_ok=True)
