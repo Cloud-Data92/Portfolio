@@ -14,3 +14,12 @@ test("public-news replay deduplicates story keys and suppresses stale reports",(
  assert.equal(rows.filter(r=>r.status==="Stale").length,1);
  assert.equal(newsState(4).filter(r=>r.status==="Preview").length,3);
 });
+test("fictional flight replay is bounded and progresses through sample geometry",async()=>{
+ const {flightTracks,flightPosition}=await import("../docs/systems.js");
+ const t=flightTracks[0];
+ assert.deepEqual([flightPosition(t,1).x,flightPosition(t,1).y],t.start);
+ assert.equal(flightPosition(t,12).x,t.end[0]);
+ assert.ok(Math.abs(flightPosition(t,12).y-t.end[1])<.001);
+ assert.equal(flightPosition(t,99).x,t.end[0]);
+ assert.notEqual(flightPosition(t,4).x,flightPosition(t,5).x);
+});
