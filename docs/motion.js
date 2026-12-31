@@ -3,6 +3,7 @@
 export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollLinked = CSS.supports("animation-timeline: view()");
   const candidates = document.querySelectorAll(
     "#projects .sectionhead, .systems-heading, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch .band, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
   );
@@ -45,7 +46,7 @@ export function initMotion() {
       column = 0;
     for (const target of candidates) {
       target.classList.remove("entering");
-      if (reduced.matches) continue;
+      if (reduced.matches || scrollLinked) continue;
       const { top } = target.getBoundingClientRect();
       if (top < innerHeight) continue;
       // Stagger only siblings sharing a row. Stacked phone layouts have no delay.

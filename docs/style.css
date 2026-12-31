@@ -2715,3 +2715,46 @@ footer .wrap {
  .tableau-overview{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.tableau-overview-card{transition:none}.tableau-overview-card:hover{transform:none}}
+
+/* Scroll-driven depth: deliberately keep copy readable and controls usable.
+   These effects track the visitor's position, not a timer. Native scrolling
+   remains unchanged; unsupported browsers retain the subtle earlier fallback. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Use viewport timelines, not the otherwise non-scrolling overflow-hidden cards. */
+    .home :is(.system-card,.project-card,.tableau-overview-card) {overflow:clip}
+    .home.ready :is(.aviation-console,.market-screen,.news-screen,.project-visual,
+      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img) {
+      animation: scroll-surface linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 82%;
+      transform-origin: center bottom;
+    }
+    .home.ready :is(.aviation-console,.market-screen,.news-screen,.project-visual,
+      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img):focus-within,
+    .home.ready :target :is(.aviation-console,.market-screen,.news-screen,.project-visual,
+      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img) {
+      animation: none;
+    }
+    @keyframes scroll-surface {
+      from { translate: 0 28px; scale: .978; }
+      to { translate: 0 0; scale: 1; }
+    }
+    .home.ready :is(.systems-heading,.story-subheading,.tableau-overview-title) {
+      animation: scroll-heading linear both;
+      animation-duration: auto;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    @keyframes scroll-heading {
+      from { translate: 0 14px; }
+      to { translate: 0 0; }
+    }
+  }
+}
+@media(min-width:901px) {
+  .home .systems-grid{gap:clamp(34px,5.5vw,72px)}
+  .home .story-subheading{margin-top:clamp(80px,8vw,122px)}
+  .home .tableau-overview-title{margin-top:70px}
+}
