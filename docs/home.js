@@ -5,6 +5,7 @@ import { dashboardLinks, related } from "./lab/links.js";
 import { ledger, defaults } from "./lab/core.js";
 import { cases } from "./lab/catalog.js";
 import { preview } from "./lab/plots.js";
+const initialHash = location.hash;
 shell();
 initGallery(document.querySelector("#originals"));
 document.querySelector("#tableau-profile").href = tableau;
@@ -31,7 +32,20 @@ function openStudy() {
     document.getElementById(location.hash.slice(1)).scrollIntoView();
   }
 }
-openStudy();
 window.addEventListener("hashchange", openStudy);
+openStudy();
 
+// Deep links may resolve before the ledger and local font finish expanding
+// the page. Restore the intended section once without animating past it.
+await document.fonts.ready;
+if (
+  initialHash &&
+  location.hash === initialHash &&
+  performance.getEntriesByType("navigation")[0]?.type !== "back_forward"
+) {
+  document
+    .getElementById(initialHash.slice(1))
+    ?.scrollIntoView({ behavior: "instant" });
+}
 initMotion();
+document.body.classList.add("ready");
