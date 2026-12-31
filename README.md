@@ -58,6 +58,12 @@ In nearly seven years at a national retailer, I worked across:
 
 [Portfolio site](https://cloud-data92.github.io/Portfolio/) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/) · [Services on Contra](https://contra.com/matthew_cicco_mxlifhdf)
 
+## [Event Pipelines & Cloud Operations](https://cloud-data92.github.io/Portfolio/lab/events.html)
+
+I deployed a personal Python event service to AWS EC2 on Ubuntu and checked API health after restarts. In this separate offline demo, follow fictional API and RSS bulletins through normalization, SQLite persistence and dry-run alert routing.
+
+Run `python3 scripts/events.py` to rebuild the [recorded traces](docs/lab/events.json). Each cooldown setting starts with an empty SQLite file. Twelve receipts produce nine stored events, two duplicate IDs and one missing ID. Reopening the file and replaying adds zero rows and generates zero previews. [Replay tests](tests/test_events.py) check feed normalization, cooldown counts and restart behavior.
+
 ## Live dashboards and project studies
 
 [![Tableau dashboard with one tile per data load and the wrong records in the selected load](docs/assets/pipeline-health.png)](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)

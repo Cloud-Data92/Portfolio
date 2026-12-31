@@ -1166,3 +1166,36 @@ p a {
     animation: none;
   }
 }
+#counts .metrics {
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 18px;
+  background: var(--wash);
+  box-shadow: none;
+}
+.route {
+  font-size: 13px;
+  color: var(--teal);
+  background: #edf9f6;
+  padding: 10px 12px;
+  border-radius: 7px;
+  margin: 5px 0;
+}
+td summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+td details code {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: 200px;
+  padding-top: 8px;
+}
+#operations {
+  margin-bottom: 0;
+}
+@media (max-width: 700px) {
+  #counts .metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

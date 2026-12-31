@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Event Pipelines &amp; Cloud Operations | Matthew Cicco</title>
+    <link rel="stylesheet" href="../style.css" />
+    <script type="module" src="events.js"></script>
+  </head>
+  <body>
+    <header></header>
+    <main class="wrap">
+      <div class="toolbar top">
+        <a href="../#operations">← Portfolio</a
+        ><span class="badge">Synthetic data · Dry run</span>
+      </div>
+      <div class="sectionhead">
+        <div>
+          <div class="eyebrow">Event Pipelines &amp; Cloud Operations</div>
+          <h1>Which alerts should reach the team?</h1>
+          <p>
+            Two fictional bulletin feeds can report the same update. Keep every
+            valid event once, then limit repeat alerts without losing the
+            history.
+          </p>
+        </div>
+      </div>
+      <div class="replay">
+        <div class="toolbar">
+          <label
+            >Cooldown per desk &nbsp;<select id="cool">
+              <option value="0">Off</option>
+              <option selected value="4">4 minutes</option>
+              <option value="10">10 minutes</option>
+            </select></label
+          ><button id="run" class="btn" disabled>Replay saved batch →</button>
+        </div>
+        <section class="panel">
+          <h2 id="stage">Loading recorded runs…</h2>
+          <div id="counts" aria-live="polite"></div>
+        </section>
+        <div class="twocol">
+          <section class="panel">
+            <h2>Processing outcomes</h2>
+            <p>Messages by final decision</p>
+            <div id="chart"></div>
+          </section>
+          <section class="panel">
+            <h2>Alert routing</h2>
+            <p>High priority only · preview channel by desk</p>
+            <div id="alert"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Event history</h2>
+          <p>
+            December 12, 2025 · Select a time to inspect the original synthetic
+            input. The first valid ID wins across both feeds.
+          </p>
+          <div class="scroll" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>UTC</th>
+                  <th>Feed</th>
+                  <th>Normalized ID</th>
+                  <th>Desk</th>
+                  <th>Priority</th>
+                  <th>Decision</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>How the replay works</h2>
+          <p>
+            Python parses JSON and RSS timestamps into UTC, uppercases IDs and
+            writes unique records to SQLite. Only a previous preview for the
+            same desk starts a cooldown. A new event at the exact boundary
+            qualifies. The synthetic clock follows receipt order.
+          </p>
+          <p>
+            Each setting uses a fresh database. The second pass reopens that
+            file to test persistence. This page displays recorded results. It
+            never contacts a feed, AWS or Discord.
+          </p>
+          <a href="events.json" download>Download recorded runs ↓</a>
+        </section>
+        <section class="panel">
+          <h2>Personal project experience</h2>
+          <p>
+            In February and March 2026, I deployed a Python event service on AWS
+            EC2 running Ubuntu 24.04. I used SSH, rsync and a virtual
+            environment, checked API health after restarts and tracked
+            processing latency. A queued writer handled asynchronous SQLite
+            writes.
+          </p>
+          <p>
+            In related personal work, I built Discord notifications with
+            deduplication, message formatting and throttling. The example above
+            recreates those decisions with fictional bulletins.
+          </p>
+        </section>
+      </div>
+    </main>
+    <footer></footer>
+  </body>
+</html>
