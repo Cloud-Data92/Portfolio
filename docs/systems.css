@@ -1141,3 +1141,47 @@
  .home .market-card .sys-intro {gap:12px}
  .home .optional-news .sys-intro {margin-top:12px}
 }
+
+/* Preview the same fictional receipts and positions used by the full players. */
+.home .workspace-chapter::before {
+  background:linear-gradient(#dbe8f7,#c7d9ed 26%,#7594b8 48%,#263b59 77%,#101927) top / 100% clamp(154px,16vw,256px) no-repeat,#101927
+}
+.home .workspace-chapter {padding-bottom:clamp(24px,3vw,42px)}
+.home .optional-news:not([open]),.home .optional-map:not([open]) {display:none}
+.home .optional-architecture {padding-top:12px}
+.replay-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.replay-tile {display:grid;grid-template-rows:clamp(212px,18vw,250px) 1fr;width:100%;min-width:0;border:1px solid #415168;border-radius:18px;overflow:hidden;background:#172436;color:#fff;padding:0;text-align:left;white-space:normal;font-weight:450;line-height:1.4}
+.replay-tile:hover,.replay-tile[aria-expanded=true] {border-color:#91bfff;background:#1d304a}
+.replay-tile:focus-visible {outline:3px solid #aaccff;outline-offset:4px}
+.mini-chat,.mini-map {min-width:0;display:flex;overflow:hidden;position:relative}
+.mini-chat {flex-direction:column;justify-content:center;gap:10px;padding:12px 6%;background:#30323a;--muted:#c1c7d4;--success:#81e4c7}
+.mini-chat .channel-name {font-size:13px;font-weight:650;color:#dce1ee}
+.mini-chat .chat-message {gap:11px}
+.mini-chat .chat-embed {line-height:1.4}
+.mini-map {background:#a9cddd}
+.mini-map svg {width:100%;height:100%;display:block}
+.tile-copy {display:grid;align-items:center;grid-template-columns:1fr auto;gap:4px 12px;padding:18px 22px}
+.tile-copy small {grid-column:1/-1;color:#b6c9e4}
+.tile-copy b {font-size:clamp(17px,1.55vw,22px);letter-spacing:-.03em}
+.tile-action {font-size:14px;font-weight:580;color:#b2cfff}
+.tile-action::after {content:" ↓"}
+.replay-tile[aria-expanded=true] .tile-action::after {content:" −"}
+@media(min-width:761px) and (max-width:965px){
+ .tile-copy {padding:13px}
+ .mini-chat {padding:10px}
+ .mini-chat .chat-icon {display:none}
+}
+@media(max-width:760px){
+ .replay-pair {grid-template-columns:1fr;gap:16px}
+ .replay-tile {grid-template-rows:auto auto;border-radius:14px}
+ .mini-chat {padding:14px}
+ .mini-map {aspect-ratio:720/340}
+ .tile-copy {padding:13px 15px}
+ .tile-action {font-size:12px}
+ .mini-chat .channel-name {display:none}
+}
+@media(max-width:380px){
+ .tile-copy {padding:12px;gap:4px}
+ .tile-copy b {font-size:15px}
+ .mini-chat .chat-icon {display:none}
+}

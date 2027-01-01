@@ -1,7 +1,7 @@
 import { dashboards, dashboardURL } from "./lab/links.js";
 
 // These findings describe the published Tableau fixtures, independent of the lab controls.
-const findings = {
+export const findings = {
   pipeline: [
     "Data quality",
     "Ten records were wrong despite matching totals.",

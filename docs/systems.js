@@ -404,6 +404,20 @@ function initNews(root) {
   });
 }
 
+function positionTracks(marks, positions, t) {
+  positions.forEach((pos, i) => {
+      const { group, trace, casing, history, symbol } = marks[i];
+      group.setAttribute("transform", `translate(${pos.x} ${pos.y})`);
+      symbol.setAttribute("transform", "rotate(" + pos.heading + ")");
+      const points = history
+        .slice(0, Math.floor(t))
+        .concat(pos.x + "," + pos.y)
+        .join(" ");
+      trace.setAttribute("points", points);
+      casing.setAttribute("points", points);
+    });
+}
+
 function initAviation(root) {
   const $ = (id) => root.querySelector("#a-" + id);
   let selected = 0,
@@ -476,6 +490,7 @@ function initAviation(root) {
     plot(shown);
   }
   document.fonts.ready.then(relabel);
+  root.closest("details")?.addEventListener("toggle", relabel);
   window.addEventListener("resize", relabel);
   function plot(t) {
     shown = t;
@@ -504,17 +519,7 @@ function initAviation(root) {
       const opacity = covered ? "0" : "1";
       if (label.style.opacity !== opacity) label.style.opacity = opacity;
     }
-    positions.forEach((pos, i) => {
-      const { group, trace, casing, history, symbol } = marks[i];
-      group.setAttribute("transform", `translate(${pos.x} ${pos.y})`);
-      symbol.setAttribute("transform", "rotate(" + pos.heading + ")");
-      const points = history
-        .slice(0, Math.floor(t))
-        .concat(pos.x + "," + pos.y)
-        .join(" ");
-      trace.setAttribute("points", points);
-      casing.setAttribute("points", points);
-    });
+    positionTracks(marks, positions, t);
   }
   function render(n) {
     $("tick").textContent = pad(n) + " / 12";
@@ -576,4 +581,100 @@ export function initSystems() {
   initAviation(document.querySelector("#aviation-demo"));
   initMarket(document.querySelector("#market-demo"));
   initNews(document.querySelector("#news-demo"));
+  initReplayTiles();
+}
+
+// A short, silent preview uses the initial replay frames. It never operates a player.
+function initReplayTiles() {
+  const buttons = [...document.querySelectorAll(".replay-tile")];
+  const panels = buttons.map((b) => document.getElementById(b.getAttribute("aria-controls")));
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  buttons.forEach((button, i) => {
+    const panel = panels[i];
+    const summary = panel.querySelector("summary");
+    function sync() {
+      button.setAttribute("aria-expanded", String(panel.open));
+      button.querySelector(".tile-action").textContent = panel.open ? "Close replay" : "Open replay";
+    }
+    panel.addEventListener("toggle", sync);
+    summary.addEventListener("click", () => button.focus({ preventScroll: true }));
+    button.addEventListener("click", () => {
+      const opening = !panel.open;
+      panels.forEach((p) => (p.open = false));
+      panel.open = opening;
+      sync();
+      if (opening) {
+        summary.focus({ preventScroll: true });
+        panel.scrollIntoView({ block: "nearest" });
+      }
+    });
+  });
+
+  const message = document.createElement("span");
+  message.className = "chat-message";
+  const first = document.querySelector("#n-chat .chat-message");
+  message.append(...Array.from(first.children, (el) => el.cloneNode(true)));
+  document.querySelector(".mini-chat").append(message);
+
+  const map = document.querySelector("#a-map").cloneNode(true);
+  const planes = map.querySelector("#a-planes");
+  const paths = map.querySelector("#a-traces").children;
+  const marks = flightTracks.map((track, i) => {
+    const group = planes.children[i];
+    group.querySelector("circle").removeAttribute("filter");
+    return {
+      group,
+      symbol: group.querySelector("path"),
+      casing: paths[3 * i],
+      trace: paths[3 * i + 1],
+      history: Array.from({ length: 6 }, (_, n) => {
+        const point = flightPosition(track, n + 1);
+        return point.x + "," + point.y;
+      }),
+    };
+  });
+  // Keep the full map's SVG identifiers and layer controls unique.
+  map.removeAttribute("id");
+  map.setAttribute("preserveAspectRatio", "xMidYMid slice");
+  map.querySelector("defs").remove();
+  map.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+  map.querySelectorAll("text").forEach((el) => el.remove());
+  document.querySelector(".mini-map").append(map);
+
+  if (!("IntersectionObserver" in window) || motion.matches) return;
+  let frame, animation;
+  function stop() {
+    cancelAnimationFrame(frame);
+    animation?.finish();
+  }
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const tile = entry.target;
+      if (entry.intersectionRatio < 0.35 || document.hidden || motion.matches) {
+        if (tile === buttons[1]) cancelAnimationFrame(frame);
+        else animation?.finish();
+        continue;
+      }
+      if (tile.dataset.viewed) continue;
+      tile.dataset.viewed = "true";
+      if (tile === buttons[0]) {
+        animation = message.animate(
+          [{ transform: "translateY(14px)", opacity: 0.55 }, { transform: "none", opacity: 1 }],
+          { duration: 700, easing: "ease-out" },
+        );
+      } else {
+        const start = performance.now();
+        function move(now) {
+          const progress = Math.max(0, Math.min(1, (now - start) / 3100));
+          const t = 5 + 1.6 * (1 - (1 - progress) ** 2);
+          positionTracks(marks, flightTracks.map((track) => flightPosition(track, t)), t);
+          if (progress < 1) frame = requestAnimationFrame(move);
+        }
+        frame = requestAnimationFrame(move);
+      }
+    }
+  }, { threshold: 0.35 });
+  buttons.forEach((button) => observer.observe(button));
+  document.addEventListener("visibilitychange", stop);
+  motion.addEventListener("change", stop);
 }

@@ -2992,3 +2992,28 @@ footer .wrap {
   #cases .case-body {display:grid;grid-template-rows:auto 1fr auto auto auto auto}
   #cases .case-body .case-demo {min-height:66px}
 }
+
+/* Featured Tableau views lead into cases and the lineage walkthrough. */
+.home #archive::before {background:linear-gradient(#f5f8fc,#fff 48%)}
+.home #lab::before {background:linear-gradient(white,#f5f8fc)}
+.home #archive {padding-block:clamp(26px,3.6vw,56px) 8px}
+.home #archive .intro {margin-bottom:26px}
+.home #archive .intro p {max-width:740px}
+.home #tableau-overview {margin:0 0 26px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.home #tableau-overview .tableau-overview-card {display:flex;flex-direction:column}
+.home #tableau-overview .tableau-overview-card>span {padding:18px;gap:8px}
+.home #tableau-overview small {color:#174eac;text-transform:uppercase;font-size:11px}
+.home #tableau-overview b {font-size:clamp(16px,1.32vw,21px);letter-spacing:-.025em;line-height:1.3}
+.home #all-dashboards>summary {font-weight:650}
+.home #originals {margin-top:12px}
+.home #batch {background:linear-gradient(#f5f8fc,#e5eef9 47%,#dbe8f7)}
+.home #batch .insight {padding-bottom:26px}
+@media(max-width:760px){
+ .home #tableau-overview {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .home #tableau-overview .tableau-overview-card:first-child {grid-column:1/-1}
+ .home #tableau-overview .tableau-overview-card>span {padding:12px;gap:5px}
+ .home #tableau-overview .tableau-overview-card:not(:first-child) small {font-size:10px;line-height:1.4}
+ .home #tableau-overview .tableau-overview-card:not(:first-child) b {font-size:14px;grid-column:1/-1}
+ .home #tableau-overview .tableau-overview-card:not(:first-child)>span>span {display:none}
+ .home #archive .intro p {font-size:15px}
+}

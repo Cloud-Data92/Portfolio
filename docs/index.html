@@ -36,8 +36,8 @@
               I use SQL, BigQuery and Tableau to trace data quality issues across systems and help teams decide where a marketplace needs more capacity.
             </p>
             <div class="links">
-              <a href="#batch" class="btn">Trace an event <span>↓</span></a>
-              <a href="#archive" class="btn light">View Tableau <span>→</span></a>
+              <a href="#archive" class="btn">Explore my work <span>↓</span></a>
+              <a href="#lab" class="btn light">Scenario Lab <span>→</span></a>
             </div>
           </div>
           <div class="network-art" aria-hidden="true">
@@ -69,28 +69,31 @@
             <p>I automated routing reports from Oracle and SQL Server.</p></li>
         </ol>
       </section>
-      <section id="batch" aria-label="Batch comparison">
-        <div class="wrap insight">
-          <div id="batch-question"></div>
-          <div class="batch-evidence">
-            <div id="lineage-teaser" aria-label="Interactive synthetic event lineage" role="group">
-              <div class="teaser-title"><strong>Event lineage</strong><span>Synthetic data</span></div>
-              <div id="feed-flow" role="img" aria-label="Loading the batch comparison">Loading event data…</div>
-              <div class="teaser-inspect" hidden>
-                <div class="pick-change">
-                  <b>Changed IDs</b>
-                  <div>
-                    <button aria-label="Previous changed ID">←</button> <span id="trace-count"></span
-                    ><button aria-label="Next changed ID">→</button>
-                  </div>
-                </div>
-                <div class="trace-values" aria-live="polite" aria-atomic="true"></div>
-              </div>
-            </div>
-            <div class="trace-connector" aria-hidden="true"></div>
-            <div id="batch-result"></div>
-          </div>
+      <section class="wrap" id="archive">
+        <div class="intro">
+          <h2>Tableau dashboards</h2>
+          <p>Five dashboards across four workbooks, all with synthetic data. Select a preview to explore the dashboard on Tableau Public.</p>
         </div>
+        <div id="tableau-overview" class="tableau-overview" aria-label="Featured Tableau dashboards"></div>
+        <details class="fold" id="all-dashboards">
+          <summary>Explore all five dashboards and findings</summary>
+          <div id="originals"></div>
+        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
+        </details>
+        <details class="archive-notes fold" id="archive-notes">
+          <summary>Delivery status and trade log · Synthetic examples</summary>
+          <h3 id="delivery-status">Delivery status</h3>
+          <p>
+            Processing updates as they arrived left 3,417 deliveries open.
+            Sorting by when events happened brought that down to 606.
+            <a href="lab/?case=webhook">Try the webhook simulation →</a>
+          </p>
+          <h3 id="trade-log">Trade log</h3>
+          <p>
+            Removing 49 repeated settlements reduced the synthetic log to 1,423
+            distinct positions.
+          </p>
+        </details>
       </section>
       <section id="lab" class="wrap">
         <div class="sectionhead">
@@ -117,33 +120,28 @@
         </details>
         <p class="code-link"><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/models/scenarios/">View the synthetic models on GitHub ↗</a></p>
       </section>
-      <section class="wrap" id="archive">
-        <div class="intro">
-          <h2>Tableau dashboards</h2>
-          <p>
-            Five dashboards in four workbooks, each with synthetic data. Select a chart to open it on Tableau Public.
-          </p>
+      <section id="batch" aria-label="Batch comparison">
+        <div class="wrap insight">
+          <div id="batch-question"></div>
+          <div class="batch-evidence">
+            <div id="lineage-teaser" aria-label="Interactive synthetic event lineage" role="group">
+              <div class="teaser-title"><strong>Event lineage</strong><span>Synthetic data</span></div>
+              <div id="feed-flow" role="img" aria-label="Loading the batch comparison">Loading event data…</div>
+              <div class="teaser-inspect" hidden>
+                <div class="pick-change">
+                  <b>Changed IDs</b>
+                  <div>
+                    <button aria-label="Previous changed ID">←</button> <span id="trace-count"></span
+                    ><button aria-label="Next changed ID">→</button>
+                  </div>
+                </div>
+                <div class="trace-values" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </div>
+            <div class="trace-connector" aria-hidden="true"></div>
+            <div id="batch-result"></div>
+          </div>
         </div>
-        <div id="originals"></div>
-        <details class="fold" id="all-dashboards">
-          <summary>Compare all five dashboards</summary>
-        <div id="tableau-overview" class="tableau-overview" aria-label="All five Tableau dashboard previews"></div>
-        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
-        </details>
-        <details class="archive-notes fold" id="archive-notes">
-          <summary>Delivery status and trade log · Synthetic examples</summary>
-          <h3 id="delivery-status">Delivery status</h3>
-          <p>
-            Processing updates as they arrived left 3,417 deliveries open.
-            Sorting by when events happened brought that down to 606.
-            <a href="lab/?case=webhook">Try the webhook simulation →</a>
-          </p>
-          <h3 id="trade-log">Trade log</h3>
-          <p>
-            Removing 49 repeated settlements reduced the synthetic log to 1,423
-            distinct positions.
-          </p>
-        </details>
       </section>
       <section
         class="wrap projects"
@@ -174,7 +172,7 @@
               <div>
                 <div class="eyebrow">Independent engineering</div>
                 <h2 id="projects-title">Market data event service</h2>
-                <p>Can an API respond while records wait to be saved? This replay lets you step through 36 synthetic events. Resume the writer to see how it clears the backlog.</p>
+                <p>Can an API respond while records wait to be saved? Step through 36 synthetic market samples. Resume the writer to see how it clears the backlog.</p>
               </div>
             </div>
             <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
@@ -230,7 +228,7 @@
                       role="img"
                       aria-label="Synthetic API latency by receipt"
                     ></svg>
-                    <div class="pair"><span>Stored index · synthetic units</span><b id="m-index"></b></div>
+                    <div class="pair"><span>Stored market series · synthetic units</span><b id="m-index"></b></div>
                     <svg id="m-trend" viewBox="0 0 620 60" aria-hidden="true"></svg>
                   </div>
                   <div class="trace-inspector">
@@ -244,7 +242,7 @@
                   ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
                   ><button data-tick="21">Late event</button>
                 </div>
-                <p class="sys-foot">The queue holds events waiting to be saved in the background. At least 95% of API responses took the displayed p95 time or less.</p>
+                <p class="sys-foot">Validated samples wait in a queue while a background process saves them to SQLite. At least 95% of API responses took the displayed p95 time or less.</p>
               </div>
               <details class="notes">
                 <summary>How I recovered access to the service</summary>
@@ -262,8 +260,18 @@
                 </p>
               </details>
             </article>
-            <details class="fold optional-news">
-              <summary>Public news monitor · Simulated Discord alerts</summary>
+            <div class="replay-pair">
+              <button type="button" aria-expanded="false" aria-controls="news-panel" class="replay-tile">
+                <span class="mini-chat" aria-hidden="true"><span class="channel-name"># &nbsp; alert-feed</span></span>
+                <span class="tile-copy"><small>Simulated Discord · Fictional news</small><b>Public news monitor</b><span class="tile-action">Open replay</span></span>
+              </button>
+              <button type="button" aria-expanded="false" aria-controls="flight-panel" class="replay-tile">
+                <span class="mini-map" aria-hidden="true"></span>
+                <span class="tile-copy"><small>Synthetic tracks · New England</small><b>Civilian flight map</b><span class="tile-action">Open replay</span></span>
+              </button>
+            </div>
+            <details class="fold optional-news" id="news-panel">
+              <summary>Close news replay</summary>
             <article class="system-card news-card" aria-labelledby="news-title" id="news">
               <div class="sys-intro">
                 <div>
@@ -349,8 +357,8 @@
             </article>
             </details>
           </div>
-          <details class="fold optional-map">
-            <summary>Civilian flight map · Fictional tracks</summary>
+          <details class="fold optional-map" id="flight-panel">
+            <summary>Close flight replay</summary>
           <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
             <div class="sys-intro">
               <div>
