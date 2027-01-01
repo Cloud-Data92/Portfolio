@@ -3,10 +3,10 @@ import { icon } from "./icons.js";
 
 // These findings describe the published Tableau fixtures, independent of the lab controls.
 export const findings = {
-  pipeline: [
+  status: [
     "Data quality",
-    "Delivery pipeline health",
-    "Daily checks on orders, slots, webhooks and carrier invoices. The Dec 12 orders matched on count and dollars, but 10 records were wrong.",
+    "Delivery status check",
+    "Three feeds disagree about the same orders. In the worst week, the last update says 75.5% were completed. The real rate is 91.1%.",
   ],
   contribution: [
     "Unit economics",
@@ -29,7 +29,7 @@ export const findings = {
     "Late rate across Chicago’s 77 communities, by carrier. The Near West Side is highest at 19.7%.",
   ],
 };
-const order = ["pipeline", "commerce", "contribution", "delivery", "map"];
+const order = ["status", "commerce", "contribution", "delivery", "map"];
 const HOLD = 6000; // time on each dashboard while the showcase plays
 // One showcase: the delivery slot demo first, then the Tableau dashboards. It
 // plays by itself on screen and stops as soon as a visitor takes over.

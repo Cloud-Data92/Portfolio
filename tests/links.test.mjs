@@ -18,6 +18,6 @@ test("The flagship and GitHub introduction are distinct and every Tableau destin
     assert(readme.includes(url.href));
     assert(existsSync("docs/assets/" + image + ".png"));
   }
-  assert(dashboardLinks("pipeline").includes("/Pipelinehealth/Pipelinehealth"));
-  assert.equal(dashboardLinks("webhook"), "");
+  assert(dashboardLinks("webhook").includes("/Deliverystatuscheck/Deliverystatus"));
+  assert.equal(dashboardLinks("pipeline"), "");
 });

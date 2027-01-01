@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [commerce-margin, contribution-margin, pipeline-health, trade-log, delivery-status, contribution-margin/dbt]
+        project: [commerce-margin, contribution-margin, delivery-status-check, trade-log, delivery-status, contribution-margin/dbt]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

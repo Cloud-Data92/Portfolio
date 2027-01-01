@@ -3,10 +3,10 @@ import { icon } from "../icons.js";
 export const portfolio = "https://cloud-data92.github.io/Portfolio/";
 const author = "https://public.tableau.com/app/profile/matthew.cicco/viz/";
 export const dashboards = {
-  pipeline: [
-    "Pipeline health",
-    "Pipelinehealth/Pipelinehealth",
-    "pipeline-health",
+  status: [
+    "Delivery status check",
+    "Deliverystatuscheck/Deliverystatus",
+    "delivery-status-check",
   ],
   contribution: [
     "Contribution margin",
@@ -31,7 +31,7 @@ export const dashboards = {
 };
 export const dashboardURL = (id) => author + dashboards[id][1];
 export const related = {
-  pipeline: ["pipeline"],
+  webhook: ["status"],
   commerce: ["contribution", "commerce"],
   capacity: ["delivery", "map"],
 };
