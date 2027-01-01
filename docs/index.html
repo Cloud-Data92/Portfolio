@@ -90,19 +90,22 @@
         <article class="study" id="billing">
           <div>
             <p class="kind">From my work</p>
-            <h2>About $500K recovered</h2>
+            <h2>Contract rate audits</h2>
             <p>
-              I matched carrier invoices to delivery records and found six
-              months of incorrect charges. The company recovered the money in a
-              one-time adjustment.
+              I compared actual charges against contract rates and used Python to
+              flag exceptions for review.
             </p>
-            <a href="lab/?case=billing">Try it with sample data →</a>
+            <p>
+              Separately, I found a six-month billing error that led to about
+              $500K in one-time recovery.
+            </p>
+            <a href="lab/?case=billing">Open the full audit →</a>
           </div>
           <div
-            class="demo"
+            class="demo audit"
             id="bill-demo"
             role="group"
-            aria-label="Synthetic invoice comparison"
+            aria-label="Interactive invoice audit with sample data"
           ></div>
         </article>
         <article class="study" id="capacity">
@@ -110,8 +113,10 @@
             <p class="kind">From my work</p>
             <h2>A nationwide capacity rollout</h2>
             <p>
-              I designed slot-based delivery capacity from past demand and market
-              coverage, then rolled it out nationwide.
+              I designed slot-based delivery capacity and rolled it out
+              nationwide. I built reporting to show where delivery slots were
+              nearly sold out, oversold or undersold, helping the team adjust
+              capacity in the system.
             </p>
             <a href="lab/?case=capacity">Plan a week of deliveries →</a>
           </div>
@@ -119,28 +124,29 @@
             class="demo"
             id="slot-demo"
             role="group"
-            aria-label="Weekly capacity simulation"
+            aria-label="Interactive slot report with sample data"
           ></div>
         </article>
-        <article class="study" id="batch">
+        <article class="study" id="risk">
           <div>
-            <p class="kind">How I check data</p>
-            <h2>216 rows.<br />12 missing IDs.</h2>
+            <p class="kind">From my work</p>
+            <h2>Risk and exception auditing</h2>
             <p>
-              Matching totals can hide wrong records. In this sample, the counts
-              and dollars agree, but 12 IDs don’t.
+              I built a BigQuery score to flag potential fraud for review. I chose
+              the signals, challenged false positives and fixed how IDs were
+              matched.
             </p>
-            <a href="lab/?case=pipeline">Inspect the batch →</a>
+            <a href="lab/?case=risk">Adjust the scoring →</a>
           </div>
           <div
-            class="demo"
-            id="id-demo"
+            class="demo records"
+            id="risk-demo"
             role="group"
-            aria-label="Source and target ID comparison"
+            aria-label="Interactive record audit with sample data"
           ></div>
         </article>
         <div class="other-work">
-          <b>More scenarios</b><a href="lab/?case=risk">Risk signals</a
+          <b>More scenarios</b><a id="batch" href="lab/?case=pipeline">Batch checks</a
           ><a href="lab/?case=webhook">Webhooks</a
           ><a href="lab/?case=commerce">Margin</a
           ><a href="lab/?case=warehouse">Warehouse recovery</a
@@ -150,7 +156,10 @@
       <section class="wrap" id="archive">
         <div class="intro">
           <h2>Tableau dashboards</h2>
-          <p>Five dashboards across four workbooks with synthetic data.</p>
+          <p>
+            Five published dashboards with synthetic data. For billing, try the
+            <a href="#billing">interactive invoice audit</a>.
+          </p>
         </div>
         <div
           id="tableau-overview"
@@ -192,15 +201,14 @@
               <h2 id="projects-title">Things I've built</h2>
               <p>
                 I decide what these should do, test them and work out what to
-                fix. AI helps me write the code.
+                fix.
               </p>
 
               <section class="pbx" id="polybot">
                 <h2>PolyBot</h2>
                 <p>
-                  My Python bot read market prices, made decisions and logged them
-                  in SQLite. It ran on an AWS EC2 server in early 2026 and is now
-                  offline.
+                  I set the rules for this Python bot, tested it and ran it on an
+                  AWS EC2 server in early 2026. It’s now offline.
                 </p>
                 <div class="app" id="market-demo">
                   <div class="top">
@@ -307,16 +315,16 @@
                   </div>
                 </div>
                 <p class="note" id="pb-caption">
-                  Prices and traders are fictional. The historical chart comes
-                  from a reconstruction of 1,731 paper bets. The bot scored its
-                  own results without independent verification. No real money.
+                  Prices and traders are fictional. The historical chart rebuilds
+                  1,731 paper bets, which used no real money. The bot scored them
+                  itself, without independent verification.
                 </p>
               </section>
             </div>
             <div class="project-pair">
               <article class="tile" id="aircraft" aria-labelledby="flight-title">
                 <h3 id="flight-title">Flight map</h3>
-                <p>I built a map that follows aircraft between position reports.</p>
+                <p>It follows each aircraft between position reports.</p>
                 <div class="flights" id="aviation-demo">
                   <div class="tile-bar">
                     <div data-f="list" role="group" aria-label="Choose a flight"></div>

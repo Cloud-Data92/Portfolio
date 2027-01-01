@@ -1,18 +1,5 @@
 import { polygons, pos } from "./lab/plots.js";
-import { money, sum } from "./lab/core.js";
-
-// Join by transport trace, never by the key whose integrity is under test.
-export function compareBatch(rows) {
-  const source = rows.filter((row) => row.expected);
-  const target = rows.filter((row) => row.present);
-  const byTrace = new Map(target.map((row) => [row.trace, row]));
-  const pairs = source.map((row) => ({
-    source: row,
-    target: byTrace.get(row.trace),
-  }));
-  const changes = pairs.filter((p) => p.source.id !== p.target?.id);
-  return { source, target, pairs, changes };
-}
+import { any, money, sum, vendors } from "./lab/core.js";
 
 // One finite run per demo. A hidden tab or an offscreen demo keeps its place.
 function sequence(root, last, ms, draw) {
@@ -58,153 +45,323 @@ function sequence(root, last, ms, draw) {
   return seek;
 }
 const bar = (label) =>
-  `<div class="demo-bar"><b>${label}</b><button class="play">Play</button></div>`;
+  `<div class="demo-bar"><span><b>${label}</b><small>Interactive demo · sample data</small></span><button type="button" class="play">Play</button></div>`;
+const signed = (cents) => (cents > 0 ? "+" : "") + money(cents);
 
-export function billingExamples(rows) {
-  const remaining = rows.slice();
-  return [
-    "Within tolerance",
-    "Duplicate",
-    "Within tolerance",
-    "Rate variance",
-    "Missing",
-    "Within tolerance",
-  ].map((reason) => {
-    const i = remaining.findIndex(
-      (r) => r.reason === reason && (r.issue || r.variance === 0),
-    );
-    if (i < 0) throw Error("Missing invoice example");
-    return remaining.splice(i, 1)[0];
+// Invoice audit. Every exception is a delivery whose charge and contract rate disagree.
+export const exceptionTypes = [
+  ["Duplicate", "Duplicate charge", "Duplicate"],
+  ["Rate variance", "Rate mismatch", "Rate"],
+  ["Missing", "Missing invoice", "Missing"],
+];
+export function auditInvoices(rows, { carrier = any, type = any } = {}) {
+  const inCarrier = rows.filter((r) => carrier === any || r.vendor === carrier);
+  const exceptions = inCarrier.filter((r) => r.issue);
+  const groups = exceptionTypes.map(([reason, label]) => {
+    const list = exceptions.filter((r) => r.reason === reason);
+    return { reason, label, count: list.length, variance: sum(list, "variance") };
   });
+  const list = exceptions.filter((r) => type === any || r.reason === type);
+  return {
+    groups,
+    list,
+    charged: sum(list, "billed"),
+    contract: sum(list, "expected"),
+    variance: sum(list, "variance"),
+  };
 }
-function bills(root, rows) {
-  const sample = billingExamples(rows);
+function invoices(root, rows) {
+  let carrier = any,
+    type = any;
+  const order = [...exceptionTypes.map(([reason]) => reason), any];
+  const most = Math.max(...auditInvoices(rows).groups.map((g) => Math.abs(g.variance)));
   root.innerHTML =
-    bar("Synthetic invoices") +
-    `
- <div class="bill-head"><div>Invoice</div><div>Check</div><div>Delivery rate</div></div>
- <ol class="bill-list">${sample
-   .map(
-     (r) => `<li class="${r.issue ? "exception" : "ok"}">
- <div><small>${r.lines ? (r.lines === 2 ? "2 charges" : "1 charge") : "No invoice"}</small><b>${r.lines ? money(r.billed) : "—"}</b></div>
- <div class="match-line"><span>${r.issue ? r.reason : "Matched"}</span></div>
- <div><small>${r.id}</small><b>${money(r.expected)}</b></div></li>`,
-   )
-   .join("")}</ol>
- <div class="bill-total"><span>Absolute differences</span><strong></strong></div>`;
-  const items = root.querySelectorAll("li");
-  sequence(root, sample.length, 950, (i) => {
-    items.forEach((li, j) => li.classList.toggle("checked", j < i));
-    root.querySelector("strong").textContent = money(
-      sum(sample.slice(0, i), (x) => Math.abs(x.variance)),
-    );
+    bar("Invoice audit") +
+    `<div class="totals"><div><small>Charged</small><b></b></div><div><small>Contract rate</small><b></b></div><div class="net"><small>Difference</small><b></b></div></div>
+<div class="filter-line"><b class="count" aria-live="polite"></b><label>Carrier <select>${[any, ...vendors].map((v) => `<option>${v}</option>`).join("")}</select></label></div>
+<div class="types" role="group" aria-label="Filter by exception">${exceptionTypes
+      .map(
+        ([, label]) =>
+          `<button type="button"><span>${label}</span><i aria-hidden="true"><u></u></i><b></b><em></em></button>`,
+      )
+      .join("")}</div>
+<table><thead><tr><th scope="col">Delivery</th><th scope="col">Charged</th><th scope="col">Contract</th><th scope="col">Difference</th></tr></thead><tbody></tbody></table>`;
+  const totals = root.querySelectorAll(".totals b"),
+    buttons = [...root.querySelectorAll(".types button")];
+  function draw() {
+    const view = auditInvoices(rows, { carrier, type });
+    totals[0].textContent = money(view.charged);
+    totals[1].textContent = money(view.contract);
+    totals[2].textContent = signed(view.variance);
+    root.querySelector(".count").textContent =
+      `${view.list.length.toLocaleString("en-US")} to review`;
+    view.groups.forEach((group, i) => {
+      const button = buttons[i];
+      button.setAttribute("aria-pressed", type === group.reason);
+      button.classList.toggle("faded", type !== any && type !== group.reason);
+      button.querySelector("u").style.width =
+        (100 * Math.abs(group.variance)) / most + "%";
+      button.querySelector("u").className = group.variance < 0 ? "low" : "";
+      button.querySelector("b").textContent = group.count;
+      button.querySelector("em").textContent = signed(group.variance);
+    });
+    root.querySelector("tbody").innerHTML = view.list
+      .slice(0, 4)
+      .map(
+        (r) =>
+          `<tr><th scope="row">${r.id}<small>${exceptionTypes.find(([reason]) => reason === r.reason)[2]}</small></th><td>${r.lines ? money(r.billed) : "None"}</td><td>${money(r.expected)}</td><td class="${r.variance < 0 ? "low" : "high"}">${signed(r.variance)}</td></tr>`,
+      )
+      .join("");
+  }
+  const last = order.length - 1;
+  const seek = sequence(root, last, 2100, (i) => {
+    type = order[i];
+    draw();
   });
+  buttons.forEach((button, i) => {
+    button.onclick = () => seek(type === order[i] ? last : i);
+  });
+  root.querySelector("select").onchange = (e) => {
+    carrier = e.target.value;
+    seek(order.indexOf(type));
+  };
 }
 
-export function weekPlan(data, model, settings, uplift) {
-  // Show the shortage against all demand. Do not pool AM and PM capacity.
-  return [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday",
-    "Saturday",
-    "Sunday",
-  ].map((weekday) => {
-    const r = model.run(data, { ...settings, weekday, uplift, target: 100 });
-    return { weekday, chart: r.chart, gap: sum(r.rows, "gap") };
+// Slot reporting. AM and PM stay separate because a spare morning slot cannot
+// cover an oversold evening.
+export const slotStatus = {
+  over: "Oversold",
+  near: "Nearly sold out",
+  under: "Undersold",
+  ok: "On track",
+};
+const week = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+export function slotWeek(data, model, settings, uplift) {
+  return week.map((weekday) => {
+    const { rows } = model.run(data, { ...settings, weekday, uplift, target: 100 });
+    const markets = Object.values(Object.groupBy(rows, (r) => r.z)).map((windows) => {
+      const booked = sum(windows, "forecast"),
+        available = sum(windows, "available"),
+        over = sum(windows, (r) => Math.max(0, r.forecast - r.available));
+      const share = booked / available;
+      return {
+        name: windows[0].market,
+        z: windows[0].z,
+        booked,
+        available,
+        over,
+        status: over ? "over" : share >= 0.9 ? "near" : share <= 0.8 ? "under" : "ok",
+        windows: windows.map((r) => ({
+          slot: r.slot,
+          booked: r.forecast,
+          available: r.available,
+        })),
+      };
+    });
+    return { weekday, markets };
   });
 }
 function slots(root, data, model, settings) {
-  let week = weekPlan(data, model, settings, settings.uplift);
+  const start = -12;
+  let plan = slotWeek(data, model, settings, start),
+    day = 0,
+    chosen = null,
+    filter = null;
   root.innerHTML =
-    bar("Synthetic markets") +
-    `
- <div class="slot-status"><b></b><strong></strong></div>
- <svg class="slot-map" viewBox="10 4 362 184" role="img" aria-label="Shortage by market">
- ${polygons.map((p, i) => `<g><title></title><polygon points="${p}"/><text x="${pos[i][0]}" y="${pos[i][1] - 4}"></text><text x="${pos[i][0]}" y="${pos[i][1] + 11}"></text></g>`).join("")}</svg>
- <div class="weekdays" role="group" aria-label="Select day">${week.map((d) => `<button title="${d.weekday}">${d.weekday.slice(0, 3)}</button>`).join("")}</div>
- <label class="demand">Demand <input type="range" min="-20" max="70" value="${settings.uplift}" aria-label="Demand change in percent"><output></output></label>`;
+    bar("Delivery slots") +
+    `<div class="chips" role="group" aria-label="Filter markets by status">${["over", "near", "under"].map((k) => `<button type="button" data-status="${k}"><i aria-hidden="true"></i>${slotStatus[k]} <b></b></button>`).join("")}</div>
+ <svg class="slot-map" viewBox="10 4 362 184" role="group" aria-label="Markets">
+ ${polygons.map((p, i) => `<g role="button" tabindex="0"><polygon points="${p}"/><text x="${pos[i][0]}" y="${pos[i][1] - 4}"></text><text x="${pos[i][0]}" y="${pos[i][1] + 11}"></text></g>`).join("")}</svg>
+ <div class="slot-detail"><div><b></b><span></span></div>${["AM", "PM"].map((w) => `<div class="window"><small>${w}</small><i aria-hidden="true"><u></u></i><span></span></div>`).join("")}</div>
+ <div class="weekdays" role="group" aria-label="Select day">${week.map((d) => `<button type="button" aria-label="${d}">${d.slice(0, 3)}</button>`).join("")}</div>
+ <label class="demand">Demand <input type="range" min="-20" max="40" value="${start}" aria-label="Demand change in percent"><output></output></label>`;
   const days = root.querySelectorAll(".weekdays button"),
-    groups = root.querySelectorAll("g");
-  const slider = root.querySelector("input");
-  let day;
-  const seek = sequence(root, 6, 1650, (index) => {
-    day = index;
-    const { weekday, chart, gap } = week[index];
+    groups = [...root.querySelectorAll("g")],
+    chips = [...root.querySelectorAll(".chips button")],
+    slider = root.querySelector("input");
+  function draw() {
+    const { weekday, markets } = plan[day];
     days.forEach((d, i) => d.setAttribute("aria-pressed", i === day));
-    root.querySelector(".slot-status b").textContent = weekday;
-    root.querySelector("strong").textContent = gap
-      ? gap + " slots short"
-      : "Demand covered";
     const label = (slider.value > 0 ? "+" : "") + slider.value + "%";
     root.querySelector("output").textContent = label;
     slider.setAttribute("aria-valuetext", label);
-    const description = [];
-    for (const [name, forecast, supply, short, i] of chart) {
-      const g = groups[i];
-      g.classList.toggle("short", short > 0);
-      const info =
-        name +
-        ": " +
-        forecast +
-        " orders, " +
-        supply +
-        " slots, " +
-        short +
-        " short across time slots";
-      description.push(info);
-      g.querySelector("title").textContent = info;
-      g.querySelector("polygon").style.fill = short
-        ? `hsl(28,97%,${Math.max(65, 92 - short * 2.8)}%)`
-        : "#a2e4d8";
-      g.children[2].textContent = name;
-      g.children[3].textContent = short ? short + " short" : "✓";
+    for (const chip of chips) {
+      const { status } = chip.dataset;
+      chip.querySelector("b").textContent = markets.filter(
+        (m) => m.status === status,
+      ).length;
+      chip.setAttribute("aria-pressed", filter === status);
     }
-    root
-      .querySelector("svg")
-      .setAttribute("aria-label", description.join(". "));
+    const shown = markets.filter((m) => !filter || m.status === filter);
+    const current =
+      shown.find((m) => m.z === chosen) ??
+      shown.toSorted((a, b) => b.booked / b.available - a.booked / a.available)[0] ??
+      markets[0];
+    for (const m of markets) {
+      const g = groups[m.z];
+      const note =
+        m.status === "over"
+          ? m.over + " over"
+          : m.status === "ok"
+            ? "On track"
+            : m.available > m.booked
+              ? m.available - m.booked + " left"
+              : "Full";
+      g.dataset.status = m.status;
+      g.classList.toggle("faded", !shown.includes(m));
+      g.setAttribute("aria-pressed", m === current);
+      g.setAttribute(
+        "aria-label",
+        `${m.name}, ${slotStatus[m.status]}: ${m.booked} booked, ${m.available} available`,
+      );
+      g.children[1].textContent = m.name;
+      g.children[2].textContent = note;
+    }
+    root.querySelector(".slot-detail b").textContent = current.name;
+    root.querySelector(".slot-detail div span").textContent =
+      `${weekday} · ${slotStatus[current.status]}`;
+    const top = Math.max(...current.windows.flatMap((w) => [w.booked, w.available]));
+    root.querySelectorAll(".window").forEach((el, i) => {
+      const w = current.windows[i];
+      el.querySelector("i").style.width = (100 * w.available) / top + "%";
+      el.querySelector("u").style.width = (100 * w.booked) / w.available + "%";
+      el.style.setProperty("--full", (100 * w.available) / Math.max(w.booked, w.available) + "%");
+      el.querySelector("span").textContent = `${w.booked} booked / ${w.available} slots`;
+    });
+  }
+  const seek = sequence(root, 6, 1650, (i) => {
+    day = i;
+    draw();
   });
   days.forEach((b, i) => (b.onclick = () => seek(i)));
+  chips.forEach((chip) => {
+    chip.onclick = () => {
+      filter = filter === chip.dataset.status ? null : chip.dataset.status;
+      chosen = null;
+      seek(day);
+    };
+  });
+  groups.forEach((g, i) => {
+    const pick = () => {
+      chosen = i;
+      if (filter && plan[day].markets.find((m) => m.z === i).status !== filter)
+        filter = null;
+      seek(day);
+    };
+    g.onclick = pick;
+    g.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pick();
+      }
+    };
+  });
   slider.oninput = () => {
-    week = weekPlan(data, model, settings, Number(slider.value));
+    plan = slotWeek(data, model, settings, Number(slider.value));
     seek(day);
   };
 }
-function ids(root, rows) {
-  const { source, target, pairs, changes } = compareBatch(rows);
-  root.innerHTML =
-    bar("Synthetic batch") +
-    `
- <div class="id-switch" role="group" aria-label="Comparison method"><button>Row counts</button><button>Match IDs</button></div>
- <div class="dot-pair">${[source, target]
-   .map(
-     (list, i) => `<div>
- <div class="dot-heading">${i ? "Target" : "Source"} <b>${list.length}</b></div>
- <svg viewBox="0 0 216 144" role="img" aria-label="${list.length} rows with ${changes.length} different IDs">
- ${pairs.map((p, k) => `<rect x="${(k % 18) * 12 + 1}" y="${Math.floor(k / 18) * 12 + 1}" width="9" height="9" rx="2" class="${p.source.id === p.target.id ? "same" : "diff"}"><title>${i ? p.target.id : p.source.id}</title></rect>`).join("")}</svg>
- <b>${money(sum(list, "cents"))}</b></div>`,
-   )
-   .join("")}</div><div class="verdict"></div>`;
-  const btns = root.querySelectorAll(".id-switch button");
-  const seek = sequence(root, 1, 2900, (step) => {
-    root.classList.toggle("compare", !!step);
-    btns.forEach((b, i) => b.setAttribute("aria-pressed", i === step));
-    root.querySelector(".verdict").textContent = step
-      ? `${changes.length} source IDs missing · ${changes.length} unexpected IDs`
-      : "Row counts and dollar totals match";
-  });
-  btns.forEach((b, i) => (b.onclick = () => seek(i)));
+
+// Record audit. Count signals, then remove ID mismatches that are only a
+// different format of the same ID. The weights in the lab are illustrative too.
+export const signalNames = ["Odd timing", "Repeat event", "ID mismatch", "Activity spike"];
+export function auditRecords(signals, needed) {
+  const review = [],
+    cleared = [];
+  for (const s of signals) {
+    const other = s.observed !== s.assigned;
+    const mismatch = other && s.observed.replace("ALT-", "") !== s.assigned;
+    const flags = [s.timing, s.repeat, +mismatch, s.burst];
+    const count = sum(flags, (x) => x);
+    const row = { id: s.id.replace("O-", "R-"), flags, count, sameId: other && !mismatch };
+    if (count >= needed) review.push(row);
+    else if (row.sameId && count + 1 >= needed) cleared.push(row);
+  }
+  return { review, cleared };
 }
+// Show different combinations first, so a short list is not five copies.
+export function variety(rows, size) {
+  const byPattern = Object.values(
+    Object.groupBy(rows, (r) => r.flags.join("") + r.sameId),
+  ).sort((a, b) => b[0].count - a[0].count);
+  const list = [];
+  for (let depth = 0; list.length < Math.min(size, rows.length); depth++)
+    for (const pattern of byPattern)
+      if (pattern[depth] && list.length < size) list.push(pattern[depth]);
+  return list.sort((a, b) => b.count - a.count);
+}
+function records(root, signals) {
+  let needed = 2,
+    tab = "review";
+  root.innerHTML =
+    bar("Record audit") +
+    `<div class="needed" role="group" aria-label="Signals needed to flag a record"><span>Signals needed</span>${[1, 2, 3].map((n) => `<button type="button">${n}</button>`).join("")}</div>
+<div class="tabs" role="group" aria-label="Review status"><button type="button" data-tab="review"><b></b><span>Needs review</span></button><button type="button" data-tab="cleared"><b></b><span>Cleared: same ID, different format</span></button></div>
+<table><thead><tr><th scope="col">Record</th>${signalNames.map((n) => `<th scope="col">${n}</th>`).join("")}</tr></thead><tbody></tbody></table>
+<p class="demo-note">A flag means “check this.” It isn’t proof of fraud.</p>`;
+  const levels = [...root.querySelectorAll(".needed button")],
+    tabs = [...root.querySelectorAll(".tabs button")];
+  function draw() {
+    const view = auditRecords(signals, needed);
+    levels.forEach((b, i) => b.setAttribute("aria-pressed", i + 1 === needed));
+    for (const b of tabs) {
+      b.setAttribute("aria-pressed", b.dataset.tab === tab);
+      b.querySelector("b").textContent = view[b.dataset.tab].length.toLocaleString("en-US");
+    }
+    root.querySelector("tbody").innerHTML = variety(view[tab], 5)
+      .map(
+        (r) =>
+          `<tr><th scope="row">${r.id}</th>${r.flags
+            .map((on, i) => {
+              const same = i === 2 && r.sameId;
+              return `<td><i class="${on ? "on" : same ? "same" : ""}" aria-hidden="true"></i><span class="sr">${on ? "Yes" : same ? "Same ID" : "No"}</span></td>`;
+            })
+            .join("")}</tr>`,
+      )
+      .join("");
+  }
+  const steps = [
+    [1, "review"],
+    [2, "review"],
+    [2, "cleared"],
+    [3, "review"],
+    [2, "review"],
+  ];
+  const seek = sequence(root, steps.length - 1, 2000, (i) => {
+    [needed, tab] = steps[i];
+    draw();
+  });
+  const choose = (change) => {
+    seek(steps.length - 1);
+    change();
+    draw();
+  };
+  levels.forEach((b, i) => (b.onclick = () => {
+    const keep = tab;
+    choose(() => ([needed, tab] = [i + 1, keep]));
+  }));
+  tabs.forEach((b) => (b.onclick = () => {
+    const keep = needed;
+    choose(() => ([needed, tab] = [keep, b.dataset.tab]));
+  }));
+}
+
 export function initWork(data, cases, defaults) {
-  const run = (k) => cases[k].run(data, defaults(cases[k])).rows;
-  bills(document.querySelector("#bill-demo"), run("billing"));
+  const run = (k) => cases[k].run(data, defaults(cases[k]));
+  invoices(document.querySelector("#bill-demo"), run("billing").rows);
   slots(
     document.querySelector("#slot-demo"),
     data,
     cases.capacity,
     defaults(cases.capacity),
   );
-  ids(document.querySelector("#id-demo"), run("pipeline"));
+  records(document.querySelector("#risk-demo"), run("risk").tables.signals);
 }
