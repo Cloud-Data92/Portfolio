@@ -1,6 +1,3 @@
-// A fixed, reconstructed paper-only series. Each point summarizes a rolling
-// window, not an individual wager. It is separate from the generated rounds.
-
 const ROLL = [
     [58, 58.8, "Feb 24"],
     [60, 59, "Feb 24"],
@@ -207,20 +204,14 @@ const ROLL = [
     [56, 55, "Mar 12"],
     [55, 55.4, "Mar 12"],
   ],
-  SEEDS = { own: [1, 4, 147, 10, 7, 73], copy: [6, 17, 12, 30, 38, 31] };
-const NS = "http://www.w3.org/2000/svg",
+  SEEDS = { own: [1, 73, 147, 10, 7, 4], copy: [30, 17, 12, 6, 31, 38] };
+const $ = (i) => document.getElementById("pb-" + i),
   SG = 5.2,
-  clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const SAY = {
-  own: "The bot started with the market’s odds and adjusted them using the last minute of Bitcoin movement. It looked for a gap of at least 2¢.",
-  copy: "The bot compared a trader’s price with the price it saw a few seconds later. It skipped the round if the difference exceeded 8¢.",
-  res: "In the reconstruction, the bot marked 68% of settled paper bets as wins through March 2, at an average price of 58.5¢. After March 2 it marked 55% as wins, at 54.8¢.",
-};
-const FOOT = {
-  own: "Simulated rounds with synthetic prices and odds. I simplified the rules, including the early exit, to show different outcomes.",
-  copy: "Simulated rounds with fictional traders and synthetic prices. No orders are sent.",
-  res: "Paper trades only. No real money. The reconstruction reports 1,731 settled paper bets from February 22 to March 15, 2026. The bot judged its own wins and losses. I haven’t independently verified those results.",
-};
+  clamp = (x, a, b) => Math.max(a, Math.min(b, x)),
+  UP = "#00ff88",
+  DN = "#ff3b5c",
+  CY = "#00d4ff",
+  AM = "#ffb347";
 const rng = (s) => () => {
   s |= 0;
   s = (s + 0x6d2b79f5) | 0;
@@ -244,7 +235,8 @@ export function buildRound(mode, seed) {
     g = () => Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.28318 * r()),
     d = [0],
     q = [0.5],
-    b = [0.5];
+    b = [0.5],
+    zs = [0];
   let m = 0;
   for (let t = 1; t <= 300; t++) {
     m = 0.96 * m + 0.04 * g() * 1.1;
@@ -270,6 +262,7 @@ export function buildRound(mode, seed) {
         (SG * 60),
       ms = 0.35 + 0.25 * f,
       md = 0.08 + 0.06 * f;
+    zs.push(z);
     let p =
       1 /
       (1 + Math.exp(-(Math.log(q[t] / (1 - q[t])) + clamp(2.5 * z, -ms, ms))));
@@ -301,7 +294,7 @@ export function buildRound(mode, seed) {
         ev.push({
           t,
           k: "buy",
-          a: `Paper buy · ${s ? "Up" : "Down"} at ${price}¢`,
+          a: `Paper buy: ${s ? "Up" : "Down"} at ${price}¢`,
           b: `The bot thinks it's worth ${c(s ? b[t] : 1 - b[t])}¢.`,
         });
       } else if (t == 150) {
@@ -329,7 +322,7 @@ export function buildRound(mode, seed) {
         ev.push({
           t,
           k: "skip",
-          a: `Skipped · now ${p}¢`,
+          a: `Skipped: now ${p}¢`,
           b: `That's ${df}¢ away from what they paid. The limit is 8¢.`,
         });
       } else {
@@ -337,7 +330,7 @@ export function buildRound(mode, seed) {
         ev.push({
           t,
           k: "buy",
-          a: `Copied · ${trade.s ? "Up" : "Down"} at ${p}¢`,
+          a: `Copied: ${trade.s ? "Up" : "Down"} at ${p}¢`,
           b: df
             ? `${df}¢ away from what they paid, so within the limit.`
             : "Same price they paid.",
@@ -376,364 +369,657 @@ export function buildRound(mode, seed) {
       const w = up == !!pos.s;
       o = w ? "Won" : "Lost";
       a += w ? ", so it won" : ", so it lost";
-      bt = w
-        ? `The paper position finished on the correct side.`
-        : `The paper position finished on the wrong side.`;
+      bt = "Simulated result.";
     }
   }
   ev.push({ t: 300, k: "end", a, b: bt });
-  return { d, q, b, ev, pos, o, trade, mode };
+  return { d, q, b, zs, ev, pos, o, trade, mode };
 }
-export function initPolyBot(root) {
-  const $ = (id) => root.querySelector("#pb-" + id);
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const tabs = [...root.querySelectorAll('[role="tab"]')];
-  let visible = false,
-    requested = !motion.matches,
-    frame = null;
 
-  let v = "own",
+export function initPolyBot(root) {
+  let mode = "own",
     R,
     t = 0,
     wait = 0,
     idx = { own: 0, copy: 0 },
-    past = { own: [], copy: [] },
+    n = 0,
+    base = 70000,
     shown = 0,
     on = false,
     last = null,
-    rp = 0;
-  const el = (s, n, a, x) => {
-    const e = document.createElementNS(NS, n);
-    for (const k in a) e.setAttribute(k, a[k]);
+    hist = [],
+    rec = [0, 0],
+    sec = -1,
+    hi = 40,
+    lo = -40,
+    prog = 0,
+    hov = -1;
+  const mm = (s) => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"),
+    usd = (x) => "$" + Math.round(x).toLocaleString("en-US"),
+    ar = (s) => (s ? "▲" : "▼"),
+    nm = (s) => (s ? "UP" : "DOWN"),
+    cl = (s) => (s ? "up" : "dn");
+  const mk = (tag, c, x) => {
+    const e = document.createElement(tag);
+    if (c) e.className = c;
     if (x != null) e.textContent = x;
-    s.append(e);
     return e;
   };
-  const mmss = (s) =>
-    Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  const at = (k) => R.ev.find((e) => e.k == k && e.t <= t),
+    end = () => t >= 300;
+  const holding = () => R.pos && !R.pos.none && t >= R.pos.t && !at("sell");
   function round() {
-    R = buildRound(v, SEEDS[v][idx[v] % SEEDS[v].length]);
+    R = buildRound(mode, SEEDS[mode][idx[mode] % SEEDS[mode].length]);
     t = 0;
     shown = 0;
-    wait = 0.5;
-    $("log").replaceChildren();
-    setState("Watching", "A new five-minute round has started.");
+    sec = -1;
+    wait = 0.4;
+    hi = 40;
+    lo = -40;
+    $("stamp").hidden = true;
+    $("eo").hidden = mode != "own";
+    $("ec").hidden = mode != "copy";
+    $("et").textContent = mode == "own" ? "BOT ODDS" : "COPY DEMO";
+    $("own").setAttribute("aria-pressed", mode == "own");
+    $("copy").setAttribute("aria-pressed", mode == "copy");
+    $("strike").textContent = "START " + usd(base);
+    line("5:00", "New round. Start price " + usd(base));
   }
-  function setState(a, b) {
-    const B = document.createElement("b");
-    B.textContent = a;
-    $("st").replaceChildren(B, b);
+  function line(a, b, c) {
+    const l = mk("li", c);
+    l.append(mk("b", "", a), b);
+    $("log").prepend(l);
+    while ($("log").children.length > 9) $("log").lastChild.remove();
   }
-  function traders() {
-    const f = document.createDocumentFragment();
-    for (let i = 0; i < 3; i++) {
-      const h = R.trade && t >= R.trade.t && R.trade.who == i,
-        e = document.createElement("div");
-      e.className = "who" + (h ? " on" : "");
-      const x = document.createElement("span"),
-        y = document.createElement("span");
-      x.textContent = "Trader " + "ABC"[i];
-      y.textContent = h
-        ? `${R.trade.s ? "▲ Up" : "▼ Down"} at ${R.trade.p}¢`
-        : "Watching";
-      e.append(x, y);
-      f.append(e);
+  function next() {
+    base += R.d[300];
+    idx[mode]++;
+    n++;
+    mode = mode == "own" ? "copy" : "own";
+    round();
+  }
+  function flow() {
+    const i = Math.floor(t),
+      buy = at("buy"),
+      skip = at("skip"),
+      sell = at("sell"),
+      seen = at("seen");
+    let N;
+    const res = end()
+      ? [
+          R.o.toUpperCase(),
+          R.o == "Won" ? "good" : R.o == "Lost" ? "bad" : "stop",
+        ]
+      : sell
+        ? ["SOLD", "stop"]
+        : ["RESULT", buy ? "now" : ""];
+    if (mode == "own") {
+      const gap = Math.abs(R.b[i] - R.q[i]) * 100 >= 2;
+      N = [
+        ["BTC MOVES", "done"],
+        ["BOT ODDS", buy || skip ? "done" : gap ? "done" : "now"],
+        ["GAP 2¢+", buy ? "good" : skip ? "stop" : gap ? "now" : ""],
+        [
+          skip ? "SKIP" : buy ? "BUY " + ar(R.pos.s) : "BUY",
+          buy ? "good" : skip ? "stop" : "",
+        ],
+        skip && !end() ? ["RESULT", ""] : res,
+      ];
+    } else
+      N = [
+        ["TRADER BUYS", seen ? "done" : "now"],
+        ["MOVED < 8¢", buy ? "good" : skip ? "bad" : seen ? "now" : ""],
+        [
+          skip ? "SKIP" : buy ? "COPY " + ar(R.pos.s) : "COPY",
+          buy ? "good" : skip ? "stop" : "",
+        ],
+        skip && !end() ? ["RESULT", ""] : res,
+      ];
+    if (mode == "copy") N[1][0] = "8¢ CHECK";
+    const key = JSON.stringify(N);
+    if (key == flow.k) return;
+    flow.k = key;
+    const out = [];
+    N.forEach((x, k) => {
+      if (k) {
+        const w = mk(
+          "div",
+          "wire" + (x[1] ? " on" : "") + (x[1] == "now" ? " live" : ""),
+        );
+        out.push(w);
+      }
+      out.push(mk("div", "node " + x[1], x[0]));
+    });
+    $("flow").replaceChildren(...out);
+  }
+  function panel() {
+    const i = Math.floor(t),
+      d = R.d[i],
+      q = Math.round(R.q[i] * 100),
+      b = Math.round(R.b[i] * 100),
+      h = holding();
+    $("px").textContent = usd(base + d);
+    $("tl").textContent = mm(300 - i);
+    $("tl").className = 300 - i <= 30 ? "low" : "";
+    for (const s of [1, 0]) {
+      const e = $(s ? "up" : "dn"),
+        p = s ? q : 100 - q,
+        win = end() && d > 0 == !!s;
+      e.querySelector("b").textContent = (end() ? (win ? 100 : 0) : p) + "¢";
+      e.querySelector("i").style.height = (end() ? (win ? 100 : 0) : p) + "%";
+      const held = h && !!R.pos.s == !!s;
+      e.className =
+        "side " +
+        cl(s) +
+        (d >= 0 == !!s ? " lead" : "") +
+        (held ? " held" : "");
+      e.querySelector("em span").textContent = held
+        ? "IN AT " + R.pos.p + "¢"
+        : "";
     }
-    $("copy").replaceChildren(f);
-  }
-  function pastRow() {
-    $("past").replaceChildren(
-      ...(past[v].length
-        ? ["Last rounds", ...past[v].slice(-8)]
-        : ["Last rounds will show here"]
-      ).map((x) => {
-        const s = document.createElement("span");
-        s.textContent = x;
-        return s;
-      }),
-    );
-  }
-  function draw() {
-    const i = Math.min(300, Math.floor(t)),
-      s = $("ch"),
-      W = s.clientWidth,
-      H = s.clientHeight,
-      dd = R.d[i],
-      hi = Math.max(30, ...R.d) + 12,
-      lo = Math.min(-30, ...R.d) - 12,
-      X = (k) => (k / 300) * (W - 4) + 2,
-      Y = (z) => 8 + ((hi - z) / (hi - lo)) * (H - 34);
-    s.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    s.replaceChildren();
-    el(s, "line", {
-      x1: 0,
-      x2: W,
-      y1: Y(0),
-      y2: Y(0),
-      stroke: "#5b6e8c",
-      "stroke-dasharray": "4 4",
-    });
-    el(
-      s,
-      "text",
-      { x: W, y: Y(0) - 6, "text-anchor": "end" },
-      "Starting price",
-    );
-    for (let k = 0; k <= 5; k++)
-      el(
-        s,
-        "text",
-        {
-          x: X(k * 60),
-          y: H - 2,
-          "text-anchor": k ? (k == 5 ? "end" : "middle") : "start",
-        },
-        k + " min",
+    const D = $("dir");
+    if (mode == "own") {
+      const g = (R.b[i] - R.q[i]) * 100,
+        s = g > 0 ? 1 : 0,
+        z = R.zs[i],
+        act = h
+          ? R.pos.s
+          : Math.abs(g) >= 2 && !at("skip") && !at("sell") && !end()
+            ? s
+            : null;
+      D.textContent = act == null ? "WAIT" : ar(act) + " " + nm(act);
+      D.className = "dir " + (act == null ? "mut" : cl(act));
+      $("mode").textContent = end()
+        ? "SETTLED"
+        : h
+          ? "HOLDING"
+          : at("sell")
+            ? "SOLD"
+            : at("skip")
+              ? "SKIPPED"
+              : "SCANNING";
+      $("pb").style.left = b + "%";
+      $("pb").style.setProperty("--p", b + "%");
+      $("pb").textContent = "BOT " + b + "%";
+      $("pm").style.left = q + "%";
+      $("pm").style.setProperty("--p", q + "%");
+      $("pm").textContent = "MARKET " + q + "%";
+      $("gb").style.width = clamp(Math.abs(g) * 10, 0, 100) + "%";
+      $("gb").style.background = Math.abs(g) >= 2 ? (s ? UP : DN) : "#5b6e8c";
+      $("gv").textContent = Math.abs(g).toFixed(1) + "¢";
+      const w = clamp(Math.abs(z) * 220, 0, 50);
+      $("zb").style.left = (z > 0 ? 50 : 50 - w) + "%";
+      $("zb").style.width = w + "%";
+      $("zb").style.background = z > 0 ? UP : DN;
+      $("zv").textContent = z > 0 ? "▲" : "▼";
+    } else {
+      const T = R.trade,
+        seen = at("seen"),
+        now =
+          seen &&
+          (t < T.seen
+            ? Math.round((T.s ? R.q[i] : 1 - R.q[i]) * 100)
+            : Math.round((T.s ? R.q[T.seen] : 1 - R.q[T.seen]) * 100)),
+        df = seen ? Math.abs(now - T.p) : 0;
+      D.textContent = h
+        ? ar(R.pos.s) + " " + nm(R.pos.s)
+        : at("skip")
+          ? "SKIP"
+          : seen
+            ? "CHECKING"
+            : "WATCHING";
+      D.className =
+        "dir " + (h ? cl(R.pos.s) : at("skip") ? "amb" : seen ? "cy" : "mut");
+      $("mode").textContent = end()
+        ? "SETTLED"
+        : h
+          ? "COPIED"
+          : at("skip")
+            ? "SKIPPED"
+            : seen
+              ? "1 BUY"
+              : "WAIT";
+      $("trs").replaceChildren(
+        ...[0, 1, 2].map((k) => {
+          const x = seen && T.who == k,
+            e = mk("div", "tr" + (x ? " hit " + cl(T.s) : ""));
+          e.append(
+            mk("s", "", "ABC"[k]),
+            mk("span", "", "Trader " + "ABC"[k]),
+            mk("b", "", x ? ar(T.s) + " " + T.p + "¢" : "·"),
+          );
+          return e;
+        }),
       );
-    const P = [];
-    for (let k = 0; k <= i; k++)
-      P.push(X(k).toFixed(1) + "," + Y(R.d[k]).toFixed(1));
-    el(s, "polyline", {
-      points: P.join(" "),
-      fill: "none",
-      stroke: "#638fff",
-      "stroke-width": 2,
-      "stroke-linejoin": "round",
+      $("db").style.width = clamp((df / 15) * 100, 0, 100) + "%";
+      $("db").style.background = df > 8 ? DN : UP;
+      $("dv").textContent = seen ? df + "¢" : "–";
+    }
+    flow();
+  }
+  const fit = (c) => {
+    const r = devicePixelRatio || 1,
+      W = c.parentElement.clientWidth,
+      H = c.parentElement.clientHeight;
+    if (c.width != Math.round(W * r) || c.height != Math.round(H * r)) {
+      c.width = Math.round(W * r);
+      c.height = Math.round(H * r);
+    }
+    const x = c.getContext("2d");
+    x.setTransform(r, 0, 0, r, 0, 0);
+    x.clearRect(0, 0, W, H);
+    x.font = "12px ui-monospace,Menlo,monospace";
+    return [x, W, H];
+  };
+  function chart() {
+    const [x, W, H] = fit($("ch")),
+      i = Math.floor(t),
+      f = t - i,
+      val = (k) => R.d[Math.min(300, k)],
+      now = val(i) + (val(i + 1) - val(i)) * f,
+      seen = R.d.slice(0, i + 1);
+    const th = Math.max(40, ...seen) * 1.25,
+      tl = Math.min(-40, ...seen) * 1.25;
+    hi += (th - hi) * 0.08;
+    lo += (tl - lo) * 0.08;
+    if (!on) {
+      hi = th;
+      lo = tl;
+    }
+    const X = (k) => 10 + (k / 300) * (W - 76),
+      Y = (z) => 12 + ((hi - z) / (hi - lo)) * (H - 36),
+      y0 = Y(0),
+      up = now >= 0,
+      C = up ? UP : DN;
+    let g = x.createLinearGradient(0, 0, 0, y0);
+    g.addColorStop(0, "rgba(0,255,136,.11)");
+    g.addColorStop(1, "rgba(0,255,136,.01)");
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, y0);
+    g = x.createLinearGradient(0, y0, 0, H);
+    g.addColorStop(0, "rgba(255,59,92,.01)");
+    g.addColorStop(1, "rgba(255,59,92,.13)");
+    x.fillStyle = g;
+    x.fillRect(0, y0, W, H - y0);
+    x.strokeStyle = "rgba(255,255,255,.05)";
+    x.lineWidth = 1;
+    x.fillStyle = "#8b949e";
+    x.textAlign = "center";
+    for (let k = 1; k < 5; k++) {
+      x.beginPath();
+      x.moveTo(X(k * 60), 0);
+      x.lineTo(X(k * 60), H - 20);
+      x.stroke();
+      x.fillText(k + "m", X(k * 60), H - 6);
+    }
+    x.textAlign = "left";
+    x.font = "700 13px ui-monospace,Menlo,monospace";
+    x.fillStyle = UP;
+    x.fillText("▲ UP", 10, 22);
+    x.fillStyle = DN;
+    x.fillText("▼ DOWN", 10, H - 26);
+    x.setLineDash([5, 5]);
+    x.strokeStyle = "#8b949e";
+    x.beginPath();
+    x.moveTo(0, y0);
+    x.lineTo(W, y0);
+    x.stroke();
+    x.setLineDash([]);
+    x.font = "12px ui-monospace,Menlo,monospace";
+    x.fillStyle = "#8b949e";
+    x.textAlign = "right";
+    x.fillText("START", W - 8, y0 + (up ? 15 : -6));
+    const path = () => {
+      x.beginPath();
+      for (let k = 0; k <= i; k++) x.lineTo(X(k), Y(R.d[k]));
+      x.lineTo(X(Math.min(300, t)), Y(now));
+    };
+    const split = (a, b, s) => {
+      x.save();
+      x.beginPath();
+      x.rect(0, a, W, b);
+      x.clip();
+      path();
+      x.strokeStyle = s;
+      x.lineWidth = 2.5;
+      x.lineJoin = "round";
+      x.shadowColor = s;
+      x.shadowBlur = 12;
+      x.stroke();
+      x.restore();
+    };
+    split(0, y0, UP);
+    split(y0, H - y0, DN);
+    const px = X(Math.min(300, t)),
+      py = Y(now);
+    x.fillStyle = C;
+    x.shadowColor = C;
+    x.shadowBlur = 16;
+    x.beginPath();
+    x.arc(px, py, 5, 0, 7);
+    x.fill();
+    x.shadowBlur = 0;
+    x.font = "700 13px ui-monospace,Menlo,monospace";
+    const lab = (now < 0 ? "−$" : "+$") + Math.abs(Math.round(now));
+    x.textAlign = px > W - 90 ? "right" : "left";
+    x.fillText(
+      lab,
+      px + (px > W - 90 ? -12 : 12),
+      clamp(py + (px > W - 90 ? -12 : 4), 14, H - 28),
+    );
+    for (const e of R.ev) {
+      if (e.t > i || !["buy", "sell", "seen"].includes(e.k)) continue;
+      const s = e.k == "seen" ? R.trade.s : R.pos.s,
+        ex = X(e.t),
+        ey = Y(R.d[e.t]),
+        c = e.k == "sell" ? AM : s ? UP : DN,
+        below = R.d[Math.min(300, e.t + 30)] > R.d[e.t] != (e.k == "seen"),
+        tx =
+          e.k == "seen"
+            ? "ABC"[R.trade.who] + " " + ar(s) + " " + R.trade.p + "¢"
+            : e.k == "sell"
+              ? "SOLD " + R.pos.out + "¢"
+              : (mode == "copy" ? "COPY " : "BUY ") +
+                ar(s) +
+                " " +
+                R.pos.p +
+                "¢";
+      const w = x.measureText(tx).width + 14,
+        by = clamp(
+          e.k == "seen" ? ey + (below ? -58 : 58) : ey + (below ? 58 : -58),
+          28,
+          H - 52,
+        ),
+        bx = clamp(ex - w / 2, 4, W - w - 4);
+      x.strokeStyle = c;
+      x.lineWidth = 1.5;
+      x.beginPath();
+      x.moveTo(ex, ey);
+      x.lineTo(ex, by);
+      x.stroke();
+      x.fillStyle = "#080b10";
+      x.beginPath();
+      x.roundRect(bx, by - 12, w, 24, 5);
+      x.fill();
+      x.stroke();
+      x.fillStyle = c;
+      x.textAlign = "center";
+      x.fillText(tx, bx + w / 2, by + 5);
+      x.beginPath();
+      x.arc(ex, ey, 4.5, 0, 7);
+      x.fill();
+    }
+  }
+  function run() {
+    const [x, W, H] = fit($("wr")),
+      n = ROLL.length,
+      X = (k) => 34 + (k / (n - 1)) * (W - 44),
+      Y = (z) => 10 + ((84 - z) / 46) * (H - 34);
+    x.fillStyle = "#8b949e";
+    x.strokeStyle = "rgba(255,255,255,.07)";
+    for (const g of [40, 60, 80]) {
+      x.beginPath();
+      x.moveTo(34, Y(g));
+      x.lineTo(W, Y(g));
+      x.stroke();
+      x.fillText(g + "%", 4, Y(g) + 4);
+    }
+    x.fillText(ROLL[0][2], 34, H - 5);
+    x.textAlign = "right";
+    x.fillText(ROLL[n - 1][2], W - 8, H - 5);
+    const m = Math.max(2, Math.ceil(prog * n));
+    [
+      [1, AM],
+      [0, CY],
+    ].forEach(([j, c]) => {
+      x.strokeStyle = c;
+      x.lineWidth = 2;
+      x.beginPath();
+      for (let k = 0; k < m; k++) x.lineTo(X(k), Y(ROLL[k][j]));
+      x.stroke();
     });
-    el(s, "circle", {
-      cx: X(i),
-      cy: Y(dd),
-      r: 4,
-      fill: "#638fff",
-      stroke: "#172235",
-      "stroke-width": 2,
-    });
-    for (const e of R.ev)
-      if ((e.k == "buy" || e.k == "sell") && e.t <= i) {
-        const x = X(e.t),
-          y = Y(R.d[e.t]);
-        el(s, "circle", {
-          cx: x,
-          cy: y,
-          r: 6,
-          fill: "#172235",
-          stroke: "#f2f6fc",
-          "stroke-width": 2,
-        });
-        el(
-          s,
-          "text",
-          {
-            x: x + (x > W - 70 ? -11 : 11),
-            y: y + (R.d[Math.min(300, e.t + 25)] > R.d[e.t] ? 20 : -10),
-            class: "k",
-            "text-anchor": x > W - 70 ? "end" : "start",
-          },
-          e.k == "buy" ? "Buy" : "Sell",
+    x.textAlign = "left";
+    x.fillStyle = CY;
+    x.fillText("WON", 40, Y(83));
+    x.fillStyle = AM;
+    x.fillText("PRICE PAID", 40, Y(52));
+    const k =
+      hov >= 0
+        ? clamp(Math.round(((hov - 34) / (W - 44)) * (n - 1)), 0, n - 1)
+        : m - 1;
+    if (hov >= 0) {
+      x.strokeStyle = "#8b949e";
+      x.lineWidth = 1;
+      x.beginPath();
+      x.moveTo(X(k), 0);
+      x.lineTo(X(k), H - 20);
+      x.stroke();
+    }
+    $("wl").textContent = ROLL[k][0] + "% / " + ROLL[k][1].toFixed(0) + "¢";
+  }
+  function finish() {
+    const P = R.pos,
+      up = R.d[300] > 0,
+      S = $("stamp"),
+      bet = P && !P.none;
+    let a,
+      b = "",
+      c;
+    if (!bet) {
+      a = "SKIPPED";
+      b = ar(up) + " " + nm(up) + " WON";
+      c = "amb";
+    } else if (P.out) {
+      a = "SOLD EARLY";
+      b = P.p + "¢ → " + P.out + "¢";
+      c = "amb";
+    } else {
+      const w = R.o == "Won";
+      a = w ? "WIN" : "LOSS";
+      b = P.p + "¢ → " + (w ? "100¢" : "0¢");
+      c = w ? "up" : "dn";
+      rec[w ? 0 : 1]++;
+    }
+    S.replaceChildren(a, mk("small", "", b));
+    S.className = "stamp new " + c;
+    S.hidden = false;
+    $("rec").textContent = rec.join("–");
+    if (bet) {
+      hist.unshift([
+        P.s,
+        P.p,
+        P.out ? "SOLD " + P.out + "¢" : R.o == "Won" ? "WIN" : "LOSS",
+        c,
+      ]);
+      hist.length = Math.min(hist.length, 5);
+      $("hist").replaceChildren(
+        ...hist.map((h) => {
+          const r = mk("div", "row");
+          r.append(
+            mk("span", cl(h[0]), ar(h[0]) + " " + nm(h[0])),
+            mk("span", "", h[1] + "¢"),
+            mk("span", h[3], h[2]),
+          );
+          return r;
+        }),
+      );
+    }
+  }
+  function events() {
+    while (shown < R.ev.length && R.ev[shown].t <= t) {
+      const e = R.ev[shown++],
+        P = R.pos,
+        T = R.trade,
+        c = mm(300 - e.t),
+        i = e.t;
+      if (e.k == "buy")
+        line(
+          c,
+          (mode == "copy" ? "COPY " : "BUY ") +
+            ar(P.s) +
+            " " +
+            nm(P.s) +
+            " " +
+            P.p +
+            "¢" +
+            (mode == "own"
+              ? "  bot says " +
+                Math.round((P.s ? R.b[i] : 1 - R.b[i]) * 100) +
+                "¢"
+              : "  they paid " + T.p + "¢"),
+          cl(P.s),
+        );
+      else if (e.k == "seen")
+        line(
+          c,
+          "Trader " +
+            "ABC"[T.who] +
+            " bought " +
+            ar(T.s) +
+            " " +
+            nm(T.s) +
+            " " +
+            T.p +
+            "¢",
+        );
+      else if (e.k == "skip")
+        line(
+          c,
+          mode == "copy"
+            ? "SKIP  price moved " +
+                Math.abs(Math.round((T.s ? R.q[i] : 1 - R.q[i]) * 100) - T.p) +
+                "¢"
+            : "SKIP  no gap",
+          "amb",
+        );
+      else if (e.k == "sell")
+        line(c, "SELL " + P.out + "¢  odds turned", "amb");
+      else {
+        finish();
+        line(
+          c,
+          ar(R.d[300] > 0) +
+            " " +
+            nm(R.d[300] > 0) +
+            " wins  " +
+            (R.pos && !R.pos.none ? "bet " + R.o.toLowerCase() : "no bet"),
         );
       }
-    $("px").textContent = (dd < 0 ? "−$" : "+$") + Math.abs(Math.round(dd));
-    $("tl").textContent = mmss(300 - i);
-    const q = Math.round(R.q[i] * 100),
-      b = Math.round(R.b[i] * 100);
-    $("ou").lastChild.textContent = q + "¢";
-    $("od").lastChild.textContent = 100 - q + "¢";
-    const h =
-      R.pos &&
-      !R.pos.none &&
-      i >= R.pos.t &&
-      !(R.pos.out && R.ev.find((e) => e.k == "sell").t <= i);
-    $("ou").className = h && R.pos.s ? "held" : "";
-    $("od").className = h && !R.pos.s ? "held" : "";
-    if (v == "own") {
-      $("mb").style.width = q + "%";
-      $("bb").style.width = b + "%";
-      $("mv").textContent = q + "%";
-      $("bv").textContent = b + "%";
-    } else traders();
-    while (shown < R.ev.length && R.ev[shown].t <= i) {
-      const e = R.ev[shown++];
-      setState(e.a, e.b);
-      const li = document.createElement("li");
-      [mmss(300 - e.t), e.a].forEach((x) => {
-        const z = document.createElement("span");
-        z.textContent = x;
-        li.append(z);
-      });
-      $("log").prepend(li);
-      wait = e.k == "end" ? 2.6 : 1.5;
-      if (e.k == "end") {
-        past[v].push(R.o);
-        if (past[v].length > 8) past[v].shift();
-        pastRow();
-      }
+      wait = e.k == "end" ? 2.4 : 1.1;
     }
   }
-  function drawRes() {
-    const s = $("rc"),
-      W = s.clientWidth,
-      H = s.clientHeight,
-      n = ROLL.length,
-      Y = (z) => 8 + ((85 - z) / 50) * (H - 34),
-      X = (k) => 34 + (k / (n - 1)) * (W - 40);
-    s.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    s.replaceChildren();
-    for (let g = 40; g <= 80; g += 10) {
-      el(s, "line", { x1: 34, x2: W, y1: Y(g), y2: Y(g), stroke: "#2b3a52" });
-      el(s, "text", { x: 0, y: Y(g) + 4 }, g + "%");
+  function draw() {
+    const s = Math.floor(t);
+    events();
+    if (s != sec) {
+      sec = s;
+      panel();
     }
-    let lx = -99,
-      ld = "";
-    ROLL.forEach((q, k) => {
-      if (q[2] != ld) {
-        ld = q[2];
-        if (X(k) - lx > 70 && X(k) < W - 105) {
-          lx = X(k);
-          el(s, "text", { x: lx, y: H - 4 }, ld);
-        }
-      }
-    });
-    el(s, "text", { x: W - 3, y: H - 4, "text-anchor": "end" }, ROLL.at(-1)[2]);
-    const V = ROLL.slice(0, Math.max(2, Math.ceil(rp * n)));
-    for (const [j, c] of [
-      [1, "#f08a4b"],
-      [0, "#638fff"],
-    ]) {
-      el(s, "polyline", {
-        points: V.map(
-          (q, k) => X(k).toFixed(1) + "," + Y(q[j]).toFixed(1),
-        ).join(" "),
-        fill: "none",
-        stroke: c,
-        "stroke-width": 2,
-        "stroke-linejoin": "round",
-      });
-      const k = V.length - 1;
-      el(s, "circle", {
-        cx: X(k),
-        cy: Y(V[k][j]),
-        r: 4,
-        fill: c,
-        stroke: "#172235",
-        "stroke-width": 2,
-      });
+    chart();
+    if (prog < 1 || draw.r || !draw.done) {
+      run();
+      draw.r = 0;
+      draw.done = prog === 1;
     }
   }
-  function tick(n) {
+  function tick(ts) {
     if (!on) return;
-    const dt = last === null ? 0 : clamp((n - last) / 1e3, 0, 0.25);
-    last = n;
-    if (v == "res") {
-      rp = Math.min(1, rp + dt / 7);
-      drawRes();
-      if (rp >= 1) {
-        requested = false;
-        return sync();
-      }
-    } else if (wait > 0) wait -= dt;
+    const dt = last === null ? 0 : clamp((ts - last) / 1e3, 0, 0.25);
+    last = ts;
+    prog = Math.min(1, prog + dt / 5);
+    if (wait > 0) wait -= dt;
     else if (t >= 300) {
-      idx[v]++;
-      round();
-      draw();
+      if (n + 1 === SEEDS.own.length + SEEDS.copy.length) {
+        requested = false;
+        sync();
+        return;
+      }
+      next();
     } else {
-      const ne = R.ev[shown];
-      t = Math.min(t + dt * 22, ne ? ne.t : 300);
-      draw();
+      const e = R.ev[shown];
+      t = Math.min(t + dt * 24, e ? e.t : 300);
     }
+    draw();
     frame = requestAnimationFrame(tick);
   }
-  function view(x) {
-    v = x;
-    $("panel").setAttribute("aria-labelledby", "pb-tab-" + v);
-    const live = x != "res";
-    tabs.forEach((b) => {
-      b.setAttribute("aria-selected", b.dataset.v == x);
-      b.tabIndex = b.dataset.v == x ? 0 : -1;
-    });
-    $("live").hidden = $("past").hidden = !live;
-    $("res").hidden = live;
-    $("own").hidden = x != "own";
-    $("copy").hidden = x != "copy";
-    $("say").textContent = SAY[x];
-    $("foot").textContent = FOOT[x];
-    if (live) {
-      round();
-      pastRow();
-      draw();
-    } else {
-      rp = requested ? 0 : 1;
-      drawRes();
-    }
-    $("go").textContent = on ? "Pause" : rp >= 1 && !live ? "Replay" : "Play";
-  }
 
-  // A manual pause survives scrolling, focus changes and tab changes.
-  // Always cancel the previous frame before starting a new clock.
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let frame,
+    visible = false,
+    requested = !motion.matches;
   function sync() {
-    cancelAnimationFrame(frame);
-    frame = null;
-    last = null;
-    on = visible && !document.hidden && requested;
-    if (on) {
-      if (v === "res" && rp >= 1) rp = 0;
-      frame = requestAnimationFrame(tick);
+    const play = requested && visible && !document.hidden;
+    if (play !== on) {
+      cancelAnimationFrame(frame);
+      on = play;
+      last = null;
+      if (on) frame = requestAnimationFrame(tick);
     }
-    $("go").textContent = on
-      ? "Pause"
-      : v === "res" && rp >= 1
-        ? "Replay"
-        : "Play";
+    root.classList.toggle("playing", on);
+    $("go").textContent = on ? "Pause" : complete() ? "Replay" : "Play";
   }
-  tabs.forEach((tab, i) => {
-    tab.id = "pb-tab-" + tab.dataset.v;
-    tab.setAttribute("aria-controls", "pb-panel");
-    tab.onclick = () => {
-      if (tab.dataset.v === v) return;
-      view(tab.dataset.v);
-      sync();
-    };
-    tab.onkeydown = (e) => {
-      const next = {
-        ArrowRight: (i + 1) % tabs.length,
-        ArrowLeft: (i + tabs.length - 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1,
-      }[e.key];
-      if (next === undefined) return;
-      e.preventDefault();
-      tabs[next].focus();
-      tabs[next].click();
-    };
-  });
+  function complete() {
+    return end() && n + 1 === SEEDS.own.length + SEEDS.copy.length;
+  }
   $("go").onclick = () => {
+    if (complete() && !on) {
+      n = 0;
+      idx = { own: 0, copy: 0 };
+      mode = "own";
+      base = 70000;
+      hist = [];
+      rec = [0, 0];
+      $("rec").textContent = "0–0";
+      $("hist").replaceChildren(mk("div", "empty", "No bets yet"));
+      $("log").replaceChildren();
+      round();
+    }
     requested = !on;
     sync();
   };
+  function start() {
+    round();
+    if (!requested) {
+      t = 120;
+      prog = 1;
+      wait = 0;
+    }
+    draw();
+    run();
+  }
+  for (const m of ["own", "copy"])
+    $(m).onclick = () => {
+      mode = m;
+      start();
+      sync();
+    };
+  const W = $("wr");
+  W.onpointermove = (e) => {
+    hov = e.offsetX;
+    run();
+  };
+  W.onpointerleave = () => {
+    hov = -1;
+    run();
+  };
+  new ResizeObserver(() => {
+    draw.r = 1;
+    draw();
+  }).observe(root.querySelector(".grid"));
   motion.addEventListener("change", () => {
     requested = false;
     sync();
-    if (v === "res") {
-      rp = 1;
-      drawRes();
-      sync();
-    }
+    prog = 1;
+    run();
   });
   document.addEventListener("visibilitychange", sync);
-  view("own");
-  new ResizeObserver(() => (v === "res" ? drawRes() : draw())).observe(
-    $("panel"),
-  );
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        sync();
-      },
-      { rootMargin: "-72px 0px 0px 0px" },
-    ).observe(root.querySelector(".app"));
-  } else {
-    visible = true;
-    requested = false;
-    sync();
-  }
+  start();
+  sync();
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    },
+    { rootMargin: "-82px 0px 0px" },
+  ).observe(root.querySelector(".app"));
 }

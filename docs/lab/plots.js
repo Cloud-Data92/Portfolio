@@ -23,7 +23,7 @@ export function line(r) {
  <path d="${source} L357 139H32Z" fill="url(#fill)"/><path d="${source}" fill="none" stroke="${blue}" stroke-width="2.5"/><path d="${matched}" fill="none" stroke="${teal}" stroke-width="2" stroke-dasharray="5 3"/>
  ${counts.map((a, i) => `<g><circle cx="${x(i)}" cy="${y(a.length)}" r="3" fill="${blue}" stroke="white"/><rect x="${x(i) - 12}" width="24" height="145" fill="transparent"><title>${i + 6}:00 UTC · ${a.length} expected · ${sum(a, "present")} matched</title></rect>${i % 3 === 0 ? `<text x="${x(i)}" y="160" text-anchor="middle">${String(i + 6).padStart(2, "0")}:00</text>` : ""}</g>`).join("")}</svg>`;
 }
-const polygons = [
+export const polygons = [
   "25,32 56,15 100,20 129,8 134,44 117,66 68,62 54,74 32,64",
   "129,8 191,19 216,11 239,23 223,67 180,73 149,62 117,66 134,44",
   "239,23 268,27 289,15 348,38 340,58 306,72 270,61 223,67",
@@ -34,7 +34,7 @@ const polygons = [
   "148,120 182,129 219,118 270,132 246,173 191,183 157,161",
   "270,132 316,110 345,109 354,122 323,146 307,175 275,162 246,173",
 ];
-const pos = [
+export const pos = [
   [79, 43],
   [180, 44],
   [282, 44],

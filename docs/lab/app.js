@@ -25,7 +25,6 @@ let c,
   sort = "",
   asc = true,
   page = 0,
-  history = [],
   fileRows = {};
 const esc = (x) =>
   String(x ?? "—")
@@ -77,7 +76,7 @@ const definitions = (o) =>
     .join("")}</dl>`;
 function shellTop(title, question, intro) {
   document.title = title + " | Matthew Cicco";
-  return `<div class="toolbar top"><a href="../#lab">← Scenario Lab</a><select aria-label="Choose a scenario" id="scenario">${Object.entries(
+  return `<div class="toolbar top"><a href="../#lab">← Work</a><select aria-label="Choose a scenario" id="scenario">${Object.entries(
     { ...cases, warehouse: { name: "Warehouse replay" } },
   )
     .map(([k, v]) => option(k, v.name, key))
@@ -382,18 +381,22 @@ function redraw() {
       )
         .map(([k, v]) => k + " = " + v)
         .join(" · ")}</p><a href="../lineage.html#${key}">KPI lineage →</a>`,
-    ) +
-    panel(
-      "Session audit",
-      `<p>Changes in this tab · newest first</p><ol>${history.map((v) => "<li>" + esc(v) + "</li>").join("")}</ol>`,
     );
   distribution();
   evidence();
 }
 function scenario() {
   main.innerHTML =
-    shellTop(s.name, s.question, s.intro) +
-    `<div class="workspace">${controls()}<div id="results"></div></div>`;
+    shellTop(
+      s.name,
+      s.question,
+      key === "risk"
+        ? "I chose potential fraud indicators, challenged false positives and corrected driver matching. The score was designed to flag cases for human review. This simulation cannot establish fraud."
+        : key === "webhook"
+          ? "I helped design a BigQuery webhook table and checked incoming events against source records. " +
+            s.intro
+          : s.intro,
+    ) + `<div class="workspace">${controls()}<div id="results"></div></div>`;
   redraw();
 }
 function replay() {
@@ -499,9 +502,6 @@ function exportCsv(k) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-function log(text) {
-  history.unshift(new Date().toISOString().slice(11, 19) + " UTC · " + text);
-}
 main.addEventListener("change", (e) => {
   const t = e.target;
   if (t.id === "scenario") {
@@ -510,7 +510,6 @@ main.addEventListener("change", (e) => {
   }
   if (t.dataset.k) {
     c[t.dataset.k] = t.type === "range" ? +t.value : t.value;
-    log(t.dataset.k + " = " + t.value);
     page = 0;
     selected = null;
     redraw();
@@ -567,7 +566,6 @@ main.addEventListener("click", (e) => {
     scope = "Exceptions";
     page = 0;
     selected = null;
-    log("Reset");
     scenario();
     $("#reset").focus({ preventScroll: true });
   }
@@ -579,7 +577,6 @@ try {
   } else {
     data = ledger(await read("ledger.json", "json"));
     c = defaults(s);
-    log("Loaded defaults");
     scenario();
   }
   if (["#method", "#sql"].includes(location.hash)) {

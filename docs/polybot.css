@@ -1,478 +1,807 @@
-.pb {
-  --bg: #111827;
-  --panel: #172235;
-  --line: #2b3a52;
-  --ink: #f2f6fc;
-  --mute: #a9b8cd;
-  --blue: #638fff;
-  --up: #2fc3a8;
-  --down: #f08a4b;
+.pbx {
+  --bg: #080b10;
+  --bg2: #0c1017;
+  --card: #111720;
+  --line: #222e42;
+  --ink: #e6edf3;
+  --mute: #8b949e;
+  --up: #00ff88;
+  --dn: #ff3b5c;
+  --cyan: #00d4ff;
+  --amber: #ffb347;
+  max-width: 1200px;
   margin: auto;
-  padding: 0;
+  padding: 48px 24px;
   color: var(--ink);
   font:
-    16px/1.55 Inter,
-    system-ui,
-    Arial,
-    sans-serif;
+    13px/1.4 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
   font-variant-numeric: tabular-nums;
 }
-.pb * {
+.pbx * {
   box-sizing: border-box;
-}
-.pb h2 {
-  font-size: clamp(34px, 5vw, 56px);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  font-weight: 675;
-  margin: 0 0 14px;
-}
-.pb p {
   margin: 0;
 }
-.pb .intro {
-  max-width: 62ch;
-  color: var(--mute);
-  font-size: 18px;
+.pbx > h2 {
+  font:
+    675 clamp(34px, 5vw, 54px)/1.1 Inter,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin-bottom: 10px;
+  color: #f2f6fc;
 }
-.pb .app {
-  margin-top: 32px;
+.pbx > p {
+  font:
+    17px/1.5 Inter,
+    system-ui,
+    sans-serif;
+  color: #b6c2d3;
+  max-width: 60ch;
+}
+.pbx > p.note {
+  font-size: 13px;
+  margin-top: 12px;
+  max-width: none;
+}
+.pbx .app {
+  margin-top: 26px;
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--panel);
+  border-radius: 10px;
   overflow: hidden;
+  background: var(--bg);
 }
-.pb .bar {
+.pbx .top {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
   align-items: center;
-  padding: 12px 18px;
+  gap: 8px 18px;
+  padding: 10px 14px;
+  background: var(--bg2);
   border-bottom: 1px solid var(--line);
 }
-.pb button {
+.pbx .logo {
+  color: var(--up);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 14px rgba(0, 255, 136, 0.45);
+}
+.pbx .dry {
+  color: var(--amber);
+  border: 1px solid rgba(255, 179, 71, 0.4);
+  background: rgba(255, 179, 71, 0.1);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.pbx .stat {
+  color: var(--mute);
+  font-size: 12px;
+}
+.pbx .stat b {
+  font-size: 15px;
+  color: var(--ink);
+  margin-left: 6px;
+}
+.pbx .ctl {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+.pbx button {
   font: inherit;
-  font-size: 14px;
-  font-weight: 550;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 36px;
+  padding: 4px 12px;
   color: var(--mute);
   background: transparent;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  min-height: 40px;
-  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
   cursor: pointer;
 }
-.pb button:hover {
+.pbx button:hover {
   color: var(--ink);
 }
-.pb button[aria-selected="true"] {
-  color: var(--ink);
-  background: #24344f;
+.pbx button[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
 }
-.pb button:focus-visible {
-  outline: 2px solid var(--blue);
+.pbx button:focus-visible {
+  outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
-.pb .tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-.pb #pb-go {
-  margin-left: auto;
-  border-color: var(--line);
+.pbx #pb-go {
+  min-width: 74px;
   color: var(--ink);
-  min-width: 78px;
 }
-.pb .say {
-  padding: 16px 18px 0;
+.pbx .flow {
+  display: flex;
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg2);
+}
+.pbx .node {
+  flex: 0 0 auto;
+  min-width: 104px;
+  text-align: center;
+  border: 1px dashed #33425c;
+  border-radius: 5px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
   color: var(--mute);
-  max-width: 86ch;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background 0.2s;
 }
-.pb .cols {
+.pbx .node.done {
+  border-style: solid;
+  color: var(--ink);
+}
+.pbx .node.now {
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  background: rgba(0, 212, 255, 0.1);
+  box-shadow: 0 0 16px rgba(0, 212, 255, 0.18);
+}
+.pbx .node.good {
+  border: 1px solid var(--up);
+  color: var(--up);
+  background: rgba(0, 255, 136, 0.1);
+}
+.pbx .node.bad {
+  border: 1px solid var(--dn);
+  color: var(--dn);
+  background: rgba(255, 59, 92, 0.1);
+}
+.pbx .node.stop {
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  background: rgba(255, 179, 71, 0.1);
+}
+.pbx .wire {
+  flex: 1;
+  min-width: 10px;
+  align-self: center;
+  height: 1px;
+  background: #33425c;
+  position: relative;
+}
+.pbx .wire.on {
+  background: var(--cyan);
+}
+.pbx .wire.live::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  animation: pb-run 1s linear infinite;
+}
+@keyframes pb-run {
+  from {
+    left: 0;
+  }
+  to {
+    left: calc(100% - 7px);
+  }
+}
+.pbx .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(270px, 1fr);
+  grid-template-columns: 250px minmax(0, 1fr) 270px;
+  grid-template-areas: "mk ch en" "hi tm wr";
 }
-.pb .l {
-  padding: 14px 18px 18px;
+.pbx .pn {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+  min-width: 0;
+  position: relative;
 }
-.pb .r {
-  padding: 14px 18px 18px;
-  border-left: 1px solid var(--line);
-}
-.pb .pb-top {
+.pbx h3 {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  align-items: end;
-}
-.pb .pb-top b {
-  display: block;
-  font-size: 26px;
-  line-height: 1.2;
-  font-weight: 600;
-}
-.pb small {
-  font-size: 13px;
+  font: 700 12px/1.4 inherit;
+  font-family: inherit;
+  letter-spacing: 0.06em;
   color: var(--mute);
+  padding: 8px 12px;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--line);
 }
-.pb .pb-top div:last-child {
-  text-align: right;
+.pbx h3 span {
+  color: var(--amber);
+  letter-spacing: 0;
 }
-.pb svg {
-  display: block;
-  width: 100%;
-  height: 270px;
-  margin-top: 10px;
-  overflow: visible;
+.pbx .mk {
+  grid-area: mk;
+  display: flex;
+  flex-direction: column;
 }
-.pb svg text {
-  font-size: 12px;
-  fill: var(--mute);
+.pbx .cd {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
 }
-.pb svg .k {
-  fill: var(--ink);
-  font-weight: 600;
+.pbx .cd b {
+  font-size: 26px;
+  letter-spacing: -0.02em;
 }
-.pb .odds {
+.pbx .cd .low {
+  color: var(--dn);
+}
+.pbx .sides {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 8px;
+  padding: 4px 12px 12px;
+  flex: 1;
 }
-.pb .odds div {
+.pbx .side {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 8px 12px;
+  text-align: center;
+  padding: 14px 4px 10px;
+  min-height: 212px;
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.2s;
+  align-items: center;
+  background: var(--bg);
 }
-.pb .odds .held {
-  border-color: var(--ink);
+.pbx .side i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50%;
+  opacity: 0.16;
+  transition: height 0.25s linear;
 }
-.pb .row {
+.pbx .side > *:not(i) {
+  position: relative;
+}
+.pbx .up {
+  color: var(--up);
+}
+.pbx .dn {
+  color: var(--dn);
+}
+.pbx .up i {
+  background: var(--up);
+}
+.pbx .dn i {
+  background: var(--dn);
+}
+.pbx .side svg {
+  width: 52px;
+  height: 46px;
+  opacity: 0.35;
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.pbx .side.lead svg {
+  opacity: 1;
+  transform: scale(1.14);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+.pbx .side b {
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.pbx .side em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 22px;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.pbx .side.held {
+  border-color: currentColor;
+  box-shadow: 0 0 18px -4px currentColor;
+}
+.pbx .side.held em {
+  background: currentColor;
+}
+.pbx .side.held em span {
+  color: #06110c;
+}
+.pbx .ch {
+  grid-area: ch;
+  min-height: 330px;
+}
+.pbx canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.pbx .stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  padding: 8px 20px;
+  border: 3px solid;
+  border-radius: 8px;
+  font-size: 30px;
+  font-weight: 800;
+  background: rgba(8, 11, 16, 0.9);
+  white-space: nowrap;
+  text-align: center;
+}
+.pbx .stamp small {
+  display: block;
+  font-size: 13px;
+}
+.pbx .stamp.new {
+  animation: pb-hit 0.28s ease-out;
+}
+@keyframes pb-hit {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-5deg) scale(1.7);
+  }
+}
+.pbx .en {
+  grid-area: en;
+  border-right: 0;
+}
+.pbx .dir {
+  text-align: center;
+  font-size: 34px;
+  font-weight: 800;
+  padding: 16px 8px 8px;
+  line-height: 1.1;
+  min-height: 66px;
+}
+.pbx .box {
+  padding: 6px 14px 14px;
+}
+.pbx .scale {
+  position: relative;
+  height: 58px;
+  margin: 10px 4px 26px;
+}
+.pbx .scale::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 27px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--dn), #39445a 50%, var(--up));
+  opacity: 0.55;
+}
+.pbx .pin {
+  --p: 50%;
+  position: absolute;
+  transform: translateX(calc(var(--p) * -1));
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: left 0.25s linear;
+}
+.pbx .pin::after {
+  content: "";
+  position: absolute;
+  left: var(--p);
+  width: 3px;
+  height: 16px;
+  margin-left: -1px;
+  background: currentColor;
+}
+.pbx .pin.a {
+  top: 0;
+  color: var(--cyan);
+}
+.pbx .pin.a::after {
+  top: 20px;
+}
+.pbx .pin.b {
+  bottom: 0;
+  color: var(--ink);
+}
+.pbx .pin.b::after {
+  bottom: 20px;
+}
+.pbx .sig {
   display: grid;
-  grid-template-columns: 92px 1fr 44px;
+  grid-template-columns: 58px 1fr 44px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 18px;
+}
+.pbx .sig b {
+  text-align: right;
+  color: var(--ink);
+}
+.pbx .bar {
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  position: relative;
+}
+.pbx .bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  transition:
+    left 0.2s linear,
+    width 0.2s linear;
+}
+.pbx .bar u {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--amber);
+}
+.pbx .tr {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
   gap: 10px;
   align-items: center;
-  font-size: 14px;
-  padding: 5px 0;
+  padding: 9px 0;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
 }
-.pb .row span:last-child {
+.pbx .tr s {
+  text-decoration: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+.pbx .tr.hit.up {
+  color: var(--up);
+}
+.pbx .tr.hit.dn {
+  color: var(--dn);
+}
+.pbx .tr.hit s {
+  border-color: currentColor;
+  box-shadow: 0 0 12px -2px currentColor;
+}
+.pbx .tr b {
+  font-size: 14px;
+}
+.pbx .hi {
+  grid-area: hi;
+  border-bottom: 0;
+}
+.pbx .row {
+  display: grid;
+  grid-template-columns: 64px 50px 1fr;
+  gap: 6px;
+  padding: 6px 12px;
+  border-bottom: 1px solid #1a2235;
+  font-weight: 700;
+}
+.pbx .row span:last-child {
   text-align: right;
 }
-.pb .track {
-  height: 6px;
-  border-radius: 3px;
-  background: #2b3a52;
-}
-.pb .track i {
-  display: block;
-  height: 6px;
-  border-radius: 3px;
-  background: var(--mute);
-  width: 50%;
-}
-.pb .track .b {
-  background: var(--blue);
-}
-.pb .who {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
+.pbx .empty {
+  padding: 12px;
   color: var(--mute);
 }
-.pb .who.on {
-  color: var(--ink);
-  font-weight: 600;
+.pbx .tm {
+  grid-area: tm;
+  border-bottom: 0;
 }
-.pb .state {
-  margin: 12px 0;
-  padding: 10px 12px;
-  border-radius: 8px;
-  background: #1f2d45;
-  min-height: 66px;
-  font-size: 14px;
-}
-.pb .state b {
-  display: block;
-  font-size: 15px;
-}
-.pb .log {
+.pbx .tm ol {
   list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 13px;
-  min-height: 132px;
+  padding: 8px 12px;
+  background: #04060a;
+  height: 172px;
+  overflow: hidden;
 }
-.pb .log li {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 8px;
-  padding: 5px 0;
+.pbx .tm li {
+  padding: 2px 0;
   color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.pb .log li:first-child {
+.pbx .tm li:first-child {
   color: var(--ink);
 }
-.pb .past {
+.pbx .tm li b {
+  margin-right: 10px;
+  font-weight: 400;
+  color: #6f7d92;
+}
+.pbx .wr {
+  grid-area: wr;
+  border: 0;
+  min-height: 206px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 13px;
-  border-top: 1px solid var(--line);
-  padding: 12px 18px;
-  min-height: 45px;
-  color: var(--mute);
+  flex-direction: column;
 }
-.pb .foot {
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--mute);
-  max-width: 90ch;
+.pbx .wr div {
+  position: relative;
+  flex: 1;
 }
-.pb [hidden] {
+.pbx [hidden] {
   display: none !important;
 }
-.pb .key {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-  font-size: 13px;
+.pbx .amb {
+  color: var(--amber);
+}
+.pbx .mut {
   color: var(--mute);
 }
-.pb .key i {
-  display: inline-block;
-  width: 16px;
-  height: 2px;
-  margin-right: 6px;
-  vertical-align: middle;
+.pbx .cy {
+  color: var(--cyan);
 }
-@media (max-width: 780px) {
-  .pb {
-    padding: 0;
+@media (max-width: 940px) {
+  .pbx .grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "ch ch" "mk en" "hi wr" "tm tm";
   }
-  .pb .cols {
-    grid-template-columns: 1fr;
-  }
-  .pb .r {
-    border-left: 0;
-    border-top: 1px solid var(--line);
-  }
-  .pb svg {
-    height: 210px;
-  }
-  .pb .say {
-    min-height: 0;
-  }
-  .pb button {
-    padding: 6px 10px;
+  .pbx .ch {
+    min-height: 280px;
   }
 }
-
-#project-demos {
-  min-width: 0;
-}
-.pb .eyebrow {
-  color: #a9c8ff;
-  text-align: center;
-}
-.pb h2 {
-  text-align: center;
-  margin: 10px 0 14px;
-  font-size: clamp(42px, 5.25vw, 76px);
-}
-.pb .intro {
-  margin: auto;
-  text-align: center;
-  color: #cbd7e6;
-}
-.pb .app {
-  box-shadow: 0 24px 58px -28px #030919;
-  border-color: #354a66;
-}
-.pb .l,
-.pb .r,
-.pb .bar,
-.pb .pb-top > div {
-  min-width: 0;
-}
-.pb .bar {
-  background: #101c30;
-}
-.pb .say {
-  color: #ecf3ff;
-  font-size: 16px;
-  line-height: 1.5;
-}
-.pb .foot {
-  color: #b5cbe9;
-  max-width: none;
-  margin: 6px 18px 4px;
-  line-height: 1.55;
-}
-.pb .pb-top {
-  padding: 0;
-}
-.pb .pb-top b {
-  color: #fff;
-}
-.pb .tabs button[aria-selected="true"] {
-  box-shadow: inset 0 -2px #87aaff;
-}
-.pb #pb-go {
-  background: #245acf;
-  border: 1px solid #698ee0;
-  color: #fff;
-}
-.pb #pb-go:hover {
-  background: #174bbd;
-}
-.pb #pb-panel:focus-visible {
-  outline: 2px solid #a9ccff;
-  outline-offset: -3px;
-}
-.pb #pb-rc {
-  height: 310px;
-}
-.pb .row,
-.pb .who,
-.pb .log,
-.pb .state,
-.pb .odds,
-.pb .past,
-.pb .key {
-  line-height: 1.45;
-}
-.pb .track i.b {
-  background: #8dafff;
-}
-.pb .state {
-  border-left: 3px solid #85b1ff;
-}
-.pb .odds div {
-  gap: 6px;
-  padding: 9px;
-}
-.pb .odds div:first-child {
-  color: #81e4c7;
-}
-.pb .odds div:last-child {
-  color: #ffc090;
-}
-.pb .odds div.held {
-  background: #223652;
-}
-.pb .log {
-  list-style: none;
-}
-.pb .tabs button,
-.pb #pb-go {
-  min-height: 44px;
-}
-@media (max-width: 780px) {
-  .pb .intro {
-    font-size: 16px;
+@media (max-width: 620px) {
+  .pbx {
+    padding: 32px 12px;
   }
-  .pb .app {
-    margin-top: 20px;
+  .pbx .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "ch" "mk" "en" "hi" "wr";
   }
-  .pb .bar {
-    padding: 10px;
-    gap: 6px;
+  .pbx .tm {
+    display: none;
   }
-  .pb .tabs {
+  .pbx .pn {
+    border-right: 0;
+  }
+  .pbx .ch {
+    min-height: 240px;
+  }
+  .pbx .side {
+    min-height: 150px;
+  }
+  .pbx .hi {
+    border-bottom: 1px solid var(--line);
+  }
+  .pbx .ctl {
+    margin-left: 0;
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 3px;
   }
-  .pb .tabs button {
-    padding: 5px 3px;
-    font-size: 13px;
-    line-height: 1.25;
-    white-space: normal;
+  .pbx .ctl button {
+    flex: 1;
+    min-height: 44px;
   }
-  .pb .say {
-    padding: 13px 13px 0;
-    font-size: 15px;
+  .pbx .flow {
+    padding: 10px 8px;
   }
-  .pb .foot {
-    margin: 6px 13px 2px;
-  }
-  .pb .l,
-  .pb .r {
-    padding: 14px 12px;
-  }
-  .pb .log {
-    min-height: 0;
-  }
-  .pb .pb-top {
-    gap: 8px;
-  }
-  .pb .pb-top small {
+  .pbx .node {
+    min-width: 0;
+    padding: 7px 5px;
+    flex: 1 1 0;
     font-size: 12px;
+    line-height: 1.2;
+    display: grid;
+    place-items: center;
   }
-  .pb .pb-top b {
-    font-size: 22px;
+  .pbx .wire {
+    flex: 0 0 8px;
+    min-width: 8px;
   }
-  .pb .odds {
-    font-size: 14px;
-  }
-  .pb #pb-rc {
-    height: 245px;
-  }
-  .pb .key {
-    flex-direction: column;
-  }
-  .pb .row {
-    grid-template-columns: 86px 1fr 40px;
-    gap: 6px;
+  .pbx .wire.live::after {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pb .odds div {
-    transition: none;
+  .pbx *,
+  .pbx *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
-.pb .window-label {
-  margin: 0 0 8px;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 600;
+
+.pbx {
+  padding: 0;
+  max-width: none;
+  --mute: #abb8ca;
+  --dn: #ff5773;
 }
-@media (max-width: 780px) {
-  .pb .bar {
+.pbx > h2 {
+  font-size: clamp(28px, 3vw, 38px);
+}
+.pbx > p {
+  font-size: 16px;
+  max-width: 80ch;
+}
+.pbx .app {
+  margin-top: 18px;
+}
+.pbx .grid {
+  padding: 0;
+  margin: 0;
+  gap: 0;
+}
+.pbx .pn h3 {
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.pbx .tm li b {
+  color: var(--mute);
+}
+.pbx .ctl button {
+  min-height: 44px;
+  font-size: 13px;
+}
+.pbx:not(.playing) *,
+.pbx:not(.playing) *::after {
+  animation-play-state: paused !important;
+  transition: none;
+}
+.pbx .ctl button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+@media (max-width: 620px) {
+  .pbx .grid {
+    grid-template-areas: "ch" "mk" "en" "hi" "tm" "wr";
+  }
+  .pbx .tm {
+    display: block;
+  }
+  .pbx .tm ol {
+    height: 95px;
+  }
+  .pbx .top {
+    padding: 10px;
+    gap: 8px 12px;
+  }
+  .pbx .node {
+    overflow-wrap: anywhere;
+    padding: 6px 1px;
+  }
+  .pbx .ctl button {
+    padding: 6px 3px;
+  }
+  .pbx .pn,
+  .pbx .tm ol,
+  .pbx .hi {
+    min-width: 0;
+  }
+  .pbx .flow {
+    margin: 0;
+    gap: 1px;
+  }
+  .pbx .wire {
+    min-width: 3px;
+    flex-basis: 3px;
+  }
+  .pbx .ch {
+    min-height: 195px;
+  }
+  .pbx .side {
+    min-height: 120px;
+  }
+  .pbx .top .stat b {
+    font-size: 13px;
+  }
+  .pbx .top .stat {
+    min-width: 40%;
+  }
+  .pbx .top .logo {
+    margin-right: auto;
+  }
+  .pbx .top .dry {
+    margin-right: 18%;
+  }
+}
+.pbx .side.held em span {
+  color: #06110c;
+}
+.pbx #pb-hist:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+@media (max-width: 620px) {
+  .pbx .cd {
+    padding-block: 2px;
+  }
+  .pbx .cd b {
+    font-size: 22px;
+  }
+  .pbx .mk .side {
+    min-height: 96px;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    padding: 6px 10px;
+    gap: 0;
   }
-  .pb #pb-go {
-    min-width: 58px;
-    padding: 5px;
-    font-size: 13px;
+  .pbx .side b,
+  .pbx .side em {
+    grid-column: 1/-1;
   }
-  .pb .tabs button {
-    padding-inline: 2px;
-    font-size: 12px;
+  .pbx .side b {
+    font-size: 25px;
   }
-}
-@media (max-width: 359px) {
-  .pb .bar {
-    grid-template-columns: minmax(0, 1fr);
+  .pbx .side svg {
+    width: 25px;
+    height: 23px;
   }
-  .pb #pb-go {
-    width: 100%;
-    min-height: 36px;
+  .pbx .dir {
+    padding: 8px;
+    font-size: 24px;
+    min-height: 42px;
   }
-  .pb .odds {
-    font-size: 13px;
+  .pbx .tr {
+    padding: 4px 0;
+  }
+  .pbx .sig {
+    margin-top: 9px;
+  }
+  .pbx .scale {
+    margin: 4px 4px 16px;
+  }
+  .pbx .en {
+    height: 228px;
+  }
+  .pbx .tm ol {
+    height: 75px;
+  }
+  .pbx #pb-hist {
+    height: 62px;
+    overflow: auto;
+  }
+  .pbx .wr {
+    min-height: 176px;
+  }
+  .pbx .top .dry {
+    margin-right: 0;
+  }
+  .pbx .top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 5px;
   }
-  .pb .odds div {
-    padding: 7px 6px;
+  .pbx .top .dry {
+    justify-self: end;
+  }
+  .pbx .top .stat + .stat {
+    text-align: right;
+  }
+  .pbx .ctl {
+    grid-column: 1/-1;
+  }
+  .pbx .flow {
+    height: 64px;
+  }
+  .pbx .node {
+    letter-spacing: -0.04em;
   }
 }

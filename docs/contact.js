@@ -18,6 +18,7 @@ export function fieldError(name, value, invalidEmail = false) {
   return "";
 }
 export function initContact(container, prepareDelivery) {
+  if (!prepareDelivery) return;
   container.innerHTML = `<form method="post" novalidate aria-label="Professional contact">
  ${fields
    .map(([id, title, type, auto, len, optional]) => {

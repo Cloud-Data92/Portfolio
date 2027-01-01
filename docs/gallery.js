@@ -24,7 +24,7 @@ export const findings = {
   ],
   map: [
     "Geographic analysis",
-    "Where do deliveries run late?",
+    "The Near West Side had the highest late rate at 19.7%.",
     "Select a Chicago community to inspect its delivery volume and late rate together.",
   ],
 };
