@@ -5,28 +5,28 @@ import { icon } from "./icons.js";
 export const findings = {
   pipeline: [
     "Data quality",
-    "Ten records were wrong despite matching totals.",
-    "In this separate Tableau dataset, the December 12 Orders load has five missing IDs and five unexpected ones.",
+    "Delivery pipeline health",
+    "Daily checks on orders, slots, webhooks and carrier invoices. The Dec 12 orders matched on count and dollars, but 10 records were wrong.",
   ],
   contribution: [
     "Unit economics",
-    "Sales rose 13.3% while contribution fell $8,968.",
-    "Follow the Q4 waterfall, then adjust the Marketplace fee to see which products absorb the cost.",
+    "Contribution margin",
+    "Q4 contribution fell 3.9% on 13% more sales. The slider tests the Marketplace fee.",
   ],
   commerce: [
     "Commerce",
-    "Higher sales came with a thinner margin.",
-    "Switch from net sales to gross margin and compare Marketplace with the other channels.",
+    "E-commerce performance",
+    "Sales, orders and margin by channel, 2025 vs 2024.",
   ],
   delivery: [
     "Carrier performance",
-    "A 91.34% network average hid a local gap.",
-    "Select Carrier C on the West Side. Just 74.98% of its deliveries arrived on time there.",
+    "Last-mile delivery",
+    "On-time rate by zone and carrier. Carrier C is at 75% on the West Side, against 91% overall.",
   ],
   map: [
     "Geographic analysis",
-    "The Near West Side had the highest late rate at 19.7%.",
-    "Select a Chicago community to inspect its delivery volume and late rate together.",
+    "Late deliveries by community",
+    "Late rate across Chicago’s 77 communities, by carrier. The Near West Side is highest at 19.7%.",
   ],
 };
 const order = ["pipeline", "commerce", "contribution", "delivery", "map"];
