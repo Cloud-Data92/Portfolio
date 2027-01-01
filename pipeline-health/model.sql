@@ -1,8 +1,8 @@
 -- One run per feed/day. Source keys are globally unique in this fixture.
 CREATE TABLE dim_feed AS SELECT * FROM (
     VALUES
-        ('Orders', 45), ('Payments', 30), ('Refunds', 60), ('Dispatch', 45)
-) t (Feed, Sla);
+        ('Orders', 45, 6), ('Slots', 60, 7), ('Webhooks', 45, 8), ('Invoices', 30, 8)
+) t (Feed, Sla, Seed);
 
 CREATE TABLE dim_day AS
 SELECT
@@ -19,10 +19,10 @@ FROM (
         RunDate,
         Feed,
         left(Feed, 1) || printf('%02d', DayNo) AS RunID,
-        Sla - 6 - ((DayNo * 7 + length(Feed)) % 15) +
+        Sla - 6 - ((DayNo * 7 + Seed) % 15) +
         CASE
-            WHEN Feed = 'Refunds' AND DayNo BETWEEN 15 AND 19 THEN 44
-            WHEN Feed = 'Payments' AND DayNo IN (5, 20) THEN 25 ELSE 0
+            WHEN Feed = 'Slots' AND DayNo BETWEEN 15 AND 19 THEN 44
+            WHEN Feed = 'Invoices' AND DayNo IN (5, 20) THEN 25 ELSE 0
         END AS LagMin
     FROM dim_day CROSS JOIN dim_feed
 );
@@ -32,12 +32,13 @@ SELECT
     RunID,
     RunID || '-' || printf('%03d', n) AS EventID,
     n,
-    100 + ((n * 1711 + DayNo * 373 + length(Feed)) % 30000) AS cents,
+    100 + ((n * 1711 + DayNo * 373 + Seed) % 30000) AS cents,
     RunDate + ((n * 137) % 1200) * interval 1 minute AS occurred
-FROM fact_run JOIN dim_day USING (RunDate), range(1, 261) x (n)
+FROM fact_run JOIN dim_day USING (RunDate) JOIN dim_feed USING (Feed),
+    range(1, 261) x (n)
 WHERE n <= (CASE Feed
-    WHEN 'Refunds' THEN 60 WHEN 'Orders' THEN 210
-    WHEN 'Payments' THEN 200 ELSE 160
+    WHEN 'Slots' THEN 60 WHEN 'Orders' THEN 210
+    WHEN 'Invoices' THEN 200 ELSE 160
 END) + DayNo % 13;
 
 -- Repeat deliveries have independent receipt IDs. Earliest receipt wins, then ID.
@@ -47,11 +48,11 @@ SELECT
     EventID,
     EventID || '.1' AS ReceiptID,
     occurred + (CASE
-        WHEN (RunID LIKE 'R1%' AND n % 9 = 0) THEN 162
+        WHEN (RunID LIKE 'S1%' AND n % 9 = 0) THEN 162
         WHEN n % 107 = 0 THEN 128 ELSE 4 + n % 65
     END) * interval 1 minute AS arrived,
     CASE
-        WHEN n = 29 AND RunID IN ('P05', 'P20', 'D21') THEN NULL ELSE cents
+        WHEN n = 29 AND RunID IN ('I05', 'I20', 'W21') THEN NULL ELSE cents
     END AS amount
 FROM fact_source
 UNION ALL
@@ -62,7 +63,7 @@ SELECT
     occurred + interval 95 minute,
     cents
 FROM fact_source
-WHERE (RunID = 'O12' AND n <= 40) OR (RunID LIKE 'D%' AND n = 4);
+WHERE (RunID = 'O12' AND n <= 40) OR (RunID LIKE 'W%' AND n = 4);
 
 CREATE VIEW ranked AS SELECT
     *,
@@ -75,10 +76,10 @@ CREATE TABLE fact_target AS
 SELECT
     RunID,
     EventID,
-    amount + IF(RunID = 'P20' AND n = 7, 500, 0) AS booked
+    amount + IF(RunID = 'I20' AND n = 7, 500, 0) AS booked
 FROM ranked JOIN fact_source USING (RunID, EventID)
 WHERE
-    seq = 1 AND amount IS NOT NULL AND NOT (RunID IN ('O12', 'R17') AND n <= 5)
+    seq = 1 AND amount IS NOT NULL AND NOT (RunID IN ('O12', 'S17') AND n <= 5)
 UNION ALL SELECT
     RunID,
     'X12-' || printf('%03d', n),
@@ -101,8 +102,8 @@ FROM fact_source FULL JOIN fact_target USING (RunID, EventID);
 CREATE TABLE dim_rule AS SELECT * FROM (
     VALUES
         ('Freshness'), ('Late arrival'),
-        ('Replay'),
-        ('Null amount'),
+        ('Duplicate'),
+        ('Blank amount'),
         ('Missing'),
         ('Unexpected'),
         ('Value mismatch')
@@ -129,15 +130,15 @@ UNION ALL
 SELECT
     RunID,
     ReceiptID,
-    'Replay',
-    'Extra receipt'
+    'Duplicate',
+    'Duplicate receipt'
 FROM ranked
 WHERE seq > 1
 UNION ALL
 SELECT
     RunID,
     EventID,
-    'Null amount',
+    'Blank amount',
     'Quarantined'
 FROM ranked
 WHERE seq = 1 AND amount IS NULL
@@ -174,7 +175,7 @@ WITH rec AS (
 checks AS (SELECT
     RunID,
     countif(Hits > 0) AS Failed,
-    max(IF(Rule = 'Replay', Hits, 0)) AS Repeats,
+    max(IF(Rule = 'Duplicate', Hits, 0)) AS Repeats,
     max(IF(Rule = 'Late arrival', Hits, 0)) AS Late
 FROM fact_check
 GROUP BY RunID)

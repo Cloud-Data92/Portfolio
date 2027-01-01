@@ -6,7 +6,7 @@ On December 12, the Orders load finished six minutes early. Source and target ea
 
 [Open the live dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth)
 
-The dashboard has one tile per load and opens on this one. Click any other tile to see its verdict and the records behind it.
+The dashboard covers four delivery feeds: orders, slots, webhooks and carrier invoices. It has one tile per load and opens on this one. Click any other tile to see its verdict and the records behind it.
 
 ## What it checks
 
@@ -15,8 +15,8 @@ The dashboard has one tile per load and opens on this one. Click any other tile 
 | Freshness | A feed publishes after its deadline |
 | Missing, Unexpected | A record ID exists on only one side |
 | Value mismatch | IDs match but amounts differ |
-| Null amount | The first receipt has no amount, so it is quarantined |
-| Replay | The same event is received more than once |
+| Blank amount | The first receipt has no amount, so it is quarantined |
+| Duplicate | The same event is received more than once |
 | Late arrival | A record first arrives more than 120 minutes after it happened |
 
 Across 112 loads, 105 met their deadline and 140 of 784 checks failed. The target ended eight rows short, but 19 records were actually wrong. That difference is why the model compares records, not totals.

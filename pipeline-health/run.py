@@ -45,7 +45,7 @@ for run, feed, day, cutoff, published in rows(
     assert run not in run_ids and day.day == int(run[1:]) and feed.startswith(run[0])
     run_ids.add(run)
     assert source[run].keys() == receipts[run].keys()
-    sla = dict(Orders=45, Payments=30, Refunds=60, Dispatch=45)[feed]
+    sla = dict(Orders=45, Slots=60, Webhooks=45, Invoices=30)[feed]
     minutes = int((published - cutoff).total_seconds() / 60)
     over = minutes - sla
 
@@ -59,12 +59,12 @@ for run, feed, day, cutoff, published in rows(
     for event, (amount, ts) in source[run].items():
         first, *rest = sorted(receipts[run][event])
         for _, rid, _ in rest:
-            fail("Replay", rid, "Extra receipt")
+            fail("Duplicate", rid, "Duplicate receipt")
         if first[0] - ts > timedelta(hours=2):
             fail("Late arrival", event, f"{(first[0]-ts)//timedelta(minutes=1)} min > 120")
         if first[2] is None:
             assert event not in target[run]
-            fail("Null amount", event, "Quarantined")
+            fail("Blank amount", event, "Quarantined")
         actual = target[run].get(event)
         if actual is None:
             fail("Missing", event, f"{amount/100:.2f} → —")
@@ -74,20 +74,20 @@ for run, feed, day, cutoff, published in rows(
         fail("Unexpected", event, f"— → {target[run][event]/100:.2f}")
     diff = sum(target[run].values()) - sum(v[0] for v in source[run].values())
     expected[run] = (int(over <= 0), over, sum(r == run for r, _ in checks),
-                     checks[run, "Replay"], checks[run, "Late arrival"],
+                     checks[run, "Duplicate"], checks[run, "Late arrival"],
                      len(source[run]), len(target[run]),
                      sum(checks[run, k] for k in ("Missing", "Unexpected", "Value mismatch")), diff)
 assert run_ids == set(source) == set(target) == set(receipts) and len(run_ids) == 112
 assert len(details) == 267
 assert expected["O12"][5] == expected["O12"][6] and expected["O12"][7:] == (10, 0)
 assert checks["O12", "Missing"] == checks["O12", "Unexpected"] == 5
-assert checks["P20", "Value mismatch"] == 1
+assert checks["I20", "Value mismatch"] == 1
 assert expected["O12"][:2] == (1, -6) and expected["O12"][5] == 222
-assert source["P20"]["P20-007"][0] == 19545 and target["P20"]["P20-007"] == 20045
+assert source["I20"]["I20-007"][0] == 19545 and target["I20"]["I20-007"] == 20045
 assert all(source["O12"][f"O12-{i:03d}"][0] == target["O12"][f"X12-{i:03d}"] for i in range(1,6))
-assert all(rule in {"Replay", "Freshness", "Late arrival", "Unexpected", "Value mismatch",
-                    "Missing", "Null amount"} for _, rule, _ in details)
-print("PASS  Full key and amount comparison, balanced substitution, quarantines and replays")
+assert all(rule in {"Duplicate", "Freshness", "Late arrival", "Unexpected", "Value mismatch",
+                    "Missing", "Blank amount"} for _, rule, _ in details)
+print("PASS  Full key and amount comparison, balanced substitution, quarantines and duplicates")
 
 result = rows("select RunID, Rule, Record, Evidence from dashboard where Kind='Detail'")
 assert len(result) == len(details) and all(details[r, k, e] == v for r, k, e, v in result)
