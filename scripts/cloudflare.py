@@ -68,6 +68,11 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=86400
   Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'; object-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' """ + " ".join(hashes) + "\n"
+        # Keep HTML unchanged at the edge, including the script allowlist.
+        # Leave JS, fonts and the replay data eligible for compression.
+        for page in output.rglob("*.html"):
+            path = "/" + page.relative_to(output).with_suffix("").as_posix()
+            headers += path.removesuffix("index") + "\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n"
         (output / "_headers").write_text(headers)
         bundle.write(output / "_headers", "_headers")
         # Workers Static Assets matches redirects by path. Isolate the alias
