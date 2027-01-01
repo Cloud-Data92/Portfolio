@@ -1,4 +1,5 @@
-import { initSystems } from "./systems.js";
+import { initFlights, initAlerts } from "./systems.js";
+import { initNetwork } from "./network.js";
 import { initPolyBot } from "./polybot.js";
 import { initContact } from "./contact.js";
 import { initWork } from "./story.js";
@@ -26,8 +27,10 @@ document.querySelector("#tableau-overview").innerHTML = [
     </a>`;
   })
   .join("");
+initNetwork(document.querySelector("#network"));
 initPolyBot(document.querySelector("#polybot"));
-initSystems();
+initFlights(document.querySelector("#aviation-demo"));
+initAlerts(document.querySelector("#news-demo"));
 document.querySelector("#tableau-profile").href = tableau;
 try {
   const data = ledger(await read("ledger.json", "json"));

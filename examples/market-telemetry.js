@@ -6,7 +6,7 @@ import {
   marketEvents,
 } from "../docs/replays.js";
 
-import { player } from "../docs/systems.js";
+import { player } from "./player.js";
 
 export function initMarket(root) {
   const $ = (s) => root.querySelector("#m-" + s);

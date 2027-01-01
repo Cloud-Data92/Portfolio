@@ -149,69 +149,57 @@ export function newsState(n) {
     return { ...event, title, published, key, status, detail };
   });
 }
-// Non-geographic, fabricated coordinates for civilian sample aircraft.
+// Invented civilian paths in screen space. Every path enters and leaves beyond
+// the frame, so a continuous loop never makes an aircraft jump into view.
+export const MAP = { width: 720, height: 378 };
 export const flightTracks = [
   {
     id: "DEMO 01",
-    name: "Sample aircraft A",
-    color: "#17668b",
-    start: [125, 300],
-    end: [524, 95],
-    curve: -22,
+    color: "#1455c8",
+    path: [[-60, 300], [190, 292], [380, 96], [790, 52]],
+    offset: 0.34,
+    climb: [6200, 9400, 11800, 12000],
   },
   {
     id: "DEMO 02",
-    name: "Sample aircraft B",
-    color: "#9a5a18",
-    start: [609, 332],
-    end: [195, 135],
-    curve: 24,
+    color: "#b3480c",
+    path: [[780, 268], [560, 214], [430, 318], [-60, 168]],
+    offset: 0.18,
+    climb: [12400, 11900, 8600, 4100],
   },
   {
     id: "DEMO 03",
-    name: "Sample aircraft C",
-    color: "#24755e",
-    start: [171, 68],
-    end: [648, 209],
-    curve: -54,
+    color: "#0b7565",
+    path: [[96, -60], [150, 150], [420, 20], [780, 196]],
+    offset: 0.6,
+    climb: [8800, 9000, 9000, 9000],
   },
 ];
-export function flightPosition(track, n) {
-  const t = (Math.max(1, Math.min(12, n)) - 1) / 11;
-  const x = track.start[0] + (track.end[0] - track.start[0]) * t;
-  const y =
-    track.start[1] +
-    (track.end[1] - track.start[1]) * t +
-    Math.sin(t * Math.PI) * track.curve;
-  const heading =
-    (Math.atan2(
-      track.end[1] -
-        track.start[1] +
-        Math.cos(t * Math.PI) * track.curve * Math.PI,
-      track.end[0] - track.start[0],
-    ) *
-      180) /
-      Math.PI +
-    90;
-  return { x, y, heading };
-}
-export function flightReading(i, n) {
-  const altitude = [
-    [38, 48, 59, 70, 81, 89, 92, 92, 87, 78, 68, 55],
-    [89, 93, 96, 96, 96, 95, 88, 81, 72, 63, 51, 40],
-    [47, 58, 68, 78, 86, 94, 103, 109, 109, 109, 106, 98],
-  ][i];
-  const diff = n === 1 ? 0 : altitude[n - 1] - altitude[n - 2];
+export function flightAt(track, time) {
+  const t = (((time + track.offset) % 1) + 1) % 1,
+    u = 1 - t;
+  const [a, b, c, d] = track.path;
+  const at = (i) =>
+    u ** 3 * a[i] + 3 * u * u * t * b[i] + 3 * u * t * t * c[i] + t ** 3 * d[i];
+  const slope = (i) =>
+    3 * u * u * (b[i] - a[i]) + 6 * u * t * (c[i] - b[i]) + 3 * t * t * (d[i] - c[i]);
   return {
-    height: altitude[n - 1] * 100,
-    phase:
-      n === 1
-        ? "First fix"
-        : diff > 0
-          ? "Climbing"
-          : diff < 0
-            ? "Descending"
-            : "Level",
-    time: clock(60 + 5 * (n - 1)),
+    t,
+    x: at(0),
+    y: at(1),
+    heading: (Math.atan2(slope(1), slope(0)) * 180) / Math.PI + 90,
   };
+}
+// Smooth interpolation between four sample heights, in feet.
+export function flightHeight(track, t) {
+  const p = Math.max(0, Math.min(1, t)) * (track.climb.length - 1);
+  const i = Math.min(track.climb.length - 2, Math.floor(p)),
+    f = p - i;
+  return (
+    track.climb[i] + (track.climb[i + 1] - track.climb[i]) * f * f * (3 - 2 * f)
+  );
+}
+export function flightPhase(track, t) {
+  const change = flightHeight(track, t + 0.02) - flightHeight(track, t - 0.02);
+  return change > 25 ? "Climbing" : change < -25 ? "Descending" : "Level";
 }

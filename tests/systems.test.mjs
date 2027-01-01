@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  flightReading,
+  MAP,
   flightTracks,
-  flightPosition,
+  flightAt,
+  flightHeight,
+  flightPhase,
   setWriter,
   marketEvents,
   marketState,
@@ -27,14 +29,15 @@ test("public-news replay deduplicates story keys and suppresses stale reports", 
   assert.equal(rows.filter((r) => r.status === "Stale").length, 1);
   assert.equal(newsState(4).filter((r) => r.status === "Preview").length, 3);
 });
-test("fictional flight replay is bounded and progresses through sample geometry", async () => {
-  const { flightTracks, flightPosition } = await import("../docs/replays.js");
-  const t = flightTracks[0];
-  assert.deepEqual([flightPosition(t, 1).x, flightPosition(t, 1).y], t.start);
-  assert.equal(flightPosition(t, 12).x, t.end[0]);
-  assert.ok(Math.abs(flightPosition(t, 12).y - t.end[1]) < 0.001);
-  assert.equal(flightPosition(t, 99).x, t.end[0]);
-  assert.notEqual(flightPosition(t, 4).x, flightPosition(t, 5).x);
+test("fictional flights enter and leave beyond the frame, so the loop never jumps", () => {
+  const outside = ([x, y]) => x < 0 || x > MAP.width || y < 0 || y > MAP.height;
+  for (const track of flightTracks) {
+    assert.match(track.id, /^DEMO \d\d$/);
+    assert.ok(outside(track.path[0]) && outside(track.path.at(-1)));
+    const start = flightAt(track, -track.offset);
+    assert.ok(Math.hypot(start.x - track.path[0][0], start.y - track.path[0][1]) < 0.01);
+    assert.deepEqual(flightAt(track, 0.25), flightAt(track, 1.25));
+  }
 });
 test("each receipt has one disposition and seeking produces identical state", () => {
   assert.equal(marketEvents.length, 36);
@@ -77,20 +80,18 @@ test("RSS and JSON headlines normalize before duplicate checks and source cooldo
   );
   for (const row of rows) assert.deepEqual(newsState(row.tick).at(-1), row);
 });
-test("all civilian observations share timestamps, and flight phases match recorded heights", () => {
-  for (let n = 1; n <= 12; n++) {
-    const time = flightReading(0, n).time;
-    for (let i = 0; i < 3; i++) {
-      const r = flightReading(i, n);
-      assert.equal(r.time, time);
-      if (n === 1) continue;
-      const diff = r.height - flightReading(i, n - 1).height;
+test("altitude stays within the sample range and matches the stated phase", () => {
+  for (const track of flightTracks)
+    for (let n = 1; n < 50; n++) {
+      const t = n / 50;
+      const height = flightHeight(track, t);
+      assert.ok(height >= Math.min(...track.climb) && height <= Math.max(...track.climb));
+      const change = flightHeight(track, t + 0.02) - flightHeight(track, t - 0.02);
       assert.equal(
-        r.phase,
-        diff > 0 ? "Climbing" : diff < 0 ? "Descending" : "Level",
+        flightPhase(track, t),
+        change > 25 ? "Climbing" : change < -25 ? "Descending" : "Level",
       );
     }
-  }
 });
 
 test("writer overrides preserve past receipts and drain the queue in order", () => {
@@ -111,13 +112,32 @@ test("writer overrides preserve past receipts and drain the queue in order", () 
   assert.equal(marketState(36, held).late, 3);
   assert.equal(marketState(36, held).duplicates, 3);
 });
-test("the map's synthetic tracks stay visible and separated between reports", () => {
-  for (let k = 0; k <= 110; k++) {
-    const points = flightTracks.map((t) => flightPosition(t, 1 + k / 10));
-    for (const [i, p] of points.entries()) {
-      assert.ok(p.x >= 20 && p.x <= 700 && p.y >= 20 && p.y <= 358);
-      for (const q of points.slice(i + 1))
-        assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 36);
-    }
+test("at least two fictional flights stay on the map and none overlap", () => {
+  for (let k = 0; k < 400; k++) {
+    const shown = flightTracks
+      .map((track) => flightAt(track, k / 400))
+      .filter((p) => p.x > 0 && p.x < MAP.width && p.y > 0 && p.y < MAP.height);
+    assert.ok(shown.length >= 2);
+    for (const [i, p] of shown.entries())
+      for (const q of shown.slice(i + 1))
+        assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 60);
   }
+});
+
+import { alertView, alertReason } from "../docs/systems.js";
+test("the alert feed posts a story only after its check, and never posts a held story", () => {
+  let previous = 0;
+  const { last } = alertView(0);
+  assert.equal(last, newsEvents.length * 3 - 1);
+  for (let step = 0; step <= last; step++) {
+    const { beat, current, sent, rows } = alertView(step);
+    assert.ok(sent.every((row) => row.status === "Preview"));
+    if (beat < 2) assert.ok(!sent.includes(current));
+    assert.ok(sent.length >= previous);
+    previous = sent.length;
+    if (current.status !== "Preview") assert.match(alertReason(current, rows), /Held back/);
+  }
+  assert.equal(previous, 10);
+  const repeat = alertView(2 * 3 + 2);
+  assert.equal(alertReason(repeat.current, repeat.rows), "Same story as 09:02:00. Held back.");
 });

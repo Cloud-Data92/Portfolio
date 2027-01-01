@@ -2,19 +2,6 @@
 // keyboard navigation must never depend on an animation completing.
 export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
-  (() => {
-    const s = document.querySelector(".career-steps");
-    s.classList.add("wait");
-    new IntersectionObserver(
-      (e, o) => {
-        if (e[0].isIntersecting) {
-          s.classList.remove("wait");
-          o.disconnect();
-        }
-      },
-      { threshold: 0.4 },
-    ).observe(s);
-  })();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   // A passive reading indicator never hijacks scrolling or changes URL/history.
   const header = document.querySelector("header");

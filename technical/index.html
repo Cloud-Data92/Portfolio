@@ -8,7 +8,7 @@
     <title>Matthew Cicco</title>
     <meta
       name="description"
-      content="Matthew Cicco on solving data problems and building independent projects."
+      content="SQL models, tests and code by Matthew Cicco, using synthetic data."
     />
     <style>
       @font-face {
@@ -67,8 +67,22 @@
         margin: 0 0 14px;
         max-width: 62ch;
       }
+      .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+      .links .main {
+        background: #1e57d9;
+        color: #fff;
+        border-radius: 8px;
+        padding: 0 18px;
+        font-weight: 600;
+        text-decoration: none;
+      }
       .links {
         display: flex;
+        align-items: center;
         flex-wrap: wrap;
         gap: 6px 22px;
         margin-top: 18px;
@@ -141,18 +155,18 @@
           height="260"
         />
         <div>
-          <h1>Hi, I'm Matthew.</h1>
+          <h1>Matthew Cicco</h1>
           <p>
-            I'm a data analyst. I spent nearly seven years working on delivery
-            data at a national retailer, starting as a contractor and leaving as
-            a logistics manager.
+            I work in data modeling and systems integration. I spent nearly seven
+            years in final-mile delivery at a national retailer, from flatbed and
+            box trucks to car and van.
           </p>
           <p>
-            I work mostly in SQL, BigQuery and Tableau. Outside work, I build
-            things to find out how they work.
+            I work mostly in SQL, BigQuery and Tableau. The code here uses
+            synthetic data, and you can run it yourself.
           </p>
           <div class="links">
-            <a href="https://matthewcicco.com/">Portfolio</a
+            <a class="main" href="https://matthewcicco.com/">See my portfolio</a
             ><a href="https://www.linkedin.com/in/matthew-cicco/">LinkedIn</a
             ><a
               href="https://public.tableau.com/app/profile/matthew.cicco/vizzes"
@@ -161,60 +175,27 @@
           </div>
         </div>
       </div>
-      <h2>How I solve problems</h2>
-      <p>
-        When two reports disagree, I pick one record and follow it from the
-        source to the dashboard until I find where it changed.
-      </p>
-      <p>
-        That's how I found six months of incorrect delivery charges. I matched
-        invoices to delivery records, and the company recovered about $500K in a
-        one-time adjustment.
-      </p>
-      <h2>Things I've built</h2>
-      <dl>
-        <dt><a href="https://matthewcicco.com/#polybot">PolyBot</a></dt>
-        <dd>
-          I built a bot for Polymarket that could copy traders or estimate its
-          own odds. The bot is offline. The walkthrough uses simulated rounds.
-        </dd>
-        <dt><a href="https://matthewcicco.com/#news">News monitor</a></dt>
-        <dd>
-          Inspired by World Monitor, I scheduled breaking-news checks every 15
-          minutes and formatted alerts for Discord.
-        </dd>
-        <dt><a href="https://matthewcicco.com/#aircraft">Flight map</a></dt>
-        <dd>
-          I plotted aircraft on a map. The version on my site uses fictional
-          civilian flights.
-        </dd>
-      </dl>
-      <p style="margin-top: 16px">
-        I decide what these should do, test them and work out what to fix. AI
-        helps me write the code.
-      </p>
       <h2>Code</h2>
-      <ul>
-        <li>
-          <a href="https://github.com/Cloud-Data92/Portfolio">Repository</a>
-        </li>
-        <li>
-          <a
-            href="https://github.com/Cloud-Data92/Portfolio/tree/main/models/scenarios/"
-            >SQL models</a
-          >
-        </li>
-        <li>
-          <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/tests"
-            >Tests</a
-          >
-        </li>
-        <li>
-          <a href="https://github.com/Cloud-Data92/Portfolio#run-locally"
-            >Run it locally</a
-          >
-        </li>
-      </ul>
+      <dl>
+        <dt><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/models/scenarios/">SQL models</a></dt>
+        <dd>Billing, capacity, batch checks and margin, built in DuckDB.</dd>
+        <dt><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/warehouse/">Warehouse recovery</a></dt>
+        <dd>Loads a failed batch again without creating duplicates.</dd>
+        <dt><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/contribution-margin/dbt">dbt project</a></dt>
+        <dd>A personal project with data tests.</dd>
+        <dt><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/tests">Tests</a></dt>
+        <dd>Checks for the SQL, replays and published files.</dd>
+        <dt><a href="https://github.com/Cloud-Data92/Portfolio#run-locally">Run it locally</a></dt>
+        <dd>Python, Node and Make. No accounts or keys.</dd>
+      </dl>
+      <h2>Personal projects</h2>
+      <p>
+        <a href="https://matthewcicco.com/#polybot">PolyBot</a>,
+        <a href="https://matthewcicco.com/#aircraft">flight map</a> and
+        <a href="https://matthewcicco.com/#news">news alerts</a> have simulated
+        demos on my site. I decide what these should do, test them and work out
+        what to fix. AI helps me write the code.
+      </p>
     </main>
   </body>
 </html>

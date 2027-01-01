@@ -19,7 +19,7 @@
       content="Explore Matthew Cicco’s interactive SQL, reporting and integration case studies with reproducible synthetic data."
     />
     <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="systems.css" />
+    <link rel="stylesheet" href="projects.css" />
     <link rel="stylesheet" href="polybot.css" />
     <script type="module" src="home.js"></script>
   </head>
@@ -28,28 +28,28 @@
     <main id="content">
       <section id="top" class="wrap hello">
         <div class="intro-head">
-          <h1>Hi, I'm Matthew.</h1>
+          <h1>Data modeling &amp;<br />systems integration.</h1>
           <p>
-            I work in analytics and systems. I managed a national program
-            handling over 20 million deliveries a year. I was responsible for
-            carrier partnerships, system integrations and performance reporting.
+            I’m Matthew. I ran a final-mile delivery program for a national
+            retailer that handled over 20 million deliveries a year. I managed
+            the carriers, system integrations and reporting.
           </p>
-          <p class="tools">
-            I model data in BigQuery and SQL Server and build dashboards in
-            Tableau.
-          </p>
+          <p class="tools">I work in BigQuery, SQL Server and Tableau.</p>
           <div class="links">
             <a class="btn" href="#lab">See my work ↓</a
-            ><a class="btn light" href="#contact">Get in touch</a>
+            ><a class="btn light" href="#about">About me</a>
           </div>
         </div>
-        <img
-          src="assets/matthew-cicco.png"
-          alt="Matthew Cicco"
-          width="400"
-          height="400"
-          fetchpriority="high"
-        />
+        <div class="network-art" aria-hidden="true">
+          <object
+            id="network"
+            data="assets/network.svg"
+            type="image/svg+xml"
+            tabindex="-1"
+            width="620"
+            height="420"
+          ></object>
+        </div>
       </section>
       <div class="career-band">
         <div class="wrap milestones" id="experience">
@@ -57,25 +57,39 @@
           <div><b>20M+</b>deliveries a year</div>
           <div><b>~$500K</b>one-time recovery</div>
         </div>
-        <section class="wrap career-steps" id="career">
-          <h2>From contractor to manager at a national retailer</h2>
-          <ol>
-            <li style="--i: 0">
-              <b>Business Analyst, contract</b><span>2019</span>
-            </li>
-            <li style="--i: 1"><b>Logistics Analyst</b><span>2020</span></li>
-            <li style="--i: 2">
-              <b>Senior Logistics Analyst</b><span>2022</span>
-            </li>
-            <li style="--i: 3">
-              <b>Manager, Logistics</b><span>2024 – Jul 2026</span>
-            </li>
-          </ol>
+        <section class="wrap program" id="career">
+          <div>
+            <h2>Nearly seven years in final-mile delivery</h2>
+            <p>
+              I started with big and bulky deliveries on flatbeds and box trucks.
+              My last two years were in car and van. In each, I worked on the
+              systems and the data behind them.
+            </p>
+          </div>
+          <dl>
+            <div>
+              <dt>Systems</dt>
+              <dd>Routing and delivery platform integrations, webhook data and testing</dd>
+            </div>
+            <div>
+              <dt>Data</dt>
+              <dd>KPI definitions, SQL models, dashboards and automated reports</dd>
+            </div>
+            <div>
+              <dt>Capacity</dt>
+              <dd>Delivery slots, market coverage and nationwide rollouts</dd>
+            </div>
+            <div>
+              <dt>Carriers and field</dt>
+              <dd>Contracts, account management, invoice audits and store support</dd>
+            </div>
+          </dl>
         </section>
       </div>
       <section class="wrap" id="lab" aria-label="My work">
         <article class="study" id="billing">
           <div>
+            <p class="kind">From my work</p>
             <h2>About $500K recovered</h2>
             <p>
               I matched carrier invoices to delivery records and found six
@@ -93,10 +107,11 @@
         </article>
         <article class="study" id="capacity">
           <div>
+            <p class="kind">From my work</p>
             <h2>A nationwide capacity rollout</h2>
             <p>
-              I used demand and market coverage to plan delivery slots. I led
-              the national rollout and built the reporting.
+              I designed slot-based delivery capacity from past demand and market
+              coverage, then rolled it out nationwide.
             </p>
             <a href="lab/?case=capacity">Plan a week of deliveries →</a>
           </div>
@@ -109,10 +124,11 @@
         </article>
         <article class="study" id="batch">
           <div>
+            <p class="kind">How I check data</p>
             <h2>216 rows.<br />12 missing IDs.</h2>
             <p>
-              I check which records arrived after a refresh. Here the totals
-              match even though 12 IDs changed.
+              Matching totals can hide wrong records. In this sample, the counts
+              and dollars agree, but 12 IDs don’t.
             </p>
             <a href="lab/?case=pipeline">Inspect the batch →</a>
           </div>
@@ -147,6 +163,24 @@
           <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
         </details>
       </section>
+      <div class="bridge" aria-hidden="true">
+        <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet">
+          <g fill="none" stroke="#6f9cf0" stroke-width="2">
+            <path pathLength="1" d="M180 18C180 110 600 70 600 200" />
+            <path pathLength="1" d="M390 42C390 120 600 90 600 200" />
+            <path pathLength="1" d="M600 24V200" />
+            <path pathLength="1" d="M810 42C810 120 600 90 600 200" />
+            <path pathLength="1" d="M1020 18C1020 110 600 70 600 200" />
+          </g>
+          <g fill="#fff" stroke="#2f66d0" stroke-width="2.5">
+            <circle cx="180" cy="18" r="6" />
+            <circle cx="390" cy="42" r="6" />
+            <circle cx="600" cy="24" r="6" />
+            <circle cx="810" cy="42" r="6" />
+            <circle cx="1020" cy="18" r="6" />
+          </g>
+        </svg>
+      </div>
       <section
         class="wrap projects"
         id="projects"
@@ -164,8 +198,9 @@
               <section class="pbx" id="polybot">
                 <h2>PolyBot</h2>
                 <p>
-                  My Python bot processed market events and logged decisions in
-                  SQLite. It’s offline.
+                  My Python bot read market prices, made decisions and logged them
+                  in SQLite. It ran on an AWS EC2 server in early 2026 and is now
+                  offline.
                 </p>
                 <div class="app" id="market-demo">
                   <div class="top">
@@ -278,397 +313,123 @@
                 </p>
               </section>
             </div>
-            <div class="replay-pair">
-              <button
-                type="button"
-                aria-expanded="false"
-                aria-controls="news-panel"
-                class="replay-tile"
-              >
-                <span class="mini-chat" aria-hidden="true"
-                  ><span class="channel-name"># &nbsp; alert-feed</span></span
-                >
-                <span class="tile-copy"
-                  ><small>Simulated Discord · Fictional news</small
-                  ><b>Public news monitor</b
-                  ><span class="tile-action">Open replay</span></span
-                >
-              </button>
-              <button
-                type="button"
-                aria-expanded="false"
-                aria-controls="flight-panel"
-                class="replay-tile"
-              >
-                <span class="mini-map" aria-hidden="true"></span>
-                <span class="tile-copy"
-                  ><small>Fictional flights · New England</small
-                  ><b>Civilian flight map</b
-                  ><span class="tile-action">Open replay</span></span
-                >
-              </button>
-            </div>
-            <details class="fold optional-news" id="news-panel">
-              <summary>Close news replay</summary>
-              <article
-                class="system-card news-card"
-                aria-labelledby="news-title"
-                id="news"
-              >
-                <div class="sys-intro">
-                  <div>
-                    <span class="project-tag"
-                      >02 &nbsp; / &nbsp; RSS, JSON and Discord</span
-                    >
-                    <h3 id="news-title">Public news monitor</h3>
+            <div class="project-pair">
+              <article class="tile" id="aircraft" aria-labelledby="flight-title">
+                <h3 id="flight-title">Flight map</h3>
+                <p>I built a map that follows aircraft between position reports.</p>
+                <div class="flights" id="aviation-demo">
+                  <div class="tile-bar">
+                    <div data-f="list" role="group" aria-label="Choose a flight"></div>
+                    <button type="button" class="play" data-f="play">Play</button>
                   </div>
-                  <p>
-                    Two sources can describe the same story. Select a receipt to
-                    see which headline reached the preview and why another was
-                    held back.
-                  </p>
-                </div>
-                <div class="sys-screen news-screen" id="news-demo">
-                  <div class="console-top">
-                    <b>✦ &nbsp; Event Monitor</b
-                    ><span>Discord simulation · dry run</span>
-                  </div>
-                  <div class="deck">
-                    <div class="sys-actions">
-                      <button
-                        id="n-play"
-                        type="button"
-                        class="sys-primary"
-                        aria-pressed="false"
-                      >
-                        Play replay
-                      </button>
-                      <button
-                        id="n-step"
-                        type="button"
-                        aria-label="Next news receipt"
-                      >
-                        Next →
-                      </button>
-                      <button
-                        id="n-reset"
-                        type="button"
-                        aria-label="Reset news receipt replay"
-                      >
-                        Reset
-                      </button>
-                    </div>
-                    <input
-                      id="n-seek"
-                      type="range"
-                      aria-label="Seek to news receipt"
-                      min="1"
-                      max="16"
-                      value="1"
-                    />
-                    <span id="n-counter"></span>
-                  </div>
-                  <ol class="news-path" aria-label="Notification pipeline">
-                    <li>RSS / JSON</li>
-                    <li>Normalize</li>
-                    <li>Check age</li>
-                    <li>Deduplicate</li>
-                    <li>Rate limit</li>
-                    <li>Format preview</li>
-                  </ol>
-                  <div class="discord-layout">
-                    <div class="discord-rail">
-                      <strong>Channels</strong>
-                      <div role="group" aria-label="News workspace channel">
-                        <button data-channel="alerts"># alert-feed</button
-                        ><button data-channel="log"># system-log</button
-                        ><button data-channel="sources"># source-status</button>
-                      </div>
-                      <label for="n-source">Source</label>
-                      <select id="n-source">
-                        <option value="">All sources</option>
-                      </select>
-                      <label for="n-category">Category</label>
-                      <select id="n-category">
-                        <option value="">All categories</option>
-                      </select>
-                      <div id="n-counts">
-                        <span>Received <b id="n-received"></b></span
-                        ><span>Fresh unique <b id="n-unique"></b></span
-                        ><span>Previews <b id="n-alerts"></b></span>
-                      </div>
-                    </div>
-                    <div class="discord-main">
-                      <div class="pair">
-                        <b id="n-heading"></b><span>Fictional feeds</span>
-                      </div>
-                      <div id="n-chat"></div>
-                    </div>
-                    <div class="routing">
-                      <div class="pair">
-                        <b>Receipt history</b><span id="n-match"></span>
-                      </div>
-                      <div
-                        class="news-tabs"
-                        role="group"
-                        aria-label="Filter alert receipts"
-                      >
-                        <button data-feed-filter="all">All</button
-                        ><button data-feed-filter="preview">Previews</button
-                        ><button data-feed-filter="filtered">Filtered</button>
-                      </div>
-                      <div id="n-feed" class="news-feed"></div>
-                      <div id="n-preview">
-                        <b id="n-title"></b>
-                        <div id="n-meta"></div>
-                        <div id="n-stage"></div>
-                        <p id="n-detail"></p>
-                      </div>
-                    </div>
-                  </div>
-                  <p class="sys-foot">
-                    All stories and sources are fictional. No notifications
-                    leave this browser.
-                  </p>
-                </div>
-                <details class="notes">
-                  <summary>How a report becomes a notification</summary>
-                  <p>
-                    Inspired by World Monitor, I chose public RSS and GDELT
-                    sources, scheduling and alert priorities for a personal
-                    Discord project. I directed the AI-assisted implementation.
-                    This fictional replay standardizes timestamps and headlines
-                    before checking for duplicates and limiting how often alerts
-                    appear.
-                  </p>
-                  <p>
-                    The example rejects reports older than a minute, suppresses
-                    repeated headlines across sources and allows one preview per
-                    source every six seconds. Filtering the display preserves
-                    the original decisions.
-                    <a href="lab/events.html"
-                      >Test cooldowns and a SQLite restart →</a
-                    >
-                  </p>
-                </details>
-              </article>
-            </details>
-          </div>
-          <details class="fold optional-map" id="flight-panel">
-            <summary>Close flight replay</summary>
-            <article
-              class="system-card aviation-card"
-              aria-labelledby="aviation-title"
-              id="aircraft"
-            >
-              <div class="sys-intro">
-                <div>
-                  <span class="project-tag"
-                    >03 &nbsp; / &nbsp; Position history</span
+                  <svg
+                    class="flight-map"
+                    viewBox="40 0 600 378"
+                    preserveAspectRatio="xMidYMid slice"
+                    role="img"
+                    aria-label="Three fictional civilian flights crossing southern New England"
                   >
-                  <h3 id="aviation-title">Civilian aircraft tracker</h3>
-                </div>
-                <p>
-                  Select a fictional flight to explore its altitude profile.
-                  Dots mark the reported positions. The map fills in the
-                  movement between them.
-                </p>
-              </div>
-              <div class="aviation-console" id="aviation-demo">
-                <div class="aviation-bar">
-                  <span>Southern New England · Fictional flights</span>
-                  <div role="group" aria-label="Map layers">
-                    <button id="a-trails" aria-pressed="true">Trails</button>
-                    <button id="a-labels" aria-pressed="true">Places</button>
-                    <button id="a-zoom" aria-pressed="false">Follow</button>
-                  </div>
-                </div>
-                <div class="aviation-body">
-                  <div class="aviation-map">
-                    <svg
-                      viewBox="0 0 720 378"
-                      role="img"
-                      aria-label="Fictional civilian tracks over southern New England"
-                      id="a-map"
-                      preserveAspectRatio="xMidYMid meet"
-                    >
-                      <defs>
-                        <filter id="map-shadow">
-                          <feDropShadow
-                            dx="0"
-                            dy="2"
-                            stdDeviation="2"
-                            flood-opacity=".2"
-                          />
-                        </filter>
-                      </defs>
-                      <image
-                        href="assets/new-england.svg"
-                        width="720"
-                        height="378"
-                      />
-                      <g
-                        id="a-places"
-                        fill="#445664"
-                        font-size="14"
-                        font-weight="540"
-                        stroke="#fff"
-                        stroke-width="3"
-                        paint-order="stroke"
-                      >
-                        <circle cx="300" cy="111" r="4" />
-                        <text x="291" y="106" text-anchor="end">Boston</text>
-                        <circle cx="154" cy="138" r="3" />
-                        <text x="154" y="157" text-anchor="middle">
-                          Worcester
-                        </text>
-                        <circle cx="231" cy="255" r="4" />
-                        <text x="221" y="260" text-anchor="end">
-                          Providence
-                        </text>
-                        <circle cx="377" cy="218" r="3" />
-                        <text x="366" y="222" text-anchor="end">Plymouth</text>
-                        <text x="448" y="316" font-size="12" letter-spacing="2">
-                          CAPE COD
-                        </text>
-                        <text
-                          x="541"
-                          y="153"
-                          font-size="12"
-                          letter-spacing="2"
-                          fill="#435e6f"
-                          stroke="none"
-                        >
-                          ATLANTIC OCEAN
-                        </text>
-                      </g>
-                      <g
-                        id="a-traces"
-                        fill="none"
-                        stroke-width="2.5"
-                        stroke-linecap="round"
-                        stroke-dasharray="none"
-                      ></g>
-                      <g id="a-planes"></g>
-                      <g transform="translate(673 28)" fill="#546c75">
-                        <path d="M0 0L-5 12 0 9 5 12Z" />
-                        <text x="-4" y="-3" font-size="10">N</text>
-                      </g>
+                    <image href="assets/new-england.svg" width="720" height="378" />
+                    <g class="places">
+                      <circle cx="300" cy="111" r="3" />
+                      <text x="309" y="107">Boston</text>
+                      <circle cx="154" cy="138" r="2.5" />
+                      <text x="154" y="156" text-anchor="middle">Worcester</text>
+                      <circle cx="231" cy="255" r="3" />
+                      <text x="222" y="259" text-anchor="end">Providence</text>
+                      <text class="sea" x="428" y="150" text-anchor="middle">ATLANTIC</text>
+                      <text class="sea" x="428" y="164" text-anchor="middle">OCEAN</text>
+                      <text class="sea" x="452" y="283" text-anchor="middle">CAPE COD</text>
+                    </g>
+                    <g data-f="routes" fill="none"></g>
+                    <g data-f="planes"></g>
+                  </svg>
+                  <div class="flight-panel">
+                    <p><b data-f="name"></b><span data-f="phase"></span></p>
+                    <p><small>Altitude</small><b><span data-f="height"></span> ft</b></p>
+                    <p class="bearing"><small>Heading</small><b data-f="heading"></b></p>
+                    <svg data-f="spark" viewBox="0 0 200 60" role="img" aria-label="Altitude along the route">
+                      <path class="area" /><path class="line" />
+                      <circle data-f="cursor" r="4.5" />
                     </svg>
-                    <div class="aviation-map-label">
-                      <span>✈</span>
-                      <span>Last report <b id="a-tick">01 / 12</b></span>
-                    </div>
                   </div>
-                  <aside
-                    class="aviation-side"
-                    aria-label="Select simulated aircraft"
-                  >
-                    <div class="flight-head">
-                      <span>CIVIL TRACKS</span><b>03</b>
-                    </div>
-                    <div id="a-flight-list"></div>
-                    <div class="flight-detail">
-                      <span id="a-flight-id"></span
-                      ><strong id="a-height"></strong>
-                      <div id="a-detail"></div>
-                    </div>
-                  </aside>
                 </div>
-                <div class="map-credit">
-                  <span>Simulated tracks · No location feed</span
-                  ><a
+                <p class="note">
+                  Simulated. Every flight is fictional.
+                  <a
                     href="https://www.naturalearthdata.com/about/terms-of-use/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    >Made with Natural Earth ↗</a
+                    >Map: Natural Earth</a
                   >
-                </div>
-                <div class="altitude">
-                  <div class="pair">
-                    <b>Altitude history</b><span>12 reports · 5 s apart</span>
-                  </div>
-                  <div
-                    id="a-history"
-                    role="group"
-                    aria-label="Inspect a flight report"
-                  ></div>
-                </div>
-                <div class="deck">
-                  <div class="sys-actions">
-                    <button
-                      id="a-play"
-                      type="button"
-                      class="sys-primary"
-                      aria-pressed="false"
-                    >
-                      Play replay
-                    </button>
-                    <button
-                      id="a-step"
-                      type="button"
-                      aria-label="Next position report"
-                    >
-                      Next →
-                    </button>
-                    <button
-                      id="a-reset"
-                      type="button"
-                      aria-label="Reset position report replay"
-                    >
-                      Reset
-                    </button>
-                  </div>
-                  <input
-                    id="a-seek"
-                    type="range"
-                    aria-label="Seek to position report"
-                    min="1"
-                    max="12"
-                    value="1"
-                  />
-                  <span id="a-counter"></span>
-                </div>
-              </div>
-              <details class="notes">
-                <summary>How the map follows a moving record</summary>
-                <p>
-                  Each aircraft keeps a stable ID across 12 fictional reports.
-                  The SVG map interpolates between reports for smooth movement.
-                  Only the numbered observations enter the history. Selecting
-                  one restores the same position for every aircraft, so you can
-                  compare tracks at a shared time. The public-domain Natural
-                  Earth basemap uses a local equirectangular projection. The
-                  paths are invented in screen space independently of the map.
-                  Follow zooms in on the selected aircraft.
                 </p>
-              </details>
-            </article>
-          </details>
+              </article>
+              <article class="tile" id="news" aria-labelledby="news-title">
+                <h3 id="news-title">News alerts</h3>
+                <p>
+                  I picked free public sources and set when an alert should reach
+                  Discord.
+                </p>
+                <div class="alerts" id="news-demo">
+                  <div class="tile-bar">
+                    <b class="channel"><span aria-hidden="true">#</span> public-news</b>
+                    <button type="button" class="play" data-n="play">Play</button>
+                  </div>
+                  <div class="check">
+                    <ol aria-label="Steps">
+                      <li class="stage">Source</li>
+                      <li class="stage">Repeat check</li>
+                      <li class="stage">Alert</li>
+                    </ol>
+                    <p class="incoming">
+                      <span data-n="from"></span><b data-n="headline"></b>
+                    </p>
+                    <p class="result" data-n="result"></p>
+                  </div>
+                  <ol class="feed" data-n="feed" aria-label="Alerts sent"></ol>
+                  <div class="timeline">
+                    <div data-n="ticks" class="ticks" aria-hidden="true"></div>
+                    <input
+                      data-n="seek"
+                      type="range"
+                      min="1"
+                      value="1"
+                      aria-label="Choose an incoming story"
+                    />
+                  </div>
+                </div>
+                <p class="note">Simulated. Sources and stories are fictional.</p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
       <section class="wrap" id="services">
         <div id="about">
-          <h2>How I solve problems</h2>
-          <p>
-            When two reports disagree, I pick one record and follow it from the
-            source to the dashboard until I find where it changed.
-          </p>
-          <p>
-            That's how I found six months of incorrect delivery charges. I
-            matched invoices to delivery records, and the company recovered
-            about $500K.
-          </p>
-          <p>
-            I also managed a team and carrier contracts. I worked with stores
-            and field teams to trace issues across connected systems.
-          </p>
+          <img
+            src="assets/matthew-cicco.png"
+            alt="Matthew Cicco"
+            width="400"
+            height="400"
+            loading="lazy"
+          />
+          <div>
+            <h2>How I solve problems</h2>
+            <p>
+              When two reports disagree, I pick one record and follow it from the
+              source to the dashboard until I find where it changed.
+            </p>
+            <p>
+              I like work that crosses teams: agreeing on what a number means,
+              building it, then making sure people can use it.
+            </p>
+          </div>
         </div>
       </section>
       <section id="contact" class="wrap">
         <h2>Get in touch.</h2>
-        <p>I’m looking for analytics, BI and logistics roles.</p>
+        <p>I’m looking for data, analytics and systems roles.</p>
         <a href="https://www.linkedin.com/in/matthew-cicco/"
           >Connect or request my résumé on LinkedIn ↗</a
         >
