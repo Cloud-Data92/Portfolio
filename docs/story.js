@@ -12,7 +12,10 @@ function sequence(root, last, ms, draw) {
   function render() {
     clearTimeout(timer);
     draw(step);
-    if (step === last) requested = false;
+    if (step === last) {
+      if (requested) root.dispatchEvent(new Event("tourend"));
+      requested = false;
+    }
     const running = requested && visible && !document.hidden;
     button.textContent = step === last ? "Replay" : running ? "Pause" : "Play";
     root.classList.toggle("running", running);
@@ -74,11 +77,12 @@ function invoices(root, rows) {
   let carrier = any,
     type = any;
   const order = [...exceptionTypes.map(([reason]) => reason), any];
+  const names = { Duplicate: "duplicate charges", "Rate variance": "rate mismatches", Missing: "missing invoices" };
   const most = Math.max(...auditInvoices(rows).groups.map((g) => Math.abs(g.variance)));
   root.innerHTML =
     bar("Invoice audit") +
-    `<div class="totals"><div><small>Charged</small><b></b></div><div><small>Expected charges</small><b></b></div><div class="net"><small>Difference</small><b></b></div></div>
-<div class="filter-line"><b class="count" aria-live="polite"></b><label>Carrier <select>${[any, ...vendors].map((v) => `<option>${v}</option>`).join("")}</select></label></div>
+    `<p class="scope" aria-live="polite"><b class="count"></b> <span></span></p><div class="totals"><div><small>Charged</small><b></b></div><div><small>Expected charges</small><b></b></div><div class="net"><small>Difference</small><b></b></div></div>
+<div class="filter-line"><span>Choose an exception</span><label>Carrier <select>${[any, ...vendors].map((v) => `<option>${v}</option>`).join("")}</select></label></div>
 <div class="types" role="group" aria-label="Filter by exception">${exceptionTypes
       .map(
         ([, label]) =>
@@ -94,7 +98,8 @@ function invoices(root, rows) {
     totals[1].textContent = money(view.contract);
     totals[2].textContent = signed(view.variance);
     root.querySelector(".count").textContent =
-      `${view.list.length.toLocaleString("en-US")} to review`;
+      `${view.list.length.toLocaleString("en-US")} ${names[type] ?? "exceptions"}`;
+    root.querySelector(".scope span").textContent = carrier === any ? "across all carriers" : `from ${carrier}`;
     view.groups.forEach((group, i) => {
       const button = buttons[i];
       button.setAttribute("aria-pressed", type === group.reason);
@@ -211,9 +216,10 @@ function records(root, signals) {
   }));
 }
 
-export function initWork(data, cases, defaults, map) {
+export function initCases(data, cases, defaults) {
   const run = (k) => cases[k].run(data, defaults(cases[k]));
   invoices(document.querySelector("#bill-demo"), run("billing").rows);
-  initSlots(document.querySelector("#slot-demo"), map, { bar, sequence });
   records(document.querySelector("#risk-demo"), run("risk").tables.signals);
 }
+export const initSlotDemo = (map) =>
+  initSlots(document.querySelector("#slot-demo"), map, { bar, sequence });

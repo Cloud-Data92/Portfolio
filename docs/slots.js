@@ -94,7 +94,7 @@ export const metrics = {
 const fields = ["booked", "slots", "used", "hours", "onTime", "done"];
 const add = (parts) =>
   Object.fromEntries(fields.map((k) => [k, sum(parts, (p) => p[k])]));
-function truck(store, day, type) {
+export function truck(store, day, type) {
   const share = 0.35 + 0.3 * roll(store.id, "flatbed");
   const flatSlots = Math.round(store.slots * share);
   const flatBooked = Math.round(
@@ -133,7 +133,7 @@ export function slotWeek(map, demand, network = "All") {
   });
 }
 
-const LAST = 4;
+const LAST = 5;
 const count = (n) => n.toLocaleString("en-US");
 const meter = ({ booked, slots }, top) =>
   `<i class="meter" aria-hidden="true" style="--slots:${(100 * slots) / top}%;--booked:${(100 * Math.min(booked, slots)) / top}%;--extra:${(100 * Math.max(0, booked - slots)) / top}%"><s></s><u></u><em></em></i>`;
@@ -164,7 +164,8 @@ export function initSlots(root, map, { bar, sequence }) {
 <div class="slot-list"><div class="slot-head"><button type="button" class="back" hidden>← Back</button><b></b><span></span></div><ol tabindex="0" aria-label="Booked and available slots"></ol></div></div>
 <div class="week-view" hidden><div class="week-scroll" tabindex="0" role="region" aria-label="Weekly chart by market"><table><thead><tr><th scope="col">Market</th>${days.map((d, i) => `<th scope="col">${d.slice(0, 3)}<small>${dates[i]}</small></th>`).join("")}<th scope="col">Week</th></tr></thead><tbody></tbody></table></div><p class="demo-note"></p></div>
 <div class="slot-controls"><div class="weekdays" role="group" aria-label="Select day">${days.map((d) => `<button type="button" aria-label="${d}">${d.slice(0, 3)}</button>`).join("")}</div>
-<label class="demand">Demand <input type="range" min="-20" max="30" value="0" aria-label="Demand change in percent"><output></output></label></div>`;
+<label class="demand">Demand <input type="range" min="-20" max="30" value="0" aria-label="Demand change in percent"><output></output></label></div>
+<p class="impact" aria-live="polite"></p>`;
   const $ = (q) => root.querySelector(q),
     $$ = (q) => [...root.querySelectorAll(q)];
   const svg = $(".us-map"),
@@ -272,6 +273,15 @@ export function initSlots(root, map, { bar, sequence }) {
     const label = (slider.value > 0 ? "+" : "") + slider.value + "%";
     $("output").textContent = label;
     slider.setAttribute("aria-valuetext", label);
+    const over = (list) => list.filter((g) => g.status === "over").length;
+    const usual = slotDay(map, day, 0);
+    const before = over(market === null ? usual.flatMap((m) => m.groups) : usual[market].groups);
+    const place = market === null ? "nationwide" : "in " + map.markets[market].name;
+    $(".impact").hidden = weekly;
+    $(".impact").innerHTML =
+      Number(slider.value) === 0
+        ? `<b>${before} of ${groups.length}</b> ZIP groups are oversold ${place}. Move demand to see what changes.`
+        : `At ${label} demand, <b>${over(groups)} of ${groups.length}</b> ZIP groups are oversold ${place}, ${over(groups) === before ? "the same as" : (over(groups) > before ? "up" : "down") + " from"} ${before}.`;
     svg.classList.toggle("by-zip", layer === "zip" || market !== null);
     svg.classList.toggle("zoomed", market !== null);
     all.forEach((m, i) => {
@@ -318,17 +328,18 @@ export function initSlots(root, map, { bar, sequence }) {
             : where
               ? `ZIP ${item.zip}<small>${item.state}</small>`
               : item.name;
-          const inner = `<span class="name" data-status="${item.status}"><i aria-hidden="true"></i>${name}</span>${meter(item, top)}<span class="amount">${count(item.booked)} / ${count(item.slots)}</span>`;
+          const inner = `<span class="name" data-status="${item.status}"><i aria-hidden="true"></i>${name}</span> ${meter(item, top)}<span class="amount">${count(item.booked)} / ${count(item.slots)}</span>`;
           return zip
             ? `<li class="store">${inner}<small>AM ${item.am.join(" / ")} · PM ${item.pm.join(" / ")}</small></li>`
-            : `<li><button type="button" data-row="${i}" aria-label="${where ? "ZIP " + item.zip : item.name}, ${slotStatus[item.status]}: ${item.booked} booked, ${item.slots} slots">${inner}</button></li>`;
+            : `<li><button type="button" data-row="${i}" aria-label="${where ? `ZIP ${item.zip} ${item.state}` : item.name} ${count(item.booked)} / ${count(item.slots)} slots booked, ${slotStatus[item.status]}">${inner}</button></li>`;
         })
         .join("") || `<li class="none">None on this day</li>`;
   }
-  // The short tour goes from the map to ZIP groups, one market and the chart.
+  // The short tour: map, ZIP groups, more demand, one market, then the chart.
   const tour = [
     [0, "market"],
     [4, "zip"],
+    [4, "zip", false, 15],
     [5, "zip", true],
     [5, "week", true],
     [5, "market"],
@@ -340,7 +351,8 @@ export function initSlots(root, map, { bar, sequence }) {
   let auto = true;
   const seek = sequence(root, LAST, 2500, (i) => {
     if (!auto) return;
-    const [d, l, closer] = tour[i];
+    const [d, l, closer, demand = 0] = tour[i];
+    slider.value = demand;
     day = d;
     layer = l;
     filter = group = null;

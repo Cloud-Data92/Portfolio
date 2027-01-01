@@ -1,3 +1,4 @@
+import { icon } from "../icons.js";
 // Permanent GitHub Pages technical index, also linked from the résumé.
 export const portfolio = "https://cloud-data92.github.io/Portfolio/";
 const author = "https://public.tableau.com/app/profile/matthew.cicco/viz/";
@@ -38,7 +39,7 @@ export function dashboardLinks(key) {
   return (related[key] || [])
     .map(
       (id) =>
-        `<a href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer">${dashboards[id][0]} ↗</a>`,
+        `<a href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer">${icon("tableau", 18)} ${dashboards[id][0]}</a>`,
     )
     .join("");
 }

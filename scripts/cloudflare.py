@@ -32,7 +32,7 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
         relative = f.relative_to(source)
         if any(p.startswith(".") for p in relative.parts) or not f.is_file():
             continue
-        if f.is_symlink() or f.suffix not in {".html",".js",".css",".svg",".png",".txt",".json",".woff2"}:
+        if f.is_symlink() or f.suffix not in {".html",".js",".css",".svg",".png",".webp",".txt",".json",".woff2"}:
             raise ValueError(f"Unexpected public asset {relative}")
         target = output/relative
         target.parent.mkdir(parents=True,exist_ok=True)
@@ -67,7 +67,7 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=86400
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'; object-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' """ + " ".join(hashes) + "\n"
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'; object-src 'self'; frame-src 'self' https://public.tableau.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' """ + " ".join(hashes) + "\n"
         # Keep HTML unchanged at the edge, including the script allowlist.
         # Leave JS, fonts and the replay data eligible for compression.
         for page in output.rglob("*.html"):

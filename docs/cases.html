@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <meta
+      property="og:image"
+      content="https://matthewcicco.com/assets/social-preview.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Matthew Cicco, data modeling, BI and systems integration"
+    />
+    <meta property="og:title" content="Matthew Cicco" />
+    <title>Case studies | Matthew Cicco</title>
+    <meta
+      name="description"
+      content="Invoice audits, risk scoring and data reliability case studies with reproducible synthetic data."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="projects.css" />
+    <script type="module" src="cases.js"></script>
+  </head>
+  <body class="home cases">
+    <header></header>
+    <main id="content">
+      <section class="wrap" id="lab" aria-labelledby="cases-title">
+        <div class="intro">
+          <h1 id="cases-title">Case studies</h1>
+          <p>The checks behind the reports. Every demo here uses sample data.</p>
+        </div>
+        <article class="study" id="billing">
+          <div>
+            <p class="kind">From my work</p>
+            <h2>Contract rate audits</h2>
+            <p>
+              I compared actual charges against contract rates and used Python to
+              flag exceptions for review.
+            </p>
+            <p class="recovery">
+              <b>~$500K</b>
+              <span>recovered once, separately, after I found a six-month billing
+              error. It isn’t part of this sample.</span>
+            </p>
+            <a href="lab/?case=billing">Open the full audit →</a>
+          </div>
+          <div
+            class="demo audit"
+            id="bill-demo"
+            role="group"
+            aria-label="Interactive invoice audit with sample data"
+          ></div>
+        </article>
+        <article class="study" id="risk">
+          <div>
+            <p class="kind">From my work</p>
+            <h2>Risk and exception auditing</h2>
+            <p>
+              I built a BigQuery score to flag potential fraud for review. I chose
+              the signals, challenged false positives and fixed how IDs were
+              matched.
+            </p>
+            <a href="lab/?case=risk">Adjust the scoring →</a>
+          </div>
+          <div
+            class="demo records"
+            id="risk-demo"
+            role="group"
+            aria-label="Interactive record audit with sample data"
+          ></div>
+        </article>
+        <div class="other-work">
+          <b>More scenarios</b><a href="lab/?case=capacity">Capacity planner</a
+          ><a id="batch" href="lab/?case=pipeline">Batch checks</a
+          ><a href="lab/?case=webhook">Webhooks</a
+          ><a href="lab/?case=commerce">Margin</a
+          ><a href="lab/?case=warehouse">Warehouse recovery</a
+          ><a id="operations" href="lab/events.html">Event processing</a>
+        </div>
+      </section>
+    </main>
+    <footer></footer>
+  </body>
+</html>

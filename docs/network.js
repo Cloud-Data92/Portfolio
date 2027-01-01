@@ -17,7 +17,7 @@ export function initNetwork(art) {
     signals = [...cables.children].map((line, i) => {
       const pulse = line.cloneNode(false);
       for (const [key, value] of Object.entries({
-        stroke: "#1558ee",
+        stroke: "#a5dcff",
         "stroke-width": 3,
         "stroke-linecap": "round",
         pathLength: 1,

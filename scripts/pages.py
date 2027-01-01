@@ -26,11 +26,13 @@ cases = json.loads(subprocess.check_output([
     'import {cases} from "./docs/lab/catalog.js"; console.log(JSON.stringify(Object.keys(cases)))',
 ])) + ["warehouse"]
 anchors = {}
-for filename in ("index.html", "about.html", "lineage.html", "lab/index.html",
+for filename in ("index.html", "about.html", "cases.html", "lineage.html", "lab/index.html",
                  "lab/events.html", "lab/triage.html", "404.html"):
     page = filename.removesuffix("index.html").removesuffix(".html")
     anchors[page] = re.findall(r'\bid="([a-zA-Z0-9_-]+)"', (docs / filename).read_text())
     if not page:
+        # Demos that moved to the case studies page keep their old addresses.
+        anchors[page] += ["lab", "billing", "risk", "batch", "operations"]
         continue
     if page == "lab/":
         anchors[page] += ["method", "sql"]

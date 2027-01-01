@@ -2,15 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   MAP,
-  flightTracks,
+  SIDES,
+  regions,
   flightAt,
   flightHeight,
   flightPhase,
   setWriter,
   marketEvents,
   marketState,
-  newsEvents,
-  newsState,
 } from "../docs/replays.js";
 test("market replay excludes duplicate and late events from accepted state", () => {
   const r = marketState(12);
@@ -22,21 +21,18 @@ test("market replay excludes duplicate and late events from accepted state", () 
   assert.equal(marketState(8).accepted.length, 6);
   assert.equal(r.accepted.at(-1).value, 102.4);
 });
-test("public-news replay deduplicates story keys and suppresses stale reports", () => {
-  const rows = newsState(8);
-  assert.equal(rows.filter((r) => r.status === "Preview").length, 4);
-  assert.equal(rows.filter((r) => r.status === "Duplicate").length, 2);
-  assert.equal(rows.filter((r) => r.status === "Stale").length, 1);
-  assert.equal(newsState(4).filter((r) => r.status === "Preview").length, 3);
-});
 test("fictional flights enter and leave beyond the frame, so the loop never jumps", () => {
   const outside = ([x, y]) => x < 0 || x > MAP.width || y < 0 || y > MAP.height;
-  for (const track of flightTracks) {
-    assert.match(track.id, /^DEMO \d\d$/);
-    assert.ok(outside(track.path[0]) && outside(track.path.at(-1)));
-    const start = flightAt(track, -track.offset);
-    assert.ok(Math.hypot(start.x - track.path[0][0], start.y - track.path[0][1]) < 0.01);
-    assert.deepEqual(flightAt(track, 0.25), flightAt(track, 1.25));
+  assert.equal(regions.length, 4);
+  for (const { tracks } of regions) {
+    assert.ok(Object.keys(SIDES).every((side) => tracks.some((t) => t.side === side)));
+    for (const track of tracks) {
+      assert.match(track.id, /^SIM \d\d$/);
+      assert.ok(outside(track.path[0]) && outside(track.path.at(-1)));
+      const a = flightAt(track, 0.25),
+        b = flightAt(track, 1.25);
+      assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 0.01);
+    }
   }
 });
 test("each receipt has one disposition and seeking produces identical state", () => {
@@ -64,24 +60,8 @@ test("each receipt has one disposition and seeking produces identical state", ()
   );
   assert.deepEqual(marketState(16), backlog);
 });
-test("RSS and JSON headlines normalize before duplicate checks and source cooldowns", () => {
-  const rows = newsState(newsEvents.length);
-  assert.equal(rows[0].key, rows[2].key);
-  assert.notEqual(rows[0].source, rows[2].source);
-  assert.equal(rows[2].status, "Duplicate");
-  assert.equal(rows[4].status, "Throttled");
-  assert.equal(rows[6].status, "Stale");
-  assert.equal(rows[6].at - rows[6].published, 95);
-  assert.deepEqual(
-    ["Preview", "Stale", "Duplicate", "Throttled"].map(
-      (s) => rows.filter((r) => r.status === s).length,
-    ),
-    [10, 1, 3, 2],
-  );
-  for (const row of rows) assert.deepEqual(newsState(row.tick).at(-1), row);
-});
 test("altitude stays within the sample range and matches the stated phase", () => {
-  for (const track of flightTracks)
+  for (const track of regions.flatMap((r) => r.tracks))
     for (let n = 1; n < 50; n++) {
       const t = n / 50;
       const height = flightHeight(track, t);
@@ -112,32 +92,56 @@ test("writer overrides preserve past receipts and drain the queue in order", () 
   assert.equal(marketState(36, held).late, 3);
   assert.equal(marketState(36, held).duplicates, 3);
 });
-test("at least two fictional flights stay on the map and none overlap", () => {
-  for (let k = 0; k < 400; k++) {
-    const shown = flightTracks
-      .map((track) => flightAt(track, k / 400))
-      .filter((p) => p.x > 0 && p.x < MAP.width && p.y > 0 && p.y < MAP.height);
-    assert.ok(shown.length >= 2);
-    for (const [i, p] of shown.entries())
-      for (const q of shown.slice(i + 1))
-        assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 60);
-  }
+test("every region keeps at least two flights in view, and none overlap", () => {
+  for (const { tracks } of regions)
+    for (let k = 0; k < 400; k++) {
+      const shown = tracks
+        .map((track) => flightAt(track, k / 400))
+        .filter((p) => p.x > 40 && p.x < 640 && p.y > 0 && p.y < 320);
+      assert.ok(shown.length >= 2);
+      for (const [i, p] of shown.entries())
+        for (const q of shown.slice(i + 1))
+          assert.ok(Math.hypot(p.x - q.x, p.y - q.y) > 60);
+    }
 });
 
-import { alertView, alertReason } from "../docs/systems.js";
-test("the alert feed posts a story only after its check, and never posts a held story", () => {
-  let previous = 0;
-  const { last } = alertView(0);
-  assert.equal(last, newsEvents.length * 3 - 1);
-  for (let step = 0; step <= last; step++) {
-    const { beat, current, sent, rows } = alertView(step);
-    assert.ok(sent.every((row) => row.status === "Preview"));
-    if (beat < 2) assert.ok(!sent.includes(current));
-    assert.ok(sent.length >= previous);
-    previous = sent.length;
-    if (current.status !== "Preview") assert.match(alertReason(current, rows), /Held back/);
+import { LIMITS, SHAPE, WORLD, review, similarity, stories, view } from "../docs/newsroom.js";
+test("News checks run in order, and each story gets one result", () => {
+  const all = review(stories.length);
+  assert.equal(all.length, stories.length);
+  // Reviewing fewer stories never changes an earlier result.
+  for (let n = 1; n <= stories.length; n++)
+    assert.deepEqual(review(n), all.slice(0, n));
+  let last = null;
+  for (const r of all) {
+    if (r.result === "Too old") assert.ok(r.age > LIMITS.age);
+    if (r.result === "Repeat") assert.ok(r.closest.match >= LIMITS.match);
+    if (r.result === "Logged only") assert.ok(r.score < 2);
+    if (r.result === "Too soon") assert.ok(r.at - last < LIMITS.wait[r.level]);
+    if (r.result === "Sent") {
+      assert.ok(r.age <= LIMITS.age && r.closest.match < LIMITS.match && r.score >= 2);
+      if (last !== null) assert.ok(r.at - last >= LIMITS.wait[r.level]);
+      last = r.at;
+    }
   }
-  assert.equal(previous, 10);
-  const repeat = alertView(2 * 3 + 2);
-  assert.equal(alertReason(repeat.current, repeat.rows), "Same story as 09:02:00. Held back.");
+  const results = new Set(all.map((r) => r.result));
+  assert.deepEqual(
+    [...results].sort(),
+    ["Logged only", "Repeat", "Sent", "Too old", "Too soon"],
+  );
+});
+test("Title matching ignores filler words and stays between 0 and 1", () => {
+  assert.equal(similarity("Felt across islands", "Felt across the islands"), 1);
+  assert.equal(similarity("Coffee prices", "Solar farm"), 0);
+  assert.ok(stories.every((s) => s.x > 0 && s.x < 900 && s.y > 0 && s.y < WORLD.h));
+});
+test("The news map keeps every story of an area inside its close-up", () => {
+  for (const s of stories) {
+    const v = view(s),
+      h = v.w * SHAPE,
+      edge = v.w * 0.12;
+    assert.ok(v.x >= 0 && v.y >= 0 && v.x + v.w <= WORLD.w && v.y + h <= WORLD.h + 1e-9);
+    for (const o of stories.filter((o) => o.region === s.region))
+      assert.ok(o.x > v.x + edge && o.x < v.x + v.w - edge && o.y > v.y + 20 && o.y < v.y + h - 20);
+  }
 });

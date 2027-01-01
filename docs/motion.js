@@ -21,15 +21,17 @@ export function initMotion() {
   let pending = false,
     active = null;
 
-  const studio = document.querySelector(".workspace-chapter");
-  let night = false;
+  const nights = [...document.querySelectorAll(".hero-night, .workspace-chapter")];
+  let night = header.hasAttribute("data-night");
   function update() {
     pending = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const edge = header.offsetHeight / 2;
-    const dark =
-      studio.getBoundingClientRect().top <= edge &&
-      studio.getBoundingClientRect().bottom > edge;
+    const dark = nights.some((el) => {
+      const { top, bottom } = el.getBoundingClientRect();
+      // The hero starts directly below the sticky header.
+      return top <= header.offsetHeight + 1 && bottom > edge;
+    });
     const position = chapters
       .filter(
         (c) =>

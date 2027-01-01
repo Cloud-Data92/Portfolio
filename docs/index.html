@@ -13,7 +13,7 @@
       content="Matthew Cicco, data modeling, BI and systems integration"
     />
     <meta property="og:title" content="Matthew Cicco" />
-    <title>Matthew Cicco | Data modeling, BI &amp; systems integration</title>
+    <title>Matthew Cicco | Data analytics, modeling &amp; systems integration</title>
     <meta
       name="description"
       content="Explore Matthew Cicco’s interactive SQL, reporting and integration case studies with reproducible synthetic data."
@@ -24,26 +24,33 @@
     <script type="module" src="home.js"></script>
   </head>
   <body class="home">
-    <header></header>
+    <header data-night></header>
     <main id="content">
+      <div class="hero-night">
       <section id="top" class="wrap hello">
         <div class="intro-head">
-          <h1>Data modeling &amp;<br />systems integration.</h1>
+          <h1>Data analytics,<br />modeling &amp;<br />systems integration.</h1>
           <p>
-            I’m Matthew. I ran a final-mile delivery program for a national
-            retailer that handled over 20 million deliveries a year. I managed
-            the carriers, system integrations and reporting.
+            I’m Matthew. I solve data and system problems that cross teams. For a
+            national retailer’s delivery program, with over 20 million deliveries
+            a year, I managed the reporting, carrier partnerships and system
+            integrations.
           </p>
           <p class="tools">I work in BigQuery, SQL Server and Tableau.</p>
           <div class="links">
-            <a class="btn" href="#lab">See my work ↓</a
+            <a class="btn" href="#work">See my work ↓</a
             ><a class="btn light" href="#about">About me</a>
+            <span class="icons">
+              <a data-icon="linkedin" href="https://www.linkedin.com/in/matthew-cicco/">LinkedIn</a>
+              <a data-icon="github" href="https://cloud-data92.github.io/Portfolio/">GitHub</a>
+              <a data-icon="tableau" href="https://public.tableau.com/app/profile/matthew.cicco/vizzes">Tableau Public</a>
+            </span>
           </div>
         </div>
         <div class="network-art" aria-hidden="true">
           <object
             id="network"
-            data="assets/network.svg"
+            data="assets/network-dark.svg"
             type="image/svg+xml"
             tabindex="-1"
             width="620"
@@ -51,11 +58,12 @@
           ></object>
         </div>
       </section>
+      </div>
       <div class="career-band">
         <div class="wrap milestones" id="experience">
           <div><b>Nearly 7 years</b>working with SQL</div>
           <div><b>20M+</b>deliveries a year</div>
-          <div><b>~$500K</b>one-time recovery</div>
+          <div><b>~$500K</b>one-time billing recovery</div>
         </div>
         <section class="wrap program" id="career">
           <div>
@@ -80,100 +88,51 @@
               <dd>Slot reporting, market coverage and nationwide rollout support</dd>
             </div>
             <div>
-              <dt>Carriers and field</dt>
-              <dd>Contracts, account management, invoice audits and store support</dd>
+              <dt>Carriers and audits</dt>
+              <dd>
+                Contracts, account management, store support, contract rate audits in
+                Python and a BigQuery score that flags potential fraud for review
+              </dd>
             </div>
           </dl>
         </section>
       </div>
-      <section class="wrap" id="lab" aria-label="My work">
-        <article class="study" id="billing">
-          <div>
-            <p class="kind">From my work</p>
-            <h2>Contract rate audits</h2>
-            <p>
-              I compared actual charges against contract rates and used Python to
-              flag exceptions for review.
-            </p>
-            <p>
-              Separately, I found a six-month billing error that led to about
-              $500K in one-time recovery.
-            </p>
-            <a href="lab/?case=billing">Open the full audit →</a>
-          </div>
-          <div
-            class="demo audit"
-            id="bill-demo"
-            role="group"
-            aria-label="Interactive invoice audit with sample data"
-          ></div>
-        </article>
-        <article class="study" id="capacity">
-          <div>
-            <p class="kind">From my work</p>
-            <h2>Delivery slot reporting</h2>
-            <p>
-              I worked with the team on a nationwide move to delivery slots for
-              flatbed and box trucks, and gave input on the system’s screens.
-            </p>
-            <p>
-              My main part was the reporting. I used the new system’s tables to
-              show slots sold by market, ZIP group and day, so the team could see
-              what was nearly sold out, oversold or undersold and adjust capacity.
-            </p>
-            <a href="lab/?case=capacity">Open the capacity planner →</a>
-          </div>
-          <div
-            class="demo"
-            id="slot-demo"
-            role="group"
-            aria-label="Interactive slot report with sample data"
-          ></div>
-        </article>
-        <article class="study" id="risk">
-          <div>
-            <p class="kind">From my work</p>
-            <h2>Risk and exception auditing</h2>
-            <p>
-              I built a BigQuery score to flag potential fraud for review. I chose
-              the signals, challenged false positives and fixed how IDs were
-              matched.
-            </p>
-            <a href="lab/?case=risk">Adjust the scoring →</a>
-          </div>
-          <div
-            class="demo records"
-            id="risk-demo"
-            role="group"
-            aria-label="Interactive record audit with sample data"
-          ></div>
-        </article>
-        <div class="other-work">
-          <b>More scenarios</b><a id="batch" href="lab/?case=pipeline">Batch checks</a
-          ><a href="lab/?case=webhook">Webhooks</a
-          ><a href="lab/?case=commerce">Margin</a
-          ><a href="lab/?case=warehouse">Warehouse recovery</a
-          ><a id="operations" href="lab/events.html">Event processing</a>
-        </div>
-      </section>
-      <section class="wrap" id="archive">
-        <div class="intro">
-          <h2>Tableau dashboards</h2>
+      <section id="archive" aria-labelledby="work-title">
+        <span id="work"></span>
+        <div class="wrap intro">
+          <h2 id="work-title">Dashboards and reporting</h2>
           <p>
-            Five published dashboards with synthetic data. For billing, try the
-            <a href="#billing">interactive invoice audit</a>.
+            A delivery slot demo I built for this site, then five dashboards I
+            published in Tableau. Try any of them. All use sample data.
           </p>
         </div>
-        <div
-          id="tableau-overview"
-          class="tableau-overview"
-          aria-label="Featured Tableau dashboards"
-        ></div>
-        <details class="fold" id="all-dashboards">
-          <summary>Explore all five dashboards</summary>
-          <div id="originals"></div>
-          <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
-        </details>
+        <div class="stage-hold">
+          <div id="originals">
+            <article class="dash slots-card" id="capacity" aria-label="Delivery slot reporting">
+              <div class="tilt">
+              <div class="study">
+                <div
+                  class="demo"
+                  id="slot-demo"
+                  role="group"
+                  aria-label="Interactive slot report with sample data"
+                ></div>
+              </div>
+              <div class="dash-copy">
+                <small>Custom demo · From my work</small>
+                <h3>Delivery slot reporting</h3>
+                <p>
+                  I worked with the team on a nationwide move to delivery slots for
+                  flatbed and box trucks, and gave input on the system’s screens. My
+                  main part was the reporting: slots sold by market, ZIP group and
+                  day, so the team could spot oversold and undersold areas.
+                </p>
+              </div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="more"><a href="cases">Explore case studies →</a></p>
       </section>
       <div class="bridge" aria-hidden="true">
         <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet">
@@ -210,8 +169,10 @@
               <section class="pbx" id="polybot">
                 <h2>PolyBot</h2>
                 <p>
-                  I set the rules for this Python bot, tested it and ran it on an
-                  AWS EC2 server in early 2026. It’s now offline.
+                  A Python trading bot for BTC 5-minute prediction markets: will
+                  Bitcoin finish the next five minutes up or down? I set the rules,
+                  tested it and ran it on an AWS EC2 server in early 2026. It’s now
+                  offline.
                 </p>
                 <div class="app" id="market-demo">
                   <div class="top">
@@ -318,44 +279,142 @@
                   </div>
                 </div>
                 <p class="note" id="pb-caption">
-                  Prices and traders are fictional. The historical chart rebuilds
-                  1,731 paper bets, which used no real money. The bot scored them
-                  itself, without independent verification.
+                  Prices and traders on this screen are fictional. The paper test
+                  chart is real. It rebuilds 1,731 paper bets, which used no real
+                  money. The bot scored them itself, without independent
+                  verification.
                 </p>
+                <div class="notes-tabs" id="pb-notes">
+                  <div role="tablist" aria-label="How PolyBot worked">
+                    <button role="tab" id="t-how" aria-controls="p-how">How it decided</button>
+                    <button role="tab" id="t-broke" aria-controls="p-broke">What broke</button>
+                    <button role="tab" id="t-learn" aria-controls="p-learn">What I learned</button>
+                  </div>
+                  <div role="tabpanel" id="p-how" aria-labelledby="t-how">
+                    <ol class="steps">
+                      <li><b>Watch</b>Live Bitcoin and prediction market prices streamed in. A third source cross-checked them.</li>
+                      <li><b>Estimate</b>It read short-term momentum and the order book, then set its own odds.</li>
+                      <li><b>Compare</b>It bought only when its odds beat the market price by at least 2¢.</li>
+                      <li><b>Hold back</b>No new bets in the second half of a round. When copying a trader, it skipped if the price had moved more than 8¢.</li>
+                    </ol>
+                  </div>
+                  <div role="tabpanel" id="p-broke" aria-labelledby="t-broke">
+                    <ul class="steps two">
+                      <li><b>The bot froze while selling</b>One slow call could stop everything for over three seconds. Slow calls moved to background threads, and database writes moved to a queue.</li>
+                      <li><b>Some “wins” lost money</b>The screen said WIN when the direction was right, even if fees made the trade a loss. It was changed to use the actual result.</li>
+                    </ul>
+                  </div>
+                  <div role="tabpanel" id="p-learn" aria-labelledby="t-learn">
+                    <div class="edge">
+                      <p>
+                        The paper results looked great, then the edge faded. A bet
+                        bought at 58¢ has to win more than 58% of the time to come
+                        out ahead, before fees.
+                      </p>
+                      <table>
+                        <thead><tr><th scope="col">Paper bets</th><th scope="col">Won</th><th scope="col">Average price</th></tr></thead>
+                        <tbody>
+                          <tr><th scope="row">Feb 22 – Mar 2 <small>1,007 bets</small></th><td>67.8%</td><td>58.5¢</td></tr>
+                          <tr><th scope="row">Mar 3 onward <small>724 bets</small></th><td>55.4%</td><td>54.8¢</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="note">I picked the March 3 split after seeing the results, so it shows what happened, not why.</p>
+                  </div>
+                </div>
               </section>
             </div>
-            <div class="project-pair">
-              <article class="tile" id="aircraft" aria-labelledby="flight-title">
-                <h3 id="flight-title">Flight map</h3>
-                <p>It follows each aircraft between position reports.</p>
-                <div class="flights" id="aviation-demo">
-                  <div class="tile-bar">
-                    <div data-f="list" role="group" aria-label="Choose a flight"></div>
-                    <button type="button" class="play" data-f="play">Play</button>
-                  </div>
-                  <svg
-                    class="flight-map"
-                    viewBox="40 0 600 378"
-                    preserveAspectRatio="xMidYMid slice"
-                    role="img"
-                    aria-label="Three fictional civilian flights crossing southern New England"
-                  >
-                    <image href="assets/new-england.svg" width="720" height="378" />
-                    <g class="places">
-                      <circle cx="300" cy="111" r="3" />
-                      <text x="309" y="107">Boston</text>
-                      <circle cx="154" cy="138" r="2.5" />
-                      <text x="154" y="156" text-anchor="middle">Worcester</text>
-                      <circle cx="231" cy="255" r="3" />
-                      <text x="222" y="259" text-anchor="end">Providence</text>
-                      <text class="sea" x="428" y="150" text-anchor="middle">ATLANTIC</text>
-                      <text class="sea" x="428" y="164" text-anchor="middle">OCEAN</text>
-                      <text class="sea" x="452" y="283" text-anchor="middle">CAPE COD</text>
-                    </g>
-                    <g data-f="routes" fill="none"></g>
-                    <g data-f="planes"></g>
+            <article class="tile" id="news" aria-labelledby="news-title">
+              <h3 id="news-title">News monitor</h3>
+              <p>
+                I built this to follow geopolitical news and what it could mean for
+                the stock market. It helped me keep up with the Strait of Hormuz
+                news in 2026, with alerts sent to my own Discord channel through
+                the day.
+              </p>
+              <div class="newsroom" id="news-demo">
+                <div class="news-bar">
+                  <b>NEWS MONITOR</b><span class="sim">SIMULATION</span>
+                  <span class="stat">TIME <b data-w="clock"></b></span>
+                  <span class="stat">SEEN <b data-w="seen"></b></span>
+                  <span class="stat">SENT <b data-w="sent"></b></span>
+                  <button type="button" class="play" data-w="play">Play</button>
+                </div>
+                <div class="news-map">
+                  <svg data-w="map" viewBox="0 0 900 391" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of sample stories, centered on the current one">
+                    <image href="assets/trouble-areas.svg" width="900" height="887" />
+                    <g data-w="life" aria-hidden="true"></g>
+                    <g data-w="pins"></g>
+                    <text class="place" data-w="place" y="7"></text>
                   </svg>
-                  <div class="flight-panel">
+                  <ul class="levels" aria-label="Sample activity"><li>High</li><li>Elevated</li><li>Watch</li></ul>
+                  <ul class="topics" aria-label="Topics">
+                    <li data-topic="Geopolitics">Geopolitics</li>
+                    <li data-topic="Shipping">Shipping</li>
+                    <li data-topic="Energy">Energy</li>
+                    <li data-topic="Markets">Markets</li>
+                    <li data-topic="Culture">Culture</li>
+                  </ul>
+                </div>
+                <div class="scorecard">
+                  <p class="from"><span data-w="from"></span><b data-w="topic"></b></p>
+                  <p class="headline" data-w="title"></p>
+                  <p class="affects">Could affect <b data-w="affects"></b></p>
+                  <ol data-w="checks"><li></li><li></li><li></li><li></li></ol>
+                  <p class="result" data-w="result"></p>
+                </div>
+                <div class="headlines" data-w="wire" aria-label="Headlines by area"></div>
+                <div class="discord">
+                  <p class="channel"><span aria-hidden="true">#</span> geopolitics</p>
+                  <ol class="feed" data-w="feed" aria-label="Alerts sent"></ol>
+                </div>
+                <div class="timeline">
+                  <div data-w="ticks" class="ticks" aria-hidden="true"></div>
+                  <input data-w="seek" type="range" min="1" value="1" aria-label="Choose an incoming story" />
+                </div>
+              </div>
+              <p class="note">
+                The areas are real 2026 trouble spots. Sources, stories, activity,
+                traffic and market tags are fictional. The age, match and wait limits come from the
+                original scripts. Scoring is simplified.
+              </p>
+              <div class="notes-tabs" id="news-notes">
+                <div role="tablist" aria-label="About the news monitor">
+                  <button role="tab" id="t-alerts" aria-controls="p-alerts">How alerts reached me</button>
+                  <button role="tab" id="t-public" aria-controls="p-public">Public data only</button>
+                </div>
+                <div role="tabpanel" id="p-alerts" aria-labelledby="t-alerts">
+                  <ol class="steps">
+                    <li><b>Check</b>Every 15 minutes, a scheduled job looked for new stories.</li>
+                    <li><b>Filter</b>It dropped old stories and repeats, then scored the rest by keywords and source.</li>
+                    <li><b>Post</b>An AI model wrote a short alert. One last check ran before it posted to Discord.</li>
+                    <li><b>Follow up</b>Aircraft maps went to the same channel, along with a summary twice a day.</li>
+                  </ol>
+                </div>
+                <div role="tabpanel" id="p-public" aria-labelledby="t-public">
+                  <ul class="steps two">
+                    <li><b>News*</b>17 public RSS feeds, the open GDELT news database and DuckDuckGo News.</li>
+                    <li><b>Aircraft*</b>Public position broadcasts from Airplanes.live, with ADSB.lol and adsb.fi as backups.</li>
+                  </ul>
+                  <p class="note">* I found these free sources while researching World Monitor <a class="inline" data-icon="github" href="https://github.com/koala73/worldmonitor">World Monitor on GitHub</a>. None of its code is used here.</p>
+                </div>
+              </div>
+            </article>
+            <article class="tile flight-tile" id="aircraft" aria-labelledby="flight-title">
+              <div class="flights" id="aviation-demo">
+                <div class="tile-bar">
+                  <div data-f="regions" role="group" aria-label="Choose a region"></div>
+                  <button type="button" class="play" data-f="play">Play</button>
+                </div>
+                <ul class="legend-sides" data-f="legend" aria-label="Legend"></ul>
+                <svg class="flight-map" viewBox="40 0 600 378" preserveAspectRatio="xMidYMid slice" role="group">
+                  <image data-f="base" width="720" height="378" />
+                  <g class="places" data-f="places"></g>
+                  <g data-f="routes" fill="none"></g>
+                  <g class="others" data-f="others" aria-hidden="true"></g>
+                  <g data-f="planes"></g>
+                </svg>
+                <div class="flight-panel">
                     <p><b data-f="name"></b><span data-f="phase"></span></p>
                     <p><small>Altitude</small><b><span data-f="height"></span> ft</b></p>
                     <p class="bearing"><small>Heading</small><b data-f="heading"></b></p>
@@ -365,53 +424,24 @@
                     </svg>
                   </div>
                 </div>
-                <p class="note">
-                  Simulated. Every flight is fictional.
-                  <a
-                    href="https://www.naturalearthdata.com/about/terms-of-use/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Map: Natural Earth</a
-                  >
-                </p>
-              </article>
-              <article class="tile" id="news" aria-labelledby="news-title">
-                <h3 id="news-title">News alerts</h3>
+              <div class="flight-copy">
+                <h3 id="flight-title">Flight watch</h3>
                 <p>
-                  I picked free public sources and set when an alert should reach
-                  Discord.
+                  I used this with the news monitor. It read public aircraft
+                  broadcasts around the Middle East and the U.S. East Coast, and
+                  marked allied and non-allied aircraft.
                 </p>
-                <div class="alerts" id="news-demo">
-                  <div class="tile-bar">
-                    <b class="channel"><span aria-hidden="true">#</span> public-news</b>
-                    <button type="button" class="play" data-n="play">Play</button>
-                  </div>
-                  <div class="check">
-                    <ol aria-label="Steps">
-                      <li class="stage">Source</li>
-                      <li class="stage">Repeat check</li>
-                      <li class="stage">Alert</li>
-                    </ol>
-                    <p class="incoming">
-                      <span data-n="from"></span><b data-n="headline"></b>
-                    </p>
-                    <p class="result" data-n="result"></p>
-                  </div>
-                  <ol class="feed" data-n="feed" aria-label="Alerts sent"></ol>
-                  <div class="timeline">
-                    <div data-n="ticks" class="ticks" aria-hidden="true"></div>
-                    <input
-                      data-n="seek"
-                      type="range"
-                      min="1"
-                      value="1"
-                      aria-label="Choose an incoming story"
-                    />
-                  </div>
-                </div>
-                <p class="note">Simulated. Sources and stories are fictional.</p>
-              </article>
-            </div>
+                <dl>
+                  <div><dt>3 public data sources</dt><dd>If one failed, it tried the next.</dd></div>
+                  <div><dt>5-minute limit</dt><dd>Aircraft not heard from were dropped.</dd></div>
+                  <div><dt>12 regions</dt><dd>Four are shown here. Maps went to Discord.</dd></div>
+                </dl>
+                <p class="note">
+                  Simulated. Every flight and label here is fictional.
+                  Maps: Natural Earth.
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -441,8 +471,8 @@
       <section id="contact" class="wrap">
         <h2>Get in touch.</h2>
         <p>I’m looking for data, analytics and systems roles.</p>
-        <a href="https://www.linkedin.com/in/matthew-cicco/"
-          >Connect or request my résumé on LinkedIn ↗</a
+        <a class="btn" data-icon="linkedin" data-label href="https://www.linkedin.com/in/matthew-cicco/"
+          >Connect or request my résumé</a
         >
         <div id="inquiry"></div>
       </section>

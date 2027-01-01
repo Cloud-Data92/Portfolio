@@ -76,7 +76,7 @@ const definitions = (o) =>
     .join("")}</dl>`;
 function shellTop(title, question, intro) {
   document.title = title + " | Matthew Cicco";
-  return `<div class="toolbar top"><a href="../#lab">← Work</a><select aria-label="Choose a scenario" id="scenario">${Object.entries(
+  return `<div class="toolbar top"><a href="../cases">← Case studies</a><select aria-label="Choose a scenario" id="scenario">${Object.entries(
     { ...cases, warehouse: { name: "Warehouse replay" } },
   )
     .map(([k, v]) => option(k, v.name, key))

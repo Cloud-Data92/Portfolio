@@ -1,43 +1,34 @@
-import { initFlights, initAlerts } from "./systems.js";
+import { initFlights, playback } from "./systems.js";
+import { initNewsroom } from "./newsroom.js";
+import { initTabs } from "./tabs.js";
 import { initNetwork } from "./network.js";
 import { initPolyBot } from "./polybot.js";
 import { initContact } from "./contact.js";
-import { initWork } from "./story.js";
-import { initGallery, findings } from "./gallery.js";
+import { initSlotDemo } from "./story.js";
+import { initGallery } from "./gallery.js";
 import { initMotion } from "./motion.js";
-import { shell, read, fail, tableau } from "./lab/shell.js";
-import { dashboards, dashboardURL } from "./lab/links.js";
-import { ledger, defaults } from "./lab/core.js";
-import { cases } from "./lab/catalog.js";
+import { shell, read, fail } from "./lab/shell.js";
 
 const initialHash = location.hash;
+// These demos moved to the case studies page. Older links still find them.
+const moved = ["#billing", "#risk", "#batch", "#operations"];
+const forward = () => {
+  if (moved.includes(location.hash)) location.replace("cases" + location.hash);
+  if (location.hash === "#lab") location.replace("#work");
+};
+forward();
+addEventListener("hashchange", forward);
 shell();
 initContact(document.querySelector("#inquiry"));
 initGallery(document.querySelector("#originals"));
-document.querySelector("#tableau-overview").innerHTML = [
-  "contribution",
-  "map",
-  "commerce",
-]
-  .map((id) => {
-    const [title, , image] = dashboards[id];
-    return `<a class="tableau-overview-card" href="${dashboardURL(id)}" target="_blank" rel="noopener noreferrer">
-      <img src="assets/${image}.png" alt="" width="1600" height="1200" loading="lazy">
-      <span><small>${title}</small><b>${findings[id][1]}</b><span aria-hidden="true">↗</span></span>
-    </a>`;
-  })
-  .join("");
 initNetwork(document.querySelector("#network"));
 initPolyBot(document.querySelector("#polybot"));
 initFlights(document.querySelector("#aviation-demo"));
-initAlerts(document.querySelector("#news-demo"));
-document.querySelector("#tableau-profile").href = tableau;
+initNewsroom(document.querySelector("#news-demo"), { playback });
+initTabs(document.querySelector("#pb-notes"));
+initTabs(document.querySelector("#news-notes"));
 try {
-  const [rows, map] = await Promise.all([
-    read("ledger.json", "json"),
-    read("../slot-map.json", "json"),
-  ]);
-  initWork(ledger(rows), cases, defaults, map);
+  initSlotDemo(await read("../slot-map.json", "json"));
 } catch (e) {
   fail(e);
 }
