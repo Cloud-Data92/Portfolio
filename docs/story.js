@@ -77,7 +77,7 @@ function invoices(root, rows) {
   const most = Math.max(...auditInvoices(rows).groups.map((g) => Math.abs(g.variance)));
   root.innerHTML =
     bar("Invoice audit") +
-    `<div class="totals"><div><small>Charged</small><b></b></div><div><small>Contract rate</small><b></b></div><div class="net"><small>Difference</small><b></b></div></div>
+    `<div class="totals"><div><small>Charged</small><b></b></div><div><small>Expected charges</small><b></b></div><div class="net"><small>Difference</small><b></b></div></div>
 <div class="filter-line"><b class="count" aria-live="polite"></b><label>Carrier <select>${[any, ...vendors].map((v) => `<option>${v}</option>`).join("")}</select></label></div>
 <div class="types" role="group" aria-label="Filter by exception">${exceptionTypes
       .map(
