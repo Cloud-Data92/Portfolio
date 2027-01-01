@@ -1844,13 +1844,19 @@
   display: block;
   scroll-margin-top: 8px;
 }
+.stage-track.peek {
+  cursor: pointer;
+}
+.stage-track.peek .dash:not(.center) {
+  --dim: 0.12;
+}
 /* Tilt an inner layer. Transforming the card itself would move its snap point. */
 .tilt {
   transform: perspective(1500px)
     translateX(calc(var(--far) * var(--side) * -7%))
     rotateY(calc(var(--far) * var(--side) * -13deg))
     scale(calc(1 - var(--far) * 0.13));
-  opacity: calc(1 - var(--far) * 0.35);
+  opacity: calc(1 - var(--far) * var(--dim, 0.35));
 }
 .dash.center {
   z-index: 1;
@@ -1880,7 +1886,9 @@
   left: 0;
   top: 0;
   width: 1120px;
-  height: 780px;
+  /* Tableau's page is a little taller than its dashboard. Showing all of it
+     keeps the frame from becoming a scroll area that holds the page still. */
+  height: 812px;
   transform: scale(var(--fit));
   transform-origin: 0 0;
   border: 0;
@@ -1888,7 +1896,7 @@
 }
 .dash .enter {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   inset: 0;
   padding: 0;
   border: 0;
@@ -1896,20 +1904,65 @@
   background: none;
   cursor: pointer;
 }
+.dash button.enter {
+  pointer-events: none;
+}
+/* Four strips cover the live view and leave an opening around the mouse. */
+.veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.veil i {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.veil i ~ i {
+  display: none;
+}
+.veil.open i {
+  display: block;
+}
+.veil.open i:nth-child(1) {
+  bottom: auto;
+  height: max(0px, calc(var(--y) - var(--r)));
+}
+.veil.open i:nth-child(2) {
+  top: calc(var(--y) + var(--r));
+}
+.veil.open i:nth-child(n + 3) {
+  top: calc(var(--y) - var(--r));
+  bottom: auto;
+  height: calc(2 * var(--r));
+}
+.veil.open i:nth-child(3) {
+  right: auto;
+  width: max(0px, calc(var(--x) - var(--r)));
+}
+.veil.open i:nth-child(4) {
+  left: calc(var(--x) + var(--r));
+}
+.dash.exploring .veil {
+  display: none;
+}
 .dash .enter:focus-visible {
   outline: 4px solid #2f6df0;
   outline-offset: -4px;
 }
 .dash a.enter,
-.dash.live .enter,
-.dash.live .cue,
+.dash.exploring .enter,
+.dash.exploring .cue,
+.dash.tried .cue,
+.dash:not(.exploring) .loading,
 .on-phone {
   display: none;
 }
 /* Says the picture is a working dashboard. The whole card takes the click. */
 .cue {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   left: 50%;
   bottom: 16px;
   display: flex;
@@ -2875,7 +2928,8 @@ footer .links.icons {
     padding-top: 12px;
   }
   /* A phone opens the real dashboard in Tableau, which has a phone layout. */
-  .dash button.enter {
+  .dash button.enter,
+  .veil {
     display: none;
   }
   .dash a.enter,
@@ -3018,7 +3072,10 @@ footer .links.icons {
     gap: 4px;
   }
   .dots button {
-    width: 34px;
+    width: clamp(26px, 8.7vw, 34px);
+  }
+  .stage-nav > button {
+    flex: none;
   }
   .home.cases .intro {
     padding-top: 22px;
@@ -3084,5 +3141,20 @@ footer .links.icons {
   .home #originals {
     position: sticky;
     top: max(84px, 50vh - 372px);
+  }
+}
+
+/* Touch screens swipe the pictures and open a dashboard in Tableau. */
+@media (hover: none), (pointer: coarse) {
+  .dash button.enter,
+  .veil {
+    display: none;
+  }
+  .dash a.enter,
+  .on-phone {
+    display: block;
+  }
+  .on-large {
+    display: none;
   }
 }
