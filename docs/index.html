@@ -22,6 +22,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="systems.css" />
+    <link rel="stylesheet" href="polybot.css" />
     <script type="module" src="home.js"></script>
   </head>
   <body class="home">
@@ -56,18 +57,9 @@
         <div><strong>20M+</strong><span>annual deliveries supported</span></div>
         <div><strong>~$500K</strong><span>one-time billing recovery</span></div>
       </section>
-      <section class="wrap career" id="career" aria-labelledby="career-title">
-        <h2 id="career-title">Four roles at a national retailer</h2>
-        <ol>
-          <li><span>Oct 2024 – Jul 2026</span><h3>Manager, Logistics <small>(Car and Van Delivery)</small></h3>
-            <p>I led network performance analysis and recurring billing audits.</p></li>
-          <li><span>Jan 2022 – Oct 2024</span><h3>Senior Logistics Analyst</h3>
-            <p>I developed SQL reporting and planned capacity across markets.</p></li>
-          <li><span>Dec 2020 – Dec 2021</span><h3>Logistics Analyst</h3>
-            <p>I traced routing errors and coordinated system integrations.</p></li>
-          <li><span>Sep 2019 – Dec 2020</span><h3>Business Analyst <small>(Contractor)</small></h3>
-            <p>I automated routing reports from Oracle and SQL Server.</p></li>
-        </ol>
+      <section class="wrap career-steps" id="career" aria-labelledby="career-title">
+        <h2 id="career-title">From contractor to manager at a national retailer</h2>
+<ol><li style="--i:0"><b>Business Analyst, contract</b><span>2019</span></li><li style="--i:1"><b>Logistics Analyst</b><span>2020</span></li><li style="--i:2"><b>Senior Logistics Analyst</b><span>2022</span></li><li style="--i:3"><b>Manager, Logistics</b><span>2024 to 2026</span></li></ol>
       </section>
       <section class="wrap" id="archive">
         <div class="intro">
@@ -168,98 +160,17 @@
               </g>
               <circle cx="360" cy="171" r="5" fill="#b9ddff"/>
             </svg>
-            <div class="sectionhead project-intro" id="project-demos">
-              <div>
-                <div class="eyebrow">Independent engineering</div>
-                <h2 id="projects-title">Market data event service</h2>
-                <p>Can an API respond while records wait to be saved? Step through 36 synthetic market samples. Resume the writer to see how it clears the backlog.</p>
-              </div>
+            <div id="project-demos">
+              <section class="pb" id="polybot"><div class="eyebrow">Independent projects &nbsp; / &nbsp; Early 2026</div><h2 id="projects-title">PolyBot</h2>
+<p class="intro">I built a bot for Polymarket to explore five-minute Bitcoin markets. It could estimate its own odds or copy other traders. The bot is offline.</p>
+<div class="app" id="market-demo"><div class="bar"><div class="tabs" role="tablist" aria-label="PolyBot views"><button role="tab" data-v="own">Its own odds</button><button role="tab" data-v="copy">Copying traders</button><button role="tab" data-v="res">How it went</button></div><button id="pb-go" aria-controls="pb-panel">Play</button></div>
+<div role="tabpanel" id="pb-panel" tabindex="0"><p class="say" id="pb-say"></p>
+<p class="foot" id="pb-foot"></p><div class="cols" id="pb-live"><div class="l"><div class="pb-top"><div><small>Simulated Bitcoin change</small><b id="pb-px"></b></div><div><small>Time left</small><b id="pb-tl"></b></div></div><svg id="pb-ch" role="img" aria-label="Simulated Bitcoin price during a five-minute round"></svg><div class="odds"><div id="pb-ou"><span>▲ Up</span><b></b></div><div id="pb-od"><span>▼ Down</span><b></b></div></div></div>
+<div class="r"><div id="pb-own"><div class="row"><span>Market says</span><span class="track"><i id="pb-mb"></i></span><span id="pb-mv"></span></div><div class="row"><span>Bot says</span><span class="track"><i class="b" id="pb-bb"></i></span><span id="pb-bv"></span></div><small>Chance that Bitcoin finishes higher</small></div><div id="pb-copy" hidden></div><div class="state" id="pb-st" aria-live="polite" aria-atomic="true"></div><ol class="log" id="pb-log"></ol></div></div>
+<div class="past" id="pb-past"></div>
+<div class="l" id="pb-res" hidden><p class="window-label">Rolling sample · Feb 24 – Mar 12, 2026</p><div class="key"><span><i style="background:var(--blue)"></i>Bot-scored wins · Last 100 settled paper bets</span><span><i style="background:var(--down)"></i>Average paper price · Percent of face value</span></div><svg id="pb-rc" role="img" aria-label="Reconstructed paper results from February 24 through March 12. The bot’s rolling win rate and the average paper price converged in March."></svg></div></div>
+</div></section>
             </div>
-            <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
-              <div class="sys-intro">
-                <div>
-                  <span class="project-tag">Personal project &nbsp; / &nbsp; Early 2026</span>
-                  <h3 id="market-title">Python, SQLite &amp; AWS EC2</h3>
-                </div>
-                <p>I designed and tested the service, directed the AI-assisted implementation and deployed it on Ubuntu. The original service is offline. This replay runs entirely in your browser.</p>
-              </div>
-              <div class="sys-screen market-screen" id="market-demo">
-                <div class="console-top">
-                  <b>Event processing <span>/ Telemetry</span></b
-                  ><span>Synthetic replay</span>
-                </div>
-                <div class="deck">
-                  <div class="sys-actions">
-                    <button id="m-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
-                    <button id="m-step" type="button" aria-label="Next market receipt">Next →</button>
-                    <button id="m-reset" type="button" aria-label="Reset market receipt replay">Reset</button>
-                  </div>
-                  <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="36" value="1" />
-                  <span id="m-counter"></span>
-                  <select id="m-speed" aria-label="Market data replay speed">
-                    <option value="0.5">0.5×</option>
-                    <option selected value="1">1×</option>
-                    <option value="2">2×</option>
-                    <option value="4">4×</option>
-                  </select>
-                </div>
-                <div class="pipeline-strip" aria-label="Simulated processing stages">
-                  <div>API received<strong id="m-received"></strong></div>
-                  <div>Validated<strong id="m-normalized"></strong></div>
-                  <div>Waiting to save<strong id="m-queue"></strong></div>
-                  <div>SQLite stored<strong id="m-persisted"></strong></div>
-                  <div>API time · p95<strong id="m-p95"></strong></div>
-                </div>
-                <div class="writer-bar">
-                  <div>
-                    <span id="m-time"></span> · <b id="m-excluded"></b> screened out <span id="m-summary"></span>
-                  </div>
-                  <button type="button" id="m-writer" aria-pressed="false">Hold writes</button>
-                </div>
-                <div id="m-instruction" role="status">Hold writes and advance the replay to see the queue grow.</div>
-                <div class="ops-grid">
-                  <div class="trace-panel">
-                    <div class="pair"><b>API response time</b><strong id="m-latency"></strong></div>
-                    <div class="pair"><span id="m-health"></span><span id="m-peak"></span></div>
-                    <div class="chart-hint">Select a point to inspect · Slow above 250 ms</div>
-                    <svg
-                      id="m-chart"
-                      viewBox="0 0 620 228"
-                      role="img"
-                      aria-label="Synthetic API latency by receipt"
-                    ></svg>
-                    <div class="pair"><span>Stored market series · synthetic units</span><b id="m-index"></b></div>
-                    <svg id="m-trend" viewBox="0 0 620 60" aria-hidden="true"></svg>
-                  </div>
-                  <div class="trace-inspector">
-                    <div class="pair"><b>Receipt inspector</b><span id="m-badge"></span></div>
-                    <div id="m-record"></div>
-                    <div id="m-log" aria-label="Recent receipts"></div>
-                  </div>
-                </div>
-                <div class="jump">
-                  <span>Inspect</span><button data-tick="5">Repeated ID</button
-                  ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
-                  ><button data-tick="21">Late event</button>
-                </div>
-                <p class="sys-foot">Validated samples wait in a queue while a background process saves them to SQLite. At least 95% of API responses took the displayed p95 time or less.</p>
-              </div>
-              <details class="notes">
-                <summary>How I recovered access to the service</summary>
-                <p>An AI-assisted firewall change locked me out over SSH. I used Systems Manager in the AWS console to restore access. The service restarted under the wrong user, so I worked through process ownership and log permissions with AI assistance. I then restricted access to the dashboard.</p>
-              </details>
-              <details class="notes">
-                <summary>How the replay works</summary>
-                <p>The Python service used typed API adapters and an asynchronous writer to store events in SQLite. I updated it over SSH and checked API health and latency after restarts.</p>
-                <p>
-                  The replay uses a fixed sequence and calculates p95 by nearest rank. It screens repeated IDs and events more
-                  than two seconds old. The simulated writer drains up to two records per tick when available. At every
-                  step, received equals screened out plus queued plus stored. Seeking rebuilds that state from the
-                  beginning without touching a server. Writer changes apply at the selected receipt. Reset restores the
-                  original schedule.
-                </p>
-              </details>
-            </article>
             <div class="replay-pair">
               <button type="button" aria-expanded="false" aria-controls="news-panel" class="replay-tile">
                 <span class="mini-chat" aria-hidden="true"><span class="channel-name"># &nbsp; alert-feed</span></span>
@@ -470,171 +381,22 @@
           </article>
           </details>
         </div>
-        <details class="fold optional-architecture">
-          <summary>Architecture, alert timing and restart tests</summary>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-visual cloud-visual">
-              <div class="pv-head">
-                <span>Cloud architecture</span
-                ><span class="pv-pill">Historical project</span>
-              </div>
-              <div
-                class="cloud-stack"
-                aria-label="Architecture illustration: API to Python event service on EC2, then asynchronous queue, SQLite history and dashboard"
-              >
-                <div class="cloud-node cloud-source">
-                  API events <span>↓</span>
-                </div>
-                <div class="cloud-node cloud-host">
-                  <span class="cloud-dot"></span>
-                  <div>
-                    <b>Python event service</b><small>AWS EC2 · Ubuntu</small>
-                  </div>
-                </div>
-                <div class="cloud-connector"></div>
-                <div class="cloud-branches">
-                  <div class="cloud-node">
-                    <b>Write queue</b><small>SQLite history</small>
-                  </div>
-                  <div class="cloud-node">
-                    <b>Health checks</b><small>Telemetry &amp; UI</small>
-                  </div>
-                </div>
-              </div>
-              <div class="pv-foot">
-                Illustrative architecture · deployed Feb–Mar 2026
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="project-tag">
-                01 &nbsp; / &nbsp; Cloud engineering
-              </div>
-              <h3>Event processing on AWS</h3>
-              <p>
-                The background writer stored events while the API kept responding. I checked API health and processing latency after restarts.
-              </p>
-              <div class="tech-line">AWS EC2 · Python · HTTPX · SQLite</div>
-              <a href="lab/events.html#personal-project"
-                >Explore the implementation <span>→</span></a
-              >
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-visual alert-visual">
-              <div class="pv-head">
-                <span>Alert routing</span
-                ><span class="pv-pill">Synthetic replay</span>
-              </div>
-              <div
-                class="project-controls"
-                aria-label="Alert cooldown"
-                role="group"
-              >
-                <button type="button" data-cooldown="0" aria-pressed="false">
-                  Off</button
-                ><button type="button" data-cooldown="4" aria-pressed="true">
-                  4 min</button
-                ><button type="button" data-cooldown="10" aria-pressed="false">
-                  10 min
-                </button>
-              </div>
-              <div class="alert-stat" aria-live="polite">
-                <strong id="mini-alert-count">4</strong
-                ><span> alert previews</span
-                ><small id="mini-suppressed"
-                  >2 cooldown · 2 duplicate IDs</small
-                >
-              </div>
-              <div
-                class="event-flow"
-                aria-label="12 receipts, nine unique events, four alerts"
-              >
-                <div><b>12</b><small>Receipts</small></div>
-                <span>→</span>
-                <div><b>9</b><small>Stored</small></div>
-                <span>→</span>
-                <div><b id="mini-alert-final">4</b><small>Alerts</small></div>
-              </div>
-              <div class="pv-foot">
-                Adjust cooldown to compare recorded runs
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="project-tag">02 &nbsp; / &nbsp; Event automation</div>
-              <h3>Notification rules</h3>
-              <p>
-                Change the cooldown to see how duplicate checks and rate limits affect this synthetic feed.
-              </p>
-              <div class="tech-line">Python · Node.js · RSS/JSON · Discord</div>
-              <a href="lab/events.html">Try the alert replay <span>→</span></a>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="project-visual recovery-visual">
-              <div class="pv-head">
-                <span>Warehouse recovery</span
-                ><span class="pv-pill">Synthetic replay</span>
-              </div>
-              <div
-                class="project-controls"
-                aria-label="Warehouse run"
-                role="group"
-              >
-                <button type="button" data-stage="1" aria-pressed="true">
-                  Failed</button
-                ><button type="button" data-stage="2" aria-pressed="false">
-                  Retried</button
-                ><button type="button" data-stage="3" aria-pressed="false">
-                  Replay
-                </button>
-              </div>
-              <div class="recovery-stat" aria-live="polite">
-                <strong id="mini-delivered">4,943</strong
-                ><span> delivered orders</span
-                ><small id="mini-facts">27,093 unique facts</small>
-              </div>
-              <div class="recovery-bar">
-                <span id="mini-progress" style="width: 90.9%"></span>
-              </div>
-              <div class="recovery-caption">
-                <span id="mini-recovery-label">Failed batch rolled back</span
-                ><span>5,438 total</span>
-              </div>
-              <div class="pv-foot">
-                Retry the load, then verify no duplicate facts
-              </div>
-            </div>
-            <div class="project-copy">
-              <div class="project-tag">03 &nbsp; / &nbsp; Data engineering</div>
-              <h3>Resilient warehouse lab</h3>
-              <p>
-                Modeled synthetic event loads from raw receipts to final
-                metrics. Tested rollback, retry and repeat processing against a
-                reproducible dataset.
-              </p>
-              <div class="tech-line">
-                DuckDB · Python · SQL modeling
-              </div>
-              <a href="lab/?case=warehouse"
-                >Explore warehouse replay <span>→</span></a
-              >
-            </div>
-          </article>
-        </div>
-        </details>
       </section>
       <section
         class="wrap capabilities"
         id="services"
         aria-labelledby="capabilities-title"
       >
-        <div id="about">
-          <div class="eyebrow">About me &nbsp; / &nbsp; Matthew Cicco</div>
-          <h2 id="capabilities-title">How I approach a problem.</h2>
-          <p>I start with the decision someone needs to make. If two reports disagree, I trace one record from the source to the dashboard and find where its meaning changed.</p>
-          <p>For example, I grouped different reason codes into shared categories so teams could compare similar issues across systems.</p>
-          <a href="about.html">More about my experience →</a>
+        <div id="about" class="about-portrait">
+          <img src="assets/matthew-cicco.png" alt="Matthew Cicco" width="260" height="260" loading="lazy">
+          <div>
+            <div class="eyebrow">About me &nbsp; / &nbsp; Matthew Cicco</div>
+            <h2 id="capabilities-title">How I solve problems</h2>
+<p>When two reports disagree, I pick one record and follow it from the source to the dashboard until I find where it changed.</p>
+<p>That's how I found six months of incorrect delivery charges. I matched invoices to delivery records, and the company recovered about $500K in a one-time adjustment.</p>
+
+            <a href="about.html">More about my experience →</a>
+          </div>
         </div>
       </section>
       <section id="contact" class="contact">

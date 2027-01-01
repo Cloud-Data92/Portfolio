@@ -1,55 +1,220 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Matthew Cicco · Technical index</title>
-  <link rel="icon" href="assets/mark.svg">
-  <style>
-    * {box-sizing:border-box}
-    body {margin:auto; max-width:56rem; padding:clamp(1.25rem,5vw,4rem); color:#172636; font:1rem/1.55 system-ui,sans-serif}
-    a {color:#164eb8; text-underline-offset:.2em}
-    a:hover {color:#0b327e}
-    a:focus-visible {outline:3px solid #b65100; outline-offset:4px}
-    header,nav {display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.4rem}
-    header {justify-content:space-between}
-    strong {display:flex; align-items:center; gap:.6rem}
-    .primary {display:inline-block; background:#164eb8; color:white; padding:.7rem 1rem; border-radius:.5rem; text-decoration:none}
-    .primary:hover {background:#0b327e; color:white}
-    h1 {font-size:clamp(2rem,6vw,3.5rem); line-height:1.1; letter-spacing:-.04em; margin:1.2em 0 .4em}
-    p {max-width:42rem; color:#435465}
-    h2 {font-size:1.2rem; margin:2rem 0 .6rem}
-    li {border-top:1px solid #d6e0e9; padding:1rem 0; display:grid; gap:.5rem 1.4rem; grid-template-columns:1fr 1.25fr}
-    ul {padding:0; list-style:none}
-    li span:first-child {font-weight:600}
-    footer {border-top:1px solid #d6e0e9; padding-top:1rem}
-    @media(max-width:44rem){li{grid-template-columns:1fr}}
-  </style>
-  <script src="links.js" defer></script>
-</head>
-<body>
-  <header>
-    <strong><img width="29" height="32" src="assets/mark.svg" alt="">Matthew Cicco</strong>
-    <a class="primary" href="https://matthewcicco.com/">View portfolio ↗</a>
-  </header>
-  <main>
-    <h1>Technical index</h1>
-    <p>Trace a result from a synthetic dataset to its model and tests. Run the batch examples locally with Python and DuckDB, or explore the interactive demos in the portfolio.</p>
-    <nav aria-label="Repository">
-      <a href="https://github.com/Cloud-Data92/Portfolio">GitHub repository</a>
-      <a href="https://github.com/Cloud-Data92/Portfolio#architecture-and-data-contracts">Architecture and data contracts</a>
-      <a href="https://github.com/Cloud-Data92/Portfolio#run-locally">Local setup</a>
-      <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/tests">Tests</a>
-    </nav>
-    <h2>Projects and source files</h2>
-    <ul>
-      <!-- project rows -->
-    </ul>
-  </main>
-  <footer><nav aria-label="Portfolio">
-    <a href="https://matthewcicco.com/#archive">Tableau dashboards</a>
-    <a href="https://matthewcicco.com/#about">About Matthew</a>
-    <a href="https://matthewcicco.com/#contact">Contact</a>
-  </nav></footer>
-</body>
+  <head>
+    <link rel="icon" href="assets/mark.svg" />
+    <script src="links.js" defer></script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Matthew Cicco</title>
+    <meta
+      name="description"
+      content="Matthew Cicco on solving data problems and building independent projects."
+    />
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("assets/inter.woff2") format("woff2");
+        font-display: swap;
+      }
+
+      body {
+        margin: 0;
+        background: #fff;
+        color: #101e37;
+        font:
+          17px/1.6 Inter,
+          system-ui,
+          Arial,
+          sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      main {
+        max-width: 960px;
+        margin: auto;
+        padding: 56px 24px 72px;
+      }
+      a {
+        color: #1e57d9;
+        text-underline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid #1e57d9;
+        outline-offset: 3px;
+      }
+      .hi {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .hi img {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: #eaf1ff;
+      }
+      h1 {
+        font-size: clamp(36px, 5vw, 54px);
+        line-height: 1.1;
+        letter-spacing: -0.04em;
+        font-weight: 675;
+        margin: 0 0 14px;
+      }
+      p {
+        margin: 0 0 14px;
+        max-width: 62ch;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+        margin-top: 18px;
+      }
+      h2 {
+        font-size: 26px;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        font-weight: 675;
+        margin: 60px 0 14px;
+      }
+      dl {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        border-top: 1px solid #dbe3ef;
+      }
+      dt,
+      dd {
+        margin: 0;
+        padding: 16px 0;
+        border-bottom: 1px solid #dbe3ef;
+      }
+      dt {
+        font-weight: 600;
+      }
+      dd {
+        color: #4f6077;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+      }
+      @media (max-width: 700px) {
+        main {
+          padding-top: 36px;
+        }
+        .hi {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .hi img {
+          width: 180px;
+          height: 180px;
+        }
+        dl {
+          grid-template-columns: 1fr;
+        }
+        dt {
+          border: 0;
+          padding-bottom: 0;
+        }
+        dd {
+          padding-top: 4px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hi">
+        <img
+          src="assets/matthew-cicco.png"
+          alt="Matthew Cicco"
+          width="260"
+          height="260"
+        />
+        <div>
+          <h1>Hi, I'm Matthew.</h1>
+          <p>
+            I'm a data analyst. I spent nearly seven years working on delivery
+            data at a national retailer, starting as a contractor and leaving as
+            a logistics manager.
+          </p>
+          <p>
+            I work mostly in SQL, BigQuery and Tableau. Outside work, I build
+            things to find out how they work.
+          </p>
+          <div class="links">
+            <a href="https://matthewcicco.com/">Portfolio</a
+            ><a href="https://www.linkedin.com/in/matthew-cicco/">LinkedIn</a
+            ><a
+              href="https://public.tableau.com/app/profile/matthew.cicco/vizzes"
+              >Tableau</a
+            >
+          </div>
+        </div>
+      </div>
+      <h2>How I solve problems</h2>
+      <p>
+        When two reports disagree, I pick one record and follow it from the
+        source to the dashboard until I find where it changed.
+      </p>
+      <p>
+        That's how I found six months of incorrect delivery charges. I matched
+        invoices to delivery records, and the company recovered about $500K in a
+        one-time adjustment.
+      </p>
+      <h2>Things I've built</h2>
+      <dl>
+        <dt><a href="https://matthewcicco.com/#polybot">PolyBot</a></dt>
+        <dd>
+          I built a bot for Polymarket that could copy traders or estimate its
+          own odds. The bot is offline. The walkthrough uses simulated rounds.
+        </dd>
+        <dt><a href="https://matthewcicco.com/#news">News monitor</a></dt>
+        <dd>
+          Inspired by World Monitor, I scheduled breaking-news checks every 15
+          minutes and formatted alerts for Discord.
+        </dd>
+        <dt><a href="https://matthewcicco.com/#aircraft">Flight map</a></dt>
+        <dd>
+          I plotted aircraft on a map. The version on my site uses fictional
+          civilian flights.
+        </dd>
+      </dl>
+      <p style="margin-top: 16px">
+        I decide what these should do, test them and work out what to fix. AI
+        helps me write the code.
+      </p>
+      <h2>Code</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/Cloud-Data92/Portfolio">Repository</a>
+        </li>
+        <li>
+          <a
+            href="https://github.com/Cloud-Data92/Portfolio/tree/main/models/scenarios/"
+            >SQL models</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/Cloud-Data92/Portfolio/tree/main/tests"
+            >Tests</a
+          >
+        </li>
+        <li>
+          <a href="https://github.com/Cloud-Data92/Portfolio#run-locally"
+            >Run it locally</a
+          >
+        </li>
+      </ul>
+    </main>
+  </body>
 </html>

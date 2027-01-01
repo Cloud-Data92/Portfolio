@@ -2,6 +2,14 @@
 // keyboard navigation must never depend on an animation completing.
 export function initMotion() {
   if (!("IntersectionObserver" in window)) return;
+  const steps = document.querySelector(".career-steps");
+  steps.classList.add("wait");
+  new IntersectionObserver(([entry], observer) => {
+    if (entry.isIntersecting) {
+      steps.classList.remove("wait");
+      observer.disconnect();
+    }
+  }, {threshold: 0.25}).observe(steps);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const scrollLinked = CSS.supports("animation-timeline: view()");
   const candidates = document.querySelectorAll(

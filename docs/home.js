@@ -1,5 +1,5 @@
 import { initSystems } from "./systems.js";
-import { initProjects } from "./projects.js";
+import { initPolyBot } from "./polybot.js";
 import { initContact } from "./contact.js";
 import { initStory } from "./story.js";
 import { initGallery, findings } from "./gallery.js";
@@ -28,7 +28,7 @@ document.querySelector("#tableau-overview").innerHTML = ["contribution", "map", 
       <span><small>${title}</small><b>${findings[id][1]}</b><span aria-hidden="true">↗</span></span>
     </a>`;
   }).join("");
-initProjects().catch(console.error);
+initPolyBot(document.querySelector("#polybot"));
 initSystems();
 document.querySelector("#tableau-profile").href = tableau;
 try {

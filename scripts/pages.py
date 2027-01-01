@@ -1,5 +1,4 @@
-"""Build a static technical index and compatibility links for GitHub Pages."""
-from html import escape
+"""Build the GitHub introduction and compatibility links for GitHub Pages."""
 import json
 from pathlib import Path
 import re
@@ -9,7 +8,6 @@ import subprocess
 docs = Path("docs")
 out = Path("build/pages")
 source = Path("technical")
-repo = "https://github.com/Cloud-Data92/Portfolio"
 domain = "https://matthewcicco.com/"
 if out.exists():
     shutil.rmtree(out)
@@ -18,29 +16,10 @@ out.mkdir(parents=True)
 shutil.copytree(docs / "assets", out / "assets")
 
 
-def link(match):
-    label, url = match.groups()
-    if not url.startswith(domain):
-        path = Path(url)
-        if path.is_absolute() or ".." in path.parts or not path.exists():
-            raise ValueError(f"Unexpected README link {url}")
-        kind = "tree" if path.is_dir() else "blob"
-        url = f"{repo}/{kind}/main/{url}"
-    return f'<a href="{escape(url)}">{escape(label)}</a>'
-
-
-rows = []
-for line in Path("README.md").read_text().splitlines():
-    if line.startswith("| ["):
-        cells = line.strip("|").split("|")
-        if len(cells) != 2:
-            raise ValueError("Expected two project columns")
-        spans = [re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, escape(c.strip())) for c in cells]
-        rows.append("<li><span>" + "</span><span>".join(spans) + "</span></li>")
-if len(rows) < 4:
-    raise ValueError("README project table is missing entries")
-template = (source / "index.html").read_text().replace("<body>", '<body data-page="">')
-(out / "index.html").write_text(template.replace("<!-- project rows -->", "\n      ".join(rows)))
+template = (source / "index.html").read_text()
+if template.count("<body>") != 1 or 'src="links.js"' not in template:
+    raise ValueError("The introduction must preserve legacy navigation")
+(out / "index.html").write_text(template.replace("<body>", '<body data-page="">'))
 
 cases = json.loads(subprocess.check_output([
     "node", "--input-type=module", "-e",
@@ -68,7 +47,7 @@ for filename in ("index.html", "about.html", "lineage.html", "lab/index.html",
 <link rel="canonical" href="{dest}">{loader}</head>
 <body data-page="{page}" style="margin:8vw;font:1rem/1.6 system-ui"><main>
 <h1>{title}</h1><a href="{dest}">Visit Matthew Cicco’s portfolio</a>
-<p><a href="/Portfolio/">Back to the technical index</a></p></main></body></html>''')
+<p><a href="/Portfolio/">About Matthew Cicco</a></p></main></body></html>''')
 (out / "links.js").write_text(f"const anchors = {json.dumps(anchors)}, cases = {json.dumps(cases)};\n"
                               + (source / "links.js").read_text())
-print(f"Built {len(rows)} project rows and {len(anchors) - 2} legacy routes")
+print(f"Built the GitHub introduction and {len(anchors) - 2} legacy routes")

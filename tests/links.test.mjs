@@ -2,11 +2,11 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { portfolio, dashboards, dashboardURL, dashboardLinks } from "../docs/lab/links.js";
-test("The flagship and technical index are distinct and every Tableau destination has a preview", () => {
+test("The flagship and GitHub introduction are distinct and every Tableau destination has a preview", () => {
   const readme = readFileSync("README.md", "utf8");
   assert.equal(portfolio, "https://cloud-data92.github.io/Portfolio/");
   assert(readme.includes("[Portfolio](https://matthewcicco.com/)"));
-  assert(readme.includes("[Technical index](" + portfolio + ")"));
+  assert(readme.includes("[About Matthew](" + portfolio + ")"));
   const urls = Object.keys(dashboards).map(dashboardURL);
   assert.equal(new Set(urls).size, 5);
   const workbooks = urls.map((url) => new URL(url).pathname.split("/").at(-2));

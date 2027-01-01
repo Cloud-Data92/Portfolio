@@ -1,12 +1,12 @@
 # Release guide
 
-[Matthew Cicco’s portfolio](https://matthewcicco.com/) runs on Workers Static Assets. The [GitHub Pages index](https://cloud-data92.github.io/Portfolio/) keeps the original résumé URL. Both builds use this repository.
+[Matthew Cicco’s portfolio](https://matthewcicco.com/) runs on Workers Static Assets. The [GitHub introduction](https://cloud-data92.github.io/Portfolio/) keeps the original résumé URL. Both builds use this repository.
 
 ## GitHub Pages
 
-After validation on main, Actions runs `python3 scripts/pages.py` and publishes only `build/pages/`. The project list comes from the README table. The index links to the repository and the portfolio. It has no analytics app or form.
+After validation on main, Actions runs `python3 scripts/pages.py` and publishes only `build/pages/`. The short introduction in `technical/index.html` links to the portfolio, code and tests. It has no analytics app or form.
 
-Legacy About, lineage, lab, events and triage pages forward to fixed destinations. Scripts preserve known section IDs and catalog cases, map the old query section to methodology and ignore arbitrary destinations. The index stays open for unknown fragments. Static links work without JavaScript. Public images retain their paths.
+Legacy About, lineage, lab, events and triage pages forward to fixed destinations. Scripts preserve known section IDs and catalog cases, map the old query section to methodology and ignore arbitrary destinations. The introduction stays open for unknown fragments. Static links work without JavaScript. Public images retain their paths.
 
 To test locally, build the index with Python 3.12 and Node 22+, then run `python3 -m http.server 8875 --bind 127.0.0.1 --directory build/pages`. In production verify the exact Pages URL, `#trade-log`, `lab/?case=warehouse` and the flagship footer link back. To restore the previous Pages release, use a reviewed revert of the technical migration commit on main. The pre-launch site is preserved at [c8fc648](https://github.com/Cloud-Data92/Portfolio/commit/c8fc648dd1e5254a567a241ac5f3fe90779e4675).
 
