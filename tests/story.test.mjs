@@ -5,12 +5,11 @@ import {
   auditInvoices,
   auditRecords,
   exceptionTypes,
-  slotWeek,
   variety,
 } from "../docs/story.js";
+import { metrics, slotDay, slotWeek } from "../docs/slots.js";
 import { ledger, defaults, sum, vendors } from "../docs/lab/core.js";
 import { billing, risk } from "../docs/lab/finance.js";
-import { capacity } from "../docs/lab/capacity.js";
 
 const data = ledger(JSON.parse(fs.readFileSync("docs/lab/ledger.json")));
 
@@ -35,33 +34,67 @@ test("Invoice audit totals tie to the lab, and each exception is counted once", 
   assert.ok(only("Missing").every((r) => r.lines === 0 && r.variance === -r.expected));
 });
 
-test("Slot report compares booked with available inside each market and window", () => {
-  for (const uplift of [-20, -12, 16, 40]) {
-    const week = slotWeek(data, capacity, defaults(capacity), uplift);
-    assert.equal(week.length, 7);
-    for (const { weekday, markets } of week) {
-      assert.equal(markets.length, 9);
-      const { rows } = capacity.run(data, {
-        ...defaults(capacity),
-        weekday,
-        uplift,
-        target: 100,
-      });
-      assert.equal(sum(markets, "booked"), sum(rows, "forecast"));
-      assert.equal(sum(markets, "available"), sum(rows, "available"));
-      for (const m of markets) {
-        const over = sum(m.windows, (w) => Math.max(0, w.booked - w.available));
-        assert.equal(m.over, over);
-        assert.equal(m.status === "over", over > 0);
-        if (m.status === "near") assert.ok(m.booked >= 0.9 * m.available);
-        if (m.status === "under") assert.ok(m.booked <= 0.8 * m.available);
+test("Slot totals roll up from stores to ZIP groups to markets", () => {
+  const map = JSON.parse(fs.readFileSync("docs/slot-map.json"));
+  const stores = map.markets.flatMap((m) => m.groups.flatMap((g) => g.stores));
+  const zips = map.markets.flatMap((m) => m.groups.map((g) => g.zip));
+  assert.equal(new Set(stores.map((s) => s[0])).size, stores.length);
+  assert.equal(new Set(zips).size, zips.length);
+  // Markets cross state lines, and every ZIP group has several stores.
+  assert.ok(map.markets.filter((m) => new Set(m.groups.map((g) => g.state)).size > 1).length >= 12);
+  assert.ok(map.markets.every((m) => m.groups.every((g) => g.stores.length >= 3)));
+  assert.ok(stores.every(([, x, y]) => x > 0 && x < map.width && y > 0 && y < map.height));
+  for (let day = 0; day < 7; day++)
+    for (const demand of [-20, 0, 30]) {
+      const markets = slotDay(map, day, demand);
+      assert.deepEqual(markets, slotDay(map, day, demand));
+      for (const market of markets) {
+        assert.equal(market.booked, sum(market.groups, "booked"));
+        assert.equal(market.slots, sum(market.groups, "slots"));
+        for (const group of market.groups) {
+          assert.equal(group.booked, sum(group.stores, "booked"));
+          assert.equal(group.slots, sum(group.stores, "slots"));
+          for (const level of [market, group, ...group.stores]) {
+            assert.equal(level.booked, level.am[0] + level.pm[0]);
+            assert.equal(level.slots, level.am[1] + level.pm[1]);
+            assert.equal(level.status === "over", level.booked > level.slots);
+          }
+        }
       }
-      // The opening view shows every status, whichever day is selected.
-      if (uplift === -12)
+      // The opening demand shows every status on the map each day.
+      if (!demand)
         for (const status of ["over", "near", "under"])
-          assert.ok(markets.some((m) => m.status === status), weekday + " " + status);
+          assert.ok(markets.some((m) => m.groups.some((g) => g.status === status)));
     }
+});
+
+test("The weekly chart matches the map, and flatbed plus box equals the total", () => {
+  const map = JSON.parse(fs.readFileSync("docs/slot-map.json"));
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, a + " " + b);
+  const all = slotWeek(map, 0),
+    flatbed = slotWeek(map, 0, "Flatbed"),
+    box = slotWeek(map, 0, "Box");
+  for (let day = 0; day < 7; day++) {
+    const shown = slotDay(map, day, 0);
+    all.forEach((market, i) => {
+      assert.equal(market.week[day].booked, shown[i].booked);
+      assert.equal(market.week[day].slots, shown[i].slots);
+      market.groups.forEach((g, j) =>
+        assert.equal(g.week[day].booked, shown[i].groups[j].booked),
+      );
+    });
   }
+  all.forEach((market, i) => {
+    for (const key of ["booked", "slots", "used", "hours", "onTime", "done"]) {
+      near(market.total[key], sum(market.week, key));
+      near(market.total[key], sum(market.groups, (g) => g.total[key]));
+      near(market.total[key], flatbed[i].total[key] + box[i].total[key]);
+    }
+    for (const day of [...market.week, ...market.groups.flatMap((g) => g.week)]) {
+      assert.ok(day.onTime >= 0 && day.onTime <= day.done && day.done <= day.slots);
+      assert.ok(Object.values(metrics).every((m) => m.tone(day[m.parts[0]] / day[m.parts[1]])));
+    }
+  });
 });
 
 test("Record audit flags by signal count and clears IDs that only differ in format", () => {

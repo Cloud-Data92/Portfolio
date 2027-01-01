@@ -33,8 +33,11 @@ initFlights(document.querySelector("#aviation-demo"));
 initAlerts(document.querySelector("#news-demo"));
 document.querySelector("#tableau-profile").href = tableau;
 try {
-  const data = ledger(await read("ledger.json", "json"));
-  initWork(data, cases, defaults);
+  const [rows, map] = await Promise.all([
+    read("ledger.json", "json"),
+    read("../slot-map.json", "json"),
+  ]);
+  initWork(ledger(rows), cases, defaults, map);
 } catch (e) {
   fail(e);
 }

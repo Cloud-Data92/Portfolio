@@ -1,4 +1,4 @@
-import { polygons, pos } from "./lab/plots.js";
+import { initSlots } from "./slots.js";
 import { any, money, sum, vendors } from "./lab/core.js";
 
 // One finite run per demo. A hidden tab or an offscreen demo keeps its place.
@@ -44,8 +44,8 @@ function sequence(root, last, ms, draw) {
   render();
   return seek;
 }
-const bar = (label) =>
-  `<div class="demo-bar"><span><b>${label}</b><small>Interactive demo · sample data</small></span><button type="button" class="play">Play</button></div>`;
+const bar = (label, note = "Interactive demo · sample data") =>
+  `<div class="demo-bar"><span><b>${label}</b><small>${note}</small></span><button type="button" class="play">Play</button></div>`;
 const signed = (cents) => (cents > 0 ? "+" : "") + money(cents);
 
 // Invoice audit. Every exception is a delivery whose charge and contract rate disagree.
@@ -124,149 +124,6 @@ function invoices(root, rows) {
   root.querySelector("select").onchange = (e) => {
     carrier = e.target.value;
     seek(order.indexOf(type));
-  };
-}
-
-// Slot reporting. AM and PM stay separate because a spare morning slot cannot
-// cover an oversold evening.
-export const slotStatus = {
-  over: "Oversold",
-  near: "Nearly sold out",
-  under: "Undersold",
-  ok: "On track",
-};
-const week = [
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-  "Sunday",
-];
-export function slotWeek(data, model, settings, uplift) {
-  return week.map((weekday) => {
-    const { rows } = model.run(data, { ...settings, weekday, uplift, target: 100 });
-    const markets = Object.values(Object.groupBy(rows, (r) => r.z)).map((windows) => {
-      const booked = sum(windows, "forecast"),
-        available = sum(windows, "available"),
-        over = sum(windows, (r) => Math.max(0, r.forecast - r.available));
-      const share = booked / available;
-      return {
-        name: windows[0].market,
-        z: windows[0].z,
-        booked,
-        available,
-        over,
-        status: over ? "over" : share >= 0.9 ? "near" : share <= 0.8 ? "under" : "ok",
-        windows: windows.map((r) => ({
-          slot: r.slot,
-          booked: r.forecast,
-          available: r.available,
-        })),
-      };
-    });
-    return { weekday, markets };
-  });
-}
-function slots(root, data, model, settings) {
-  const start = -12;
-  let plan = slotWeek(data, model, settings, start),
-    day = 0,
-    chosen = null,
-    filter = null;
-  root.innerHTML =
-    bar("Delivery slots") +
-    `<div class="chips" role="group" aria-label="Filter markets by status">${["over", "near", "under"].map((k) => `<button type="button" data-status="${k}"><i aria-hidden="true"></i>${slotStatus[k]} <b></b></button>`).join("")}</div>
- <svg class="slot-map" viewBox="10 4 362 184" role="group" aria-label="Markets">
- ${polygons.map((p, i) => `<g role="button" tabindex="0"><polygon points="${p}"/><text x="${pos[i][0]}" y="${pos[i][1] - 4}"></text><text x="${pos[i][0]}" y="${pos[i][1] + 11}"></text></g>`).join("")}</svg>
- <div class="slot-detail"><div><b></b><span></span></div>${["AM", "PM"].map((w) => `<div class="window"><small>${w}</small><i aria-hidden="true"><u></u></i><span></span></div>`).join("")}</div>
- <div class="weekdays" role="group" aria-label="Select day">${week.map((d) => `<button type="button" aria-label="${d}">${d.slice(0, 3)}</button>`).join("")}</div>
- <label class="demand">Demand <input type="range" min="-20" max="40" value="${start}" aria-label="Demand change in percent"><output></output></label>`;
-  const days = root.querySelectorAll(".weekdays button"),
-    groups = [...root.querySelectorAll("g")],
-    chips = [...root.querySelectorAll(".chips button")],
-    slider = root.querySelector("input");
-  function draw() {
-    const { weekday, markets } = plan[day];
-    days.forEach((d, i) => d.setAttribute("aria-pressed", i === day));
-    const label = (slider.value > 0 ? "+" : "") + slider.value + "%";
-    root.querySelector("output").textContent = label;
-    slider.setAttribute("aria-valuetext", label);
-    for (const chip of chips) {
-      const { status } = chip.dataset;
-      chip.querySelector("b").textContent = markets.filter(
-        (m) => m.status === status,
-      ).length;
-      chip.setAttribute("aria-pressed", filter === status);
-    }
-    const shown = markets.filter((m) => !filter || m.status === filter);
-    const current =
-      shown.find((m) => m.z === chosen) ??
-      shown.toSorted((a, b) => b.booked / b.available - a.booked / a.available)[0] ??
-      markets[0];
-    for (const m of markets) {
-      const g = groups[m.z];
-      const note =
-        m.status === "over"
-          ? m.over + " over"
-          : m.status === "ok"
-            ? "On track"
-            : m.available > m.booked
-              ? m.available - m.booked + " left"
-              : "Full";
-      g.dataset.status = m.status;
-      g.classList.toggle("faded", !shown.includes(m));
-      g.setAttribute("aria-pressed", m === current);
-      g.setAttribute(
-        "aria-label",
-        `${m.name}, ${slotStatus[m.status]}: ${m.booked} booked, ${m.available} available`,
-      );
-      g.children[1].textContent = m.name;
-      g.children[2].textContent = note;
-    }
-    root.querySelector(".slot-detail b").textContent = current.name;
-    root.querySelector(".slot-detail div span").textContent =
-      `${weekday} · ${slotStatus[current.status]}`;
-    const top = Math.max(...current.windows.flatMap((w) => [w.booked, w.available]));
-    root.querySelectorAll(".window").forEach((el, i) => {
-      const w = current.windows[i];
-      el.querySelector("i").style.width = (100 * w.available) / top + "%";
-      el.querySelector("u").style.width = (100 * w.booked) / w.available + "%";
-      el.style.setProperty("--full", (100 * w.available) / Math.max(w.booked, w.available) + "%");
-      el.querySelector("span").textContent = `${w.booked} booked / ${w.available} slots`;
-    });
-  }
-  const seek = sequence(root, 6, 1650, (i) => {
-    day = i;
-    draw();
-  });
-  days.forEach((b, i) => (b.onclick = () => seek(i)));
-  chips.forEach((chip) => {
-    chip.onclick = () => {
-      filter = filter === chip.dataset.status ? null : chip.dataset.status;
-      chosen = null;
-      seek(day);
-    };
-  });
-  groups.forEach((g, i) => {
-    const pick = () => {
-      chosen = i;
-      if (filter && plan[day].markets.find((m) => m.z === i).status !== filter)
-        filter = null;
-      seek(day);
-    };
-    g.onclick = pick;
-    g.onkeydown = (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        pick();
-      }
-    };
-  });
-  slider.oninput = () => {
-    plan = slotWeek(data, model, settings, Number(slider.value));
-    seek(day);
   };
 }
 
@@ -354,14 +211,9 @@ function records(root, signals) {
   }));
 }
 
-export function initWork(data, cases, defaults) {
+export function initWork(data, cases, defaults, map) {
   const run = (k) => cases[k].run(data, defaults(cases[k]));
   invoices(document.querySelector("#bill-demo"), run("billing").rows);
-  slots(
-    document.querySelector("#slot-demo"),
-    data,
-    cases.capacity,
-    defaults(cases.capacity),
-  );
+  initSlots(document.querySelector("#slot-demo"), map, { bar, sequence });
   records(document.querySelector("#risk-demo"), run("risk").tables.signals);
 }
