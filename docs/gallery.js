@@ -91,7 +91,10 @@ export function initGallery(container) {
           fill: "forwards",
         });
     }
-    timer = setTimeout(() => select(current + 1), interval);
+    timer = setTimeout(() => {
+      select(current + 1);
+      if (current === items.length - 1) stop();
+    }, interval);
   }
   function stop() {
     paused = true;

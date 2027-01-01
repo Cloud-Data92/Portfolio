@@ -1,10 +1,12 @@
-[![Matthew Cicco — Data modeling, BI and systems integration](docs/assets/github-banner.png)](https://cloud-data92.github.io/Portfolio/)
+# Data systems and analytics
 
 [Portfolio](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [Independent projects](https://cloud-data92.github.io/Portfolio/#projects) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
-# Data systems and analytics
+## Architecture and data contracts
 
-This repository powers the portfolio. All examples use synthetic data. The browser replays run locally without credentials, connected accounts or outbound alerts.
+- **Batch analytics.** Python builds a seeded synthetic ledger. JavaScript models and DuckDB queries use the same records. The comparison pairs events by transport trace, then tests IDs and amounts in cents. Timestamps are UTC.
+- **Warehouse.** [Batch generation](warehouse/batches.py) feeds raw receipts, staging and facts. [Recovery tests](tests/test_load.py) verify rollback, retry and idempotent replay.
+- **Offline systems.** Each browser replay derives its state from a prefix of fixed synthetic observations. The [SQLite integration replay](scripts/events.py) separately tests persistence across restarts. No live feeds or outbound notifications.
 
 | Explore | Reproduce |
 | --- | --- |
@@ -39,6 +41,6 @@ DuckDB is the local default. Snowflake and dbt are personal projects. Snowflake 
 
 ## Hosting
 
-GitHub Pages publishes only `docs/` after validation on `main`. Keep the same files for a custom domain. The [optional contact backend](worker/README.md) stays outside the published directory. The public form creates drafts only.
+GitHub Pages publishes only `docs/` after validation on `main`. The [technical index migration plan](TECHNICAL-INDEX.md) preserves existing URLs. The [optional contact backend](worker/README.md) stays outside the published directory. The public form creates drafts only.
 
 The [civilian replay basemap](docs/assets/new-england.svg) uses [Natural Earth public-domain data](https://www.naturalearthdata.com/about/terms-of-use/) at 1:10m. Land, roads, urban areas and state boundaries are clipped to southern New England and projected locally. All routes and observations are fictional screen-space fixtures.

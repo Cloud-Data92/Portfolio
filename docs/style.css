@@ -1083,24 +1083,7 @@ p a {
       translate: 0 0;
     }
   }
-  @supports (animation-timeline: view()) {
-    .hero {
-      overflow: clip;
-    }
-    .hero img {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    @keyframes drift {
-      from {
-        translate: 0 0;
-      }
-      to {
-        translate: 0 28px;
-      }
-    }
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   .home * {
@@ -1327,7 +1310,7 @@ td details span {
   border-radius: 30px;
   padding: 3px;
 }
-.insight button {
+.insight-figure button {
   font-size: 13px;
   border: none;
   padding: 9px 14px;
@@ -1335,7 +1318,7 @@ td details span {
   color: #ccddfa;
   border-radius: 24px;
 }
-.insight button:hover {
+.insight-figure button:hover {
   color: white;
   background: #263f66;
 }
@@ -1422,7 +1405,7 @@ td details span {
   }
 }
 @media (max-width: 540px) {
-  .insight button {
+  .insight-figure button {
     padding: 9px 10px;
     min-height: 42px;
     font-size: 12px;
@@ -2565,43 +2548,6 @@ footer .wrap {
 }
 @media(prefers-reduced-motion:reduce){.tableau-overview-card{transition:none}.tableau-overview-card:hover{transform:none}}
 
-/* Scroll-driven depth: deliberately keep copy readable and controls usable.
-   These effects track the visitor's position, not a timer. Native scrolling
-   remains unchanged; unsupported browsers retain the subtle earlier fallback. */
-@media screen and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    /* Use viewport timelines, not the otherwise non-scrolling overflow-hidden cards. */
-    .home :is(.project-card,.tableau-overview-card) {overflow:clip}
-    .home.ready :is(.aviation-console,.market-screen,.news-screen,.project-visual,
-      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img) {
-      animation: scroll-surface linear both;
-      animation-duration: auto;
-      animation-timeline: view();
-      animation-range: entry 0% entry 52%;
-      transform-origin: center bottom;
-    }
-    .home.ready :is(.aviation-console,.market-screen,.news-screen,.project-visual,
-      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img):focus-within,
-    .home.ready :target :is(.aviation-console,.market-screen,.news-screen,.project-visual,
-      .insight-figure,.case .visual,#featured-workbook,.tableau-overview-card img) {
-      animation: none;
-    }
-    @keyframes scroll-surface {
-      from { translate: 0 15px; scale: .989; }
-      to { translate: 0 0; scale: 1; }
-    }
-    .home.ready :is(.sys-intro,.story-subheading,.tableau-overview-title) {
-      animation: scroll-heading linear both;
-      animation-duration: auto;
-      animation-timeline: view();
-      animation-range: entry 0% entry 60%;
-    }
-    @keyframes scroll-heading {
-      from { translate: 0 8px; }
-      to { translate: 0 0; }
-    }
-  }
-}
 @media(min-width:901px) {
 
   .home .story-subheading{margin-top:clamp(80px,8vw,122px)}
@@ -2837,11 +2783,145 @@ footer .wrap {
 .home .hero .btn:first-child:hover{background:#17419b}
 #lineage-teaser{background:#eff5fc;border-color:#d6e3f3}
 .ribbon-0{fill:#b9cde6;stroke:#eff5fc}
-.home #batch{background:#e7eff9;color:#162436}
+.home #batch{background:linear-gradient(#f5f8fc,#e5eef9 47%,#dbe8f7);color:#162436}
 #batch .kicker,#batch h2 span{color:#214f9c}
 #batch .insight-copy p{color:#3c4d63}
 #batch .batch-decision b{color:#152947}
 #batch .batch-links a,#batch .batch-links span{color:var(--blue)}
 #batch .insight-figure{background:#142238;color:white;padding:clamp(14px,2vw,26px);border-radius:18px}
-.home #archive{background:white;box-shadow:0 0 0 100vmax white;clip-path:inset(0 -100vmax)}
-@media(max-width:390px){#batch .insight button{padding:8px 6px;font-size:12px}#batch .matrix-key{font-size:11px}}
+
+@media(max-width:390px){#batch .insight-figure button{padding:8px 6px;font-size:12px}#batch .matrix-key{font-size:11px}}
+
+/* One continuous reading surface, with the same anchors as the case pages. */
+.home main {overflow-x:clip}
+.home .hero {background:linear-gradient(165deg,#fff 48%,#f5f9ff);border:none;overflow:clip}
+.home .hero .wrap {padding-block:clamp(36px,4vw,66px);gap:2%}
+.network-art {width:110%;margin-inline-start:-5%;aspect-ratio:620/420;pointer-events:none}
+#network, .network-art img {display:block;width:100%;height:100%;margin:0;max-width:none}
+.home {background:#f5f8fc}
+.home .proof {padding-block:clamp(24px,2.7vw,42px)}
+.home .insight {align-items:start;padding-block:clamp(45px,6.6vw,104px)}
+.batch-evidence {min-width:0;width:100%;max-width:620px;justify-self:center}
+#batch #lineage-teaser {max-width:none;background:#fbfdff;border-color:#d6e1f0;box-shadow:0 10px 42px #294a7510}
+.trace-connector{height:clamp(34px,5vw,74px);width:2px;background:#3165c8;margin:auto;transform-origin:top}
+.trace-connector::after{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#3165c8;position:relative;left:-4px;top:calc(50% - 5px);box-shadow:0 0 0 6px #3165c821}
+.checking .matrix rect.traced{stroke:white;stroke-width:2}
+#batch .insight-figure {box-shadow:0 22px 46px -16px #16346155}
+@media(min-width:851px) and (min-height:660px){
+ #batch-question {position:sticky;top:clamp(125px,21vh,240px)}
+}
+@media(max-width:850px){
+ .home .insight {max-width:620px}
+ .batch-evidence {justify-self:stretch}
+}
+@media(max-width:760px){
+ .network-art{margin:0 auto;width:min(100%,425px)}
+ .home .hero .wrap{gap:12px;padding-block:34px 12px}
+}
+.home {--page:min(1184px,89%)}
+@media(max-width:1100px){.home{--page:93%}}
+@media(max-width:700px){.home{--page:90%}}
+.home #projects {width:100%;padding-top:0;isolation:isolate}
+.home #projects>:not(.systems-grid){width:var(--page);margin-inline:auto}
+.home :is(.workspace-chapter,.aviation-card,#lab,#archive,#services){width:100%;padding-inline:calc((100% - var(--page)) / 2)}
+
+.home #lab,.home #archive,.home #services {position:relative;isolation:isolate;border:0}
+.home :is(#lab,#archive,#services)::before,
+.workspace-chapter::before,.aviation-card::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none
+}
+.home #lab::before {background:linear-gradient(#f5f8fc,#fff)}
+.home #archive::before{background:linear-gradient(white 72%,#f2f6fb)}
+.home #services::before{background:linear-gradient(#f2f6fb,#e6eef8)}
+.home .contact {background:linear-gradient(#e6eef8,#fafcff 52%);border:none}
+.home footer {background:#101927}
+.home header {transition:background-color .3s,border-color .3s}
+.home header[data-night]{background:#101927f5;border-color:#29384a;color:white}
+.home header[data-night] :is(.brand,nav a){color:#f5f8ff}
+.home header[data-night] :is(nav a[aria-current],.brand-suffix){color:#99bcff}
+.home header[data-night] .btn {background:#245acf;color:white}
+.home header[data-night] .reading-line {background:#84baff}
+
+/* Each chapter shares a viewport timeline. Adjacent layers settle in order,
+   before the controls reach the middle of the screen. No scroll listeners
+   measure these individual elements or move the viewport. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) {
+    .home.ready :is(.proof,#batch-question,.project-intro,.sys-intro,.story-subheading,
+      #lab .sectionhead,#archive .intro,.tableau-overview-title,#about,.contact .wrap,
+      .project-grid,#cases,.cap-grid,.tableau-overview,.pipeline-strip){
+      view-timeline:--chapter block;
+    }
+    .home.ready :is(.proof>div,.insight-copy>*,.project-intro>div>*,.sys-intro>div,
+      .sys-intro>p,.story-subheading>*,#lab .sectionhead h2,#lab .sectionhead p,
+      #archive .intro>*,.tableau-overview-title>*,#about>*,.contact .wrap>div,
+      .project-grid>article,.cap-grid>article,.pipeline-strip>div){
+      animation:surface-copy linear both;
+      animation-timeline:--chapter;
+      animation-range:cover var(--in,0%) cover var(--out,22%);
+    }
+    .home.ready :is(.proof,.insight-copy,.project-intro>div,.sys-intro,.story-subheading,
+      #lab .sectionhead>div,#archive .intro,#about,.contact .wrap,.project-grid,.cap-grid,.pipeline-strip)>:nth-child(2){
+      --in:4%;--out:26%
+    }
+    .home.ready :is(.proof,.insight-copy,.project-intro>div,.story-subheading,
+      #about,.project-grid,.cap-grid,.pipeline-strip)>:nth-child(n+3){
+      --in:8%;--out:30%
+    }
+    .home.ready :is(.proof,.insight-copy,#about,.pipeline-strip)>:nth-child(n+4){
+      --in:11%;--out:33%
+    }
+    .home.ready :is(.case,.warehouse,.tableau-overview-card,.insight-figure,
+      #lineage-teaser,.aviation-console,.market-screen,.news-screen,#originals,.project-support){
+      animation:surface-panel linear both;
+      animation-timeline:view(block);
+      animation-range:cover var(--lead,0%) cover var(--land,26%);
+      transform-origin:50% 35%;
+    }
+    .home.ready :is(.case,.tableau-overview-card):nth-child(3n+2){--lead:4%;--land:30%}
+    .home.ready :is(.case,.tableau-overview-card):nth-child(3n){--lead:8%;--land:34%}
+    .home.ready :is(.market-screen,.news-screen,.aviation-console){--land:23%}
+    .home.ready :is(.insight-figure, #lineage-teaser, .market-screen,.news-screen,
+      .aviation-console,.case,.warehouse,.tableau-overview-card,#originals):has(:focus-visible){
+      animation:none
+    }
+    .home.ready .network-art {
+      animation:network-exit linear both;
+      animation-timeline:view(block);
+      animation-range:exit 0% exit 100%;
+    }
+    .home.ready :is(#feed-flow svg,#m-chart,#m-trend){
+      animation:flow-across linear both;
+      animation-timeline:view(block);
+      animation-range:cover 0% cover 30%;
+    }
+    .home.ready .trace-connector {
+      animation:draw-link linear both;
+      animation-timeline:view(block);
+      animation-range:cover 0% cover 26%;
+    }
+    @keyframes surface-copy {
+      from{translate:0 clamp(22px,3.6vw,52px)}
+      to{translate:0 0}
+    }
+    @keyframes surface-panel {
+      from{translate:0 clamp(32px,5vw,76px);scale:.947}
+      to{translate:0 0;scale:1}
+    }
+    @keyframes network-exit {
+      from{translate:0 0;scale:1}
+      to{translate:0 12%;scale:1.055}
+    }
+    @keyframes flow-across{
+      from{clip-path:inset(-2% 95% -2% -2%)}
+      to{clip-path:inset(-2%)}
+    }
+    @keyframes draw-link{from{scale:1 0}to{scale:1 1}}
+    @media(max-width:920px){
+      .home.ready :is(.project-grid>article,.cap-grid>article,.proof>div,.contact .wrap>div){
+        animation-timeline:view(block);
+      }
+      .home.ready :is(.market-screen,.news-screen,.aviation-console){--land:13%}
+    }
+  }
+}

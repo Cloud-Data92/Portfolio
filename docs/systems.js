@@ -12,68 +12,100 @@ import {
   flightReading,
 } from "./replays.js";
 
-function player(root, prefix, total, initial, render, onStop = () => {}) {
+// Autoplay gives a single, bounded preview. Manual playback can continue to the end.
+function player(root, prefix, total, initial, render, interpolate) {
   const find = (id) => root.querySelector("#" + prefix + "-" + id);
   const play = find("play"),
     seek = find("seek"),
     counter = find("counter");
+  const speed = find("speed");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const previewEnd = prefix === "m" ? 19 : prefix === "n" ? 12 : total;
   let timer = null,
+    frame = null,
     visible = false,
-    manual = false,
-    index = initial;
+    manual = false;
+  let index = initial,
+    position = initial;
   seek.max = total;
+  const running = () => frame !== null || timer !== null;
   function stop() {
-    if (timer) onStop();
+    cancelAnimationFrame(frame);
     clearInterval(timer);
-    timer = null;
+    frame = timer = null;
     play.textContent = index === total ? "↻ Replay" : "▶ Play";
     play.setAttribute("aria-pressed", "false");
+    root.removeAttribute("data-playing");
   }
   function pause() {
     manual = true;
     stop();
   }
-  function draw(n, animate = false) {
+  function draw(n) {
     index = n;
     seek.value = n;
     counter.textContent = pad(n) + " / " + total;
     seek.setAttribute("aria-valuetext", n + " of " + total);
-    render(n, animate && !motion.matches);
-    if (!timer) stop();
+    render(n);
+    if (!running()) stop();
   }
   function inspect(n) {
     pause();
+    position = n;
     draw(n);
   }
-  const speed = find("speed");
+  function start() {
+    if (running()) return;
+    if (index === total) {
+      position = 1;
+      draw(1);
+    }
+    const end = manual ? total : previewEnd;
+    const interval = 2000 / Number(speed?.value ?? 1);
+    if (interpolate && !motion.matches) {
+      // Keep fractional position on pause. Only observations update the history.
+      const from = position,
+        startTime = performance.now();
+      function tick(now) {
+        position = Math.min(
+          end,
+          from + Math.max(0, now - startTime) / interval,
+        );
+        if (Math.floor(position) !== index) draw(Math.floor(position));
+        interpolate(position);
+        if (position === end) pause();
+        else frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    } else {
+      timer = setInterval(() => {
+        position = index + 1;
+        draw(position);
+        if (index >= end) pause();
+      }, interval);
+    }
+    root.setAttribute("data-playing", "");
+    play.setAttribute("aria-pressed", "true");
+    play.textContent = "Ⅱ Pause";
+  }
   if (speed)
     speed.onchange = () => {
-      if (timer) {
+      manual = true;
+      if (running()) {
         stop();
         start();
       }
     };
-  function start() {
-    if (timer) return;
-    if (index === total) draw(1);
-    timer = setInterval(
-      () => (index === total ? pause() : draw(index + 1, true)),
-      2000 / Number(speed?.value ?? 1),
-    );
-    play.setAttribute("aria-pressed", "true");
-    play.textContent = "Ⅱ Pause";
-  }
   play.onclick = () => {
     manual = true;
-    timer ? stop() : start();
+    running() ? stop() : start();
   };
   seek.oninput = () => inspect(+seek.value);
   find("step").onclick = () => inspect((index % total) + 1);
   find("reset").onclick = () => inspect(1);
   function sync() {
-    if (!visible || document.hidden) stop();
-    else if (!manual && !motion.matches) start();
+    if (!visible || document.hidden || motion.matches) stop();
+    else if (!manual) start();
   }
   if ("IntersectionObserver" in window)
     new IntersectionObserver(
@@ -83,13 +115,26 @@ function player(root, prefix, total, initial, render, onStop = () => {}) {
       },
       { threshold: 0.22 },
     ).observe(root);
-  motion.addEventListener("change", () => (motion.matches ? stop() : sync()));
+  motion.addEventListener("change", () => {
+    sync();
+    if (motion.matches && interpolate) {
+      position = index;
+      interpolate(position);
+    }
+  });
   document.addEventListener("visibilitychange", sync);
   root.addEventListener("focusin", (e) => {
     if (!e.target.closest(".deck")) pause();
   });
   draw(initial);
-  return { pause, inspect, redraw: () => draw(index) };
+  return {
+    pause,
+    inspect,
+    redraw: () => {
+      draw(index);
+      if (interpolate) interpolate(position);
+    },
+  };
 }
 
 function initMarket(root) {
@@ -293,7 +338,7 @@ function initNews(root) {
               <span class="chat-icon" aria-hidden="true">✦</span>
               <span><span class="chat-author">Event Monitor <small>APP</small> <time>${clock(r.at)}</time></span>
                 <span class="chat-embed"><b>${r.title}</b>
-                <span class="embed-fields"><span>Source<strong>${r.source}</strong></span><span>Category<strong>${r.kind}</strong></span><span>Delay<strong>${r.at-r.published} s</strong></span></span>
+                <span class="embed-fields"><span>Source<strong>${r.source}</strong></span><span>Category<strong>${r.kind}</strong></span><span>Delay<strong>${r.at - r.published} s</strong></span></span>
                 <span class="embed-stamp"><span>Preview #${pad(r.tick)}</span>Published ${clock(r.published)}</span></span>
               </span></button>`,
         )
@@ -368,7 +413,6 @@ function initNews(root) {
 function initAviation(root) {
   const $ = (id) => root.querySelector("#a-" + id);
   let selected = 0,
-    frame,
     shown = 5;
   const routes = ["Outbound", "Inbound", "Coastal"];
   const marks = flightTracks.map((track, i) => {
@@ -377,7 +421,24 @@ function initAviation(root) {
       "polyline",
     );
     trace.setAttribute("stroke", track.color);
-    $("traces").append(trace);
+    const casing = trace.cloneNode();
+    casing.setAttribute("stroke", "#fff");
+    casing.setAttribute("stroke-opacity", ".9");
+    casing.setAttribute("stroke-width", "5");
+    const fixes = document.createElementNS(trace.namespaceURI, "g");
+    fixes.setAttribute("stroke", "#fff");
+    fixes.setAttribute("fill", track.color);
+    fixes.setAttribute("stroke-width", "1.2");
+    const history = Array.from({ length: 12 }, (_, j) => {
+      const point = flightPosition(track, j + 1);
+      const circle = document.createElementNS(trace.namespaceURI, "circle");
+      circle.setAttribute("cx", point.x);
+      circle.setAttribute("cy", point.y);
+      circle.setAttribute("r", "3.3");
+      fixes.append(circle);
+      return point.x + "," + point.y;
+    });
+    $("traces").append(casing, trace, fixes);
     const group = document.createElementNS(trace.namespaceURI, "g");
     const side = i === 2 ? -1 : 1;
     group.innerHTML = `<circle r="17" fill="#ffffff" stroke="${track.color}" filter="url(#map-shadow)"/>
@@ -393,7 +454,15 @@ function initAviation(root) {
       replay.pause();
       replay.redraw();
     };
-    return { group, trace, button };
+    return {
+      group,
+      trace,
+      button,
+      casing,
+      fixes,
+      history,
+      symbol: group.querySelector("path"),
+    };
   });
   const history = Array.from({ length: 12 }, (_, i) => {
     const b = document.createElement("button");
@@ -401,6 +470,19 @@ function initAviation(root) {
     $("history").append(b);
     return b;
   });
+  // Measure labels only after font or viewport changes. Compare in SVG units
+  // so following an aircraft does not trigger layout reads on each frame.
+  const placeNames = [...$("places").querySelectorAll("text")];
+  const measurePlaces = () =>
+    placeNames.map((label) => ({ label, box: label.getBBox() }));
+  let places = measurePlaces();
+  function relabel() {
+    if ($("places").style.display === "none") return;
+    places = measurePlaces();
+    plot(shown);
+  }
+  document.fonts.ready.then(relabel);
+  window.addEventListener("resize", relabel);
   function plot(t) {
     shown = t;
     if ($("zoom").getAttribute("aria-pressed") === "true") {
@@ -414,32 +496,47 @@ function initAviation(root) {
           226.8,
         ].join(" "),
       );
-    } else $("map").setAttribute("viewBox", "0 0 720 378");
-    flightTracks.forEach((track, i) => {
-      const { group, trace } = marks[i],
-        pos = flightPosition(track, t);
+    } else if ($("map").getAttribute("viewBox") !== "0 0 720 378")
+      $("map").setAttribute("viewBox", "0 0 720 378");
+    const positions = flightTracks.map((track) => flightPosition(track, t));
+    for (const { label, box } of places) {
+      const covered = positions.some(
+        ({ x, y }, i) =>
+          x + (i === 2 ? 24 : 125) > box.x &&
+          x - (i === 2 ? 125 : 24) < box.x + box.width &&
+          y + 22 > box.y &&
+          y - 22 < box.y + box.height,
+      );
+      const opacity = covered ? "0" : "1";
+      if (label.style.opacity !== opacity) label.style.opacity = opacity;
+    }
+    positions.forEach((pos, i) => {
+      const { group, trace, casing, history, symbol } = marks[i];
       group.setAttribute("transform", `translate(${pos.x} ${pos.y})`);
-      group
-        .querySelector("path")
-        .setAttribute("transform", "rotate(" + pos.heading + ")");
-      const points = Array.from({ length: Math.ceil(t) }, (_, j) =>
-        flightPosition(track, Math.min(j + 1, t)),
-      );
-      trace.setAttribute(
-        "points",
-        points.map((v) => v.x + "," + v.y).join(" "),
-      );
+      symbol.setAttribute("transform", "rotate(" + pos.heading + ")");
+      const points = history
+        .slice(0, Math.floor(t))
+        .concat(pos.x + "," + pos.y)
+        .join(" ");
+      trace.setAttribute("points", points);
+      casing.setAttribute("points", points);
     });
   }
-  function render(n, animate) {
-    cancelAnimationFrame(frame);
+  function render(n) {
     $("tick").textContent = pad(n) + " / 12";
     const track = flightTracks[selected],
       r = flightReading(selected, n);
     $("flight-id").textContent = track.id + " · " + r.time;
     $("height").textContent = r.height.toLocaleString("en-US") + " ft";
     $("detail").textContent = r.phase + " · Report " + pad(n);
-    marks.forEach(({ button, group, trace }, i) => {
+    marks.forEach(({ button, group, trace, fixes, casing }, i) => {
+      [...fixes.children].forEach(
+        (circle, j) =>
+          (circle.style.display = i === selected && j < n ? "" : "none"),
+      );
+      casing.style.display = i === selected ? "" : "none";
+      trace.setAttribute("stroke-width", i === selected ? 3 : 2);
+      group.classList.toggle("tracking", i === selected);
       button.setAttribute("aria-pressed", String(selected === i));
       group.firstElementChild.setAttribute(
         "stroke-width",
@@ -462,20 +559,9 @@ function initAviation(root) {
         sample.phase;
       b.setAttribute("aria-label", b.title);
     });
-    if (!animate) return plot(n);
-    const start = performance.now(),
-      from = shown;
-    function move(time) {
-      const progress = Math.max(0, Math.min(1, (time - start) / 1500));
-      plot(from + (n - from) * progress);
-      if (progress < 1) frame = requestAnimationFrame(move);
-    }
-    frame = requestAnimationFrame(move);
+    plot(n);
   }
-  const replay = player(root, "a", 12, 5, render, () => {
-    cancelAnimationFrame(frame);
-    plot(+$("seek").value);
-  });
+  const replay = player(root, "a", 12, 5, render, plot);
   for (const [button, layer] of [
     ["trails", "traces"],
     ["labels", "places"],
@@ -485,8 +571,10 @@ function initAviation(root) {
       replay.pause();
       const active = $(button).getAttribute("aria-pressed") !== "true";
       $(button).setAttribute("aria-pressed", String(active));
-      if (layer) $(layer).style.display = active ? "" : "none";
-      else plot(shown);
+      if (layer) {
+        $(layer).style.display = active ? "" : "none";
+        if (active && layer === "places") relabel();
+      } else plot(shown);
     };
   }
 }

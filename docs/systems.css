@@ -2,7 +2,7 @@
 .systems-grid {
   display: grid;
   gap: clamp(56px, 7vw, 110px);
-  margin-top: clamp(36px, 5vw, 75px);
+  margin-top: 0;
 }
 .system-card {
   min-width: 0;
@@ -1026,11 +1026,7 @@
   min-width:0;
   grid-template-columns:minmax(0,1fr);
   gap:clamp(60px,7vw,104px);
-  background:#101927;
   color:#f3f7fc;
-  box-shadow:0 0 0 100vmax #101927;
-  clip-path:inset(0 -100vmax);
-  padding-block:clamp(40px,5vw,76px);
 }
 .workspace-chapter .sys-intro p,.workspace-chapter .notes p{color:#c3cede}
 .workspace-chapter :is(.project-tag,summary,a){color:#9cbeff}
@@ -1060,3 +1056,62 @@
 #n-preview[data-outcome=Preview] #n-title{color:var(--success)}
 #n-preview:not([data-outcome=Preview]) #n-title{color:var(--exception)}
 @media(max-width:400px){.chat-embed{padding:9px}.chat-embed .embed-stamp,.chat-embed .embed-stamp span{font-size:10px}.chat-embed .embed-fields span{font-size:11px}}
+
+/* The map floats across the lower edge of the engineering chapter. */
+.workspace-chapter,.aviation-card{position:relative}
+.workspace-chapter{padding-top:clamp(175px,19vw,310px)}
+.workspace-chapter::before{
+  bottom:calc(-1 * clamp(56px,7vw,110px) - 1px);
+  top:-1px;
+  background:linear-gradient(#dbe8f7 0%,#dbe8f7 5%,#c7d9ed 20%,#7594b8 48%,#263b59 77%,#101927 100%) top / 100% clamp(154px,16vw,256px) no-repeat,#101927
+}
+.workspace-chapter .project-intro{margin:0;justify-content:center;text-align:center}
+.project-intro h2{font-size:clamp(36px,5.25vw,76px);line-height:1.05;text-wrap:balance;max-width:850px}
+.workspace-chapter .project-intro p{color:#c6d4e7;margin:18px auto 0;max-width:560px;line-height:1.6}
+.workspace-chapter .project-intro .eyebrow,.aviation-card .project-tag{color:#a3c3ff}
+.aviation-card::before{background:linear-gradient(#101927 0% 32%,#263850 44%,#baccde 67%,#f5f8fc 88%)}
+.aviation-card .sys-intro h3{color:white}
+.aviation-card .sys-intro p{color:#c3cede}
+.aviation-console {box-shadow:0 28px 60px -20px #06173044;border:1px solid #7c96a844}
+.aviation-map {background:#a9cddd}
+.aviation-bar{background:#182d42}
+.aviation-map-label{color:#153954}
+#a-places text{letter-spacing:.018em}
+#a-places circle{fill:#294150;stroke-width:1.6}
+#a-map{aspect-ratio:720/378}
+.aviation-map-label>span:first-child{color:#1b5cb1}
+@media(max-width:760px){
+ .aviation-card::before{background:linear-gradient(#101927 0% 38%,#536c88 54%,#d6e3f0 72%,#f5f8fc 87%)}
+ #a-places text{font-size:18px}
+ #a-places text:nth-last-child(-n+2){display:none}
+}
+#a-planes g:not(.tracking) text{font-size:12px;font-weight:650}
+#a-planes g.tracking text{stroke-width:5px}
+#a-planes g.tracking circle{fill:#fff;stroke-width:3.2px}
+@media(prefers-reduced-motion:no-preference){
+  #news-demo[data-playing] .chat-message:first-child .chat-embed{
+    animation:receipt-arrival .36s cubic-bezier(.22,.68,.28,1)
+  }
+  #market-demo[data-playing] #m-log button:first-child{
+    animation:receipt-arrival .28s ease-out
+  }
+  @keyframes receipt-arrival{from{translate:0 -7px;background:#294967}to{translate:0 0}}
+}
+
+.confluence{position:absolute;width:min(72%,760px);left:50%;translate:-50% 0;top:2px;height:clamp(160px,17vw,275px);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .confluence{view-timeline:--flow block}
+  .confluence path{stroke-dasharray:1;animation:wire-in linear both;animation-timeline:--flow;animation-range:cover 0% cover 42%}
+  .confluence path:nth-child(even){animation-range:cover 5% cover 47%}
+  @keyframes wire-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ }
+}
+@media(max-width:760px){
+ .confluence{width:85%}
+ .confluence path,.confluence circle{vector-effect:non-scaling-stroke}
+ #a-planes g text,#a-planes g:not(.tracking) text{font-size:20px}
+ #a-planes g circle,#a-planes g path{scale:1.2}
+ #a-places text{font-size:19px}
+}
+@media(prefers-reduced-motion:no-preference){#a-places text{transition:opacity .16s ease-out}}

@@ -30,30 +30,20 @@
       <section class="hero" id="top" aria-label="Introduction">
         <div class="wrap">
           <div>
-            <div class="eyebrow">Matthew Cicco &nbsp; / &nbsp; Data analytics</div>
+            <div class="eyebrow">Matthew Cicco &nbsp; / &nbsp; Analytics &amp; BI</div>
             <h1>Data modeling &amp;<br />systems integration.</h1>
             <p>
-              I use SQL to model capacity and reconcile billing. I help design BigQuery tables for API events and
-              build Tableau dashboards that surface discrepancies.
+              I build SQL models and Tableau dashboards for capacity planning and billing reviews. I also help design BigQuery tables for API events.
             </p>
             <div class="links">
               <a href="#batch" class="btn">Trace a batch <span>↓</span></a>
               <a href="#archive" class="btn light">View Tableau <span>→</span></a>
             </div>
           </div>
-          <div id="lineage-teaser" aria-label="Interactive synthetic event lineage" role="group">
-            <div class="teaser-title"><strong>Event lineage</strong><span>Synthetic data</span></div>
-            <div id="feed-flow" role="img" aria-label="Loading the batch comparison">Loading event data…</div>
-            <div class="teaser-inspect" hidden>
-              <div class="pick-change">
-                <b>Changed IDs</b>
-                <div>
-                  <button aria-label="Previous changed ID">←</button> <span id="trace-count"></span
-                  ><button aria-label="Next changed ID">→</button>
-                </div>
-              </div>
-              <div class="trace-values" aria-live="polite" aria-atomic="true"></div>
-            </div>
+          <div class="network-art" aria-hidden="true">
+            <object id="network" data="assets/network.svg" type="image/svg+xml" tabindex="-1" width="620" height="420">
+              <img src="assets/network.svg" alt="" width="620" height="420" />
+            </object>
           </div>
         </div>
       </section>
@@ -66,198 +56,235 @@
         <div><strong>20M+</strong><span>annual deliveries supported</span></div>
         <div><strong>~$500K</strong><span>one-time billing recovery across six months of charges</span></div>
       </section>
-      <section id="batch" aria-label="Batch comparison"></section>
+      <section id="batch" aria-label="Batch comparison">
+        <div class="wrap insight">
+          <div id="batch-question"></div>
+          <div class="batch-evidence">
+            <div id="lineage-teaser" aria-label="Interactive synthetic event lineage" role="group">
+              <div class="teaser-title"><strong>Event lineage</strong><span>Synthetic data</span></div>
+              <div id="feed-flow" role="img" aria-label="Loading the batch comparison">Loading event data…</div>
+              <div class="teaser-inspect" hidden>
+                <div class="pick-change">
+                  <b>Changed IDs</b>
+                  <div>
+                    <button aria-label="Previous changed ID">←</button> <span id="trace-count"></span
+                    ><button aria-label="Next changed ID">→</button>
+                  </div>
+                </div>
+                <div class="trace-values" aria-live="polite" aria-atomic="true"></div>
+              </div>
+            </div>
+            <div class="trace-connector" aria-hidden="true"></div>
+            <div id="batch-result"></div>
+          </div>
+        </div>
+      </section>
       <section
         class="wrap projects"
         id="projects"
         aria-labelledby="projects-title"
       >
-        <div class="sectionhead project-intro" id="project-demos">
-          <div>
-            <div class="eyebrow">Independent projects</div>
-            <h2 id="projects-title">From data to working systems.</h2>
-            <p>
-              Trace a delayed write, filter repeated alerts or follow a fictional flight. Each replay runs locally with
-              synthetic data.
-            </p>
-          </div>
-        </div>
         <div class="systems-grid">
           <div class="workspace-chapter">
-          <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
-            <div class="sys-intro">
+            <svg class="confluence" viewBox="0 0 720 190" preserveAspectRatio="none" aria-hidden="true" fill="none">
+              <defs>
+                <linearGradient id="wire" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop stop-color="#497cbb"/><stop offset=".65" stop-color="#b3d8ff"/><stop offset="1" stop-color="#629eff"/>
+                </linearGradient>
+              </defs>
+              <g stroke="url(#wire)" stroke-width="1.4">
+                <path pathLength="1" d="M44 10C44 106 340 43 340 158"/>
+                <path pathLength="1" d="M206 34C206 106 350 54 350 164"/>
+                <path pathLength="1" d="M360 16L360.1 170"/>
+                <path pathLength="1" d="M514 34C514 106 370 54 370 164"/>
+                <path pathLength="1" d="M676 10C676 106 380 43 380 158"/>
+              </g>
+              <g fill="#f5fbff" stroke="#5984bd" stroke-width="1.6">
+                <circle cx="44" cy="10" r="4"/><circle cx="206" cy="34" r="4"/><circle cx="360" cy="16" r="4"/><circle cx="514" cy="34" r="4"/><circle cx="676" cy="10" r="4"/>
+              </g>
+              <circle cx="360" cy="171" r="5" fill="#b9ddff"/>
+            </svg>
+            <div class="sectionhead project-intro" id="project-demos">
               <div>
-                <span class="project-tag">01 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
-                <h3 id="market-title">PolyBot telemetry</h3>
+                <div class="eyebrow">Independent projects</div>
+                <h2 id="projects-title">From data to working systems.</h2>
+                <p>Explore a write queue, a notification feed and a moving map. Each simulation runs locally with fictional data.</p>
               </div>
-              <p>
-                I built PolyBot as a personal market-data processor. In this simulation, pause at event 16 to see why
-                an API can respond while writes fall behind.
-              </p>
             </div>
-            <div class="sys-screen market-screen" id="market-demo">
-              <div class="console-top">
-                <b>PolyBot <span>/ Event processing</span></b
-                ><span>Synthetic replay</span>
-              </div>
-              <div class="deck">
-                <div class="sys-actions">
-                  <button id="m-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
-                  <button id="m-step" type="button" aria-label="Next market receipt">Next →</button>
-                  <button id="m-reset" type="button" aria-label="Reset market receipt replay">Reset</button>
-                </div>
-                <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="36" value="1" />
-                <span id="m-counter"></span>
-                <select id="m-speed" aria-label="PolyBot replay speed">
-                  <option value="0.5">0.5×</option>
-                  <option selected value="1">1×</option>
-                  <option value="2">2×</option>
-                  <option value="4">4×</option>
-                </select>
-              </div>
-              <div class="pipeline-strip" aria-label="Simulated processing stages">
-                <div>API received<strong id="m-received"></strong></div>
-                <div>Validated<strong id="m-normalized"></strong></div>
-                <div>Write queue<strong id="m-queue"></strong></div>
-                <div>SQLite stored<strong id="m-persisted"></strong></div>
-                <div>API p95<strong id="m-p95"></strong></div>
-              </div>
-              <div class="writer-bar">
+            <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
+              <div class="sys-intro">
                 <div>
-                  <span id="m-time"></span> · <b id="m-excluded"></b> screened out <span id="m-summary"></span>
+                  <span class="project-tag">01 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
+                  <h3 id="market-title">PolyBot telemetry</h3>
                 </div>
-                <button type="button" id="m-writer" aria-pressed="false">Hold writes</button>
+                <p>
+                  I built PolyBot as a personal market-data processor. In this simulation, pause at event 16 to see why
+                  an API can respond while writes fall behind.
+                </p>
               </div>
-              <div id="m-instruction" role="status">Hold writes and advance the replay to see the queue grow.</div>
-              <div class="ops-grid">
-                <div class="trace-panel">
-                  <div class="pair"><b>API response time</b><strong id="m-latency"></strong></div>
-                  <div class="pair"><span id="m-health"></span><span id="m-peak"></span></div>
-                  <div class="chart-hint">Select a point to inspect · Slow above 250 ms</div>
-                  <svg
-                    id="m-chart"
-                    viewBox="0 0 620 228"
-                    role="img"
-                    aria-label="Synthetic API latency by receipt"
-                  ></svg>
-                  <div class="pair"><span>Stored index · synthetic units</span><b id="m-index"></b></div>
-                  <svg id="m-trend" viewBox="0 0 620 60" aria-hidden="true"></svg>
+              <div class="sys-screen market-screen" id="market-demo">
+                <div class="console-top">
+                  <b>PolyBot <span>/ Event processing</span></b
+                  ><span>Synthetic replay</span>
                 </div>
-                <div class="trace-inspector">
-                  <div class="pair"><b>Receipt inspector</b><span id="m-badge"></span></div>
-                  <div id="m-record"></div>
-                  <div id="m-log" aria-label="Recent receipts"></div>
-                </div>
-              </div>
-              <div class="jump">
-                <span>Inspect</span><button data-tick="5">Repeated ID</button
-                ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
-                ><button data-tick="21">Late event</button>
-              </div>
-              <p class="sys-foot">Offline simulation only. No prices, signals, orders or accounts are connected.</p>
-            </div>
-            <details class="notes">
-              <summary>Deployment, persistence and replay tests</summary>
-              <p>
-                I deployed the original Python service to Ubuntu on AWS EC2. I used SSH and rsync to update the
-                service, managed its Python environment and checked API health after restarts. The service used HTTPX,
-                an asynchronous queue and SQLite persistence.
-              </p>
-              <p>
-                This browser model normalizes 36 synthetic receipts to an ID, timestamp and sample value. The API p95
-                is the nearest-rank 95th percentile of response times so far. It screens repeated IDs and events more
-                than two seconds old. The simulated writer drains up to two records per tick when available. At every
-                step, received equals screened out plus queued plus stored. Seeking rebuilds that state from the
-                beginning without touching a server. Writer changes apply at the selected receipt. Reset restores the
-                original schedule.
-              </p>
-            </details>
-          </article>
-          <article class="system-card news-card" aria-labelledby="news-title" id="news">
-            <div class="sys-intro">
-              <div>
-                <span class="project-tag">02 &nbsp; / &nbsp; RSS, JSON and Discord</span>
-                <h3 id="news-title">Public news monitor</h3>
-              </div>
-              <p>
-                Two sources can describe the same story. Select a receipt to see which headline reached the preview
-                and why another was held back.
-              </p>
-            </div>
-            <div class="sys-screen news-screen" id="news-demo">
-              <div class="console-top"><b>✦ &nbsp; Event Monitor</b><span>Discord simulation · dry run</span></div>
-              <div class="deck">
-                <div class="sys-actions">
-                  <button id="n-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
-                  <button id="n-step" type="button" aria-label="Next news receipt">Next →</button>
-                  <button id="n-reset" type="button" aria-label="Reset news receipt replay">Reset</button>
-                </div>
-                <input id="n-seek" type="range" aria-label="Seek to news receipt" min="1" max="16" value="1" />
-                <span id="n-counter"></span>
-              </div>
-              <ol class="news-path" aria-label="Notification pipeline">
-                <li>RSS / JSON</li>
-                <li>Normalize</li>
-                <li>Check age</li>
-                <li>Deduplicate</li>
-                <li>Rate limit</li>
-                <li>Format preview</li>
-              </ol>
-              <div class="discord-layout">
-                <div class="discord-rail">
-                  <strong>Channels</strong>
-                  <div role="group" aria-label="News workspace channel">
-                    <button data-channel="alerts"># alert-feed</button><button data-channel="log"># system-log</button
-                    ><button data-channel="sources"># source-status</button>
+                <div class="deck">
+                  <div class="sys-actions">
+                    <button id="m-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                    <button id="m-step" type="button" aria-label="Next market receipt">Next →</button>
+                    <button id="m-reset" type="button" aria-label="Reset market receipt replay">Reset</button>
                   </div>
-                  <label for="n-source">Source</label>
-                  <select id="n-source">
-                    <option value="">All sources</option>
+                  <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="36" value="1" />
+                  <span id="m-counter"></span>
+                  <select id="m-speed" aria-label="PolyBot replay speed">
+                    <option value="0.5">0.5×</option>
+                    <option selected value="1">1×</option>
+                    <option value="2">2×</option>
+                    <option value="4">4×</option>
                   </select>
-                  <label for="n-category">Category</label>
-                  <select id="n-category">
-                    <option value="">All categories</option>
-                  </select>
-                  <div id="n-counts">
-                    <span>Received <b id="n-received"></b></span><span>Fresh unique <b id="n-unique"></b></span
-                    ><span>Previews <b id="n-alerts"></b></span>
+                </div>
+                <div class="pipeline-strip" aria-label="Simulated processing stages">
+                  <div>API received<strong id="m-received"></strong></div>
+                  <div>Validated<strong id="m-normalized"></strong></div>
+                  <div>Write queue<strong id="m-queue"></strong></div>
+                  <div>SQLite stored<strong id="m-persisted"></strong></div>
+                  <div>API p95<strong id="m-p95"></strong></div>
+                </div>
+                <div class="writer-bar">
+                  <div>
+                    <span id="m-time"></span> · <b id="m-excluded"></b> screened out <span id="m-summary"></span>
+                  </div>
+                  <button type="button" id="m-writer" aria-pressed="false">Hold writes</button>
+                </div>
+                <div id="m-instruction" role="status">Hold writes and advance the replay to see the queue grow.</div>
+                <div class="ops-grid">
+                  <div class="trace-panel">
+                    <div class="pair"><b>API response time</b><strong id="m-latency"></strong></div>
+                    <div class="pair"><span id="m-health"></span><span id="m-peak"></span></div>
+                    <div class="chart-hint">Select a point to inspect · Slow above 250 ms</div>
+                    <svg
+                      id="m-chart"
+                      viewBox="0 0 620 228"
+                      role="img"
+                      aria-label="Synthetic API latency by receipt"
+                    ></svg>
+                    <div class="pair"><span>Stored index · synthetic units</span><b id="m-index"></b></div>
+                    <svg id="m-trend" viewBox="0 0 620 60" aria-hidden="true"></svg>
+                  </div>
+                  <div class="trace-inspector">
+                    <div class="pair"><b>Receipt inspector</b><span id="m-badge"></span></div>
+                    <div id="m-record"></div>
+                    <div id="m-log" aria-label="Recent receipts"></div>
                   </div>
                 </div>
-                <div class="discord-main">
-                  <div class="pair"><b id="n-heading"></b><span>Fictional feeds</span></div>
-                  <div id="n-chat"></div>
+                <div class="jump">
+                  <span>Inspect</span><button data-tick="5">Repeated ID</button
+                  ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
+                  ><button data-tick="21">Late event</button>
                 </div>
-                <div class="routing">
-                  <div class="pair"><b>Receipt history</b><span id="n-match"></span></div>
-                  <div class="news-tabs" role="group" aria-label="Filter alert receipts">
-                    <button data-feed-filter="all">All</button><button data-feed-filter="preview">Previews</button
-                    ><button data-feed-filter="filtered">Filtered</button>
-                  </div>
-                  <div id="n-feed" class="news-feed"></div>
-                  <div id="n-preview">
-                    <b id="n-title"></b>
-                    <div id="n-meta"></div>
-                    <div id="n-stage"></div>
-                    <p id="n-detail"></p>
-                  </div>
-                </div>
+                <p class="sys-foot">Offline simulation only. No prices, signals, orders or accounts are connected.</p>
               </div>
-              <p class="sys-foot">All stories and sources are fictional. No notifications leave this browser.</p>
-            </div>
-            <details class="notes">
-              <summary>How a report becomes a notification</summary>
-              <p>
-                I worked with API and RSS feeds, Python, Node.js and Discord alert formatting. Here the replay
-                converts two input formats to one timestamp and headline, then removes punctuation and normalizes case
-                for matching.
-              </p>
-              <p>
-                The example rejects reports older than a minute, suppresses repeated headlines across sources and
-                allows one preview per source every six seconds. Filtering the display preserves the original
-                decisions. <a href="lab/events.html">Test cooldowns and a SQLite restart →</a>
-              </p>
-            </details>
-          </article>
+              <details class="notes">
+                <summary>Deployment, persistence and replay tests</summary>
+                <p>
+                  I deployed the original Python service to Ubuntu on AWS EC2. I used SSH and rsync to update the
+                  service, managed its Python environment and checked API health after restarts. The service used HTTPX,
+                  an asynchronous queue and SQLite persistence.
+                </p>
+                <p>
+                  This browser model normalizes 36 synthetic receipts to an ID, timestamp and sample value. The API p95
+                  is the nearest-rank 95th percentile of response times so far. It screens repeated IDs and events more
+                  than two seconds old. The simulated writer drains up to two records per tick when available. At every
+                  step, received equals screened out plus queued plus stored. Seeking rebuilds that state from the
+                  beginning without touching a server. Writer changes apply at the selected receipt. Reset restores the
+                  original schedule.
+                </p>
+              </details>
+            </article>
+            <article class="system-card news-card" aria-labelledby="news-title" id="news">
+              <div class="sys-intro">
+                <div>
+                  <span class="project-tag">02 &nbsp; / &nbsp; RSS, JSON and Discord</span>
+                  <h3 id="news-title">Public news monitor</h3>
+                </div>
+                <p>
+                  Two sources can describe the same story. Select a receipt to see which headline reached the preview
+                  and why another was held back.
+                </p>
+              </div>
+              <div class="sys-screen news-screen" id="news-demo">
+                <div class="console-top"><b>✦ &nbsp; Event Monitor</b><span>Discord simulation · dry run</span></div>
+                <div class="deck">
+                  <div class="sys-actions">
+                    <button id="n-play" type="button" class="sys-primary" aria-pressed="false">Play replay</button>
+                    <button id="n-step" type="button" aria-label="Next news receipt">Next →</button>
+                    <button id="n-reset" type="button" aria-label="Reset news receipt replay">Reset</button>
+                  </div>
+                  <input id="n-seek" type="range" aria-label="Seek to news receipt" min="1" max="16" value="1" />
+                  <span id="n-counter"></span>
+                </div>
+                <ol class="news-path" aria-label="Notification pipeline">
+                  <li>RSS / JSON</li>
+                  <li>Normalize</li>
+                  <li>Check age</li>
+                  <li>Deduplicate</li>
+                  <li>Rate limit</li>
+                  <li>Format preview</li>
+                </ol>
+                <div class="discord-layout">
+                  <div class="discord-rail">
+                    <strong>Channels</strong>
+                    <div role="group" aria-label="News workspace channel">
+                      <button data-channel="alerts"># alert-feed</button><button data-channel="log"># system-log</button
+                      ><button data-channel="sources"># source-status</button>
+                    </div>
+                    <label for="n-source">Source</label>
+                    <select id="n-source">
+                      <option value="">All sources</option>
+                    </select>
+                    <label for="n-category">Category</label>
+                    <select id="n-category">
+                      <option value="">All categories</option>
+                    </select>
+                    <div id="n-counts">
+                      <span>Received <b id="n-received"></b></span><span>Fresh unique <b id="n-unique"></b></span
+                      ><span>Previews <b id="n-alerts"></b></span>
+                    </div>
+                  </div>
+                  <div class="discord-main">
+                    <div class="pair"><b id="n-heading"></b><span>Fictional feeds</span></div>
+                    <div id="n-chat"></div>
+                  </div>
+                  <div class="routing">
+                    <div class="pair"><b>Receipt history</b><span id="n-match"></span></div>
+                    <div class="news-tabs" role="group" aria-label="Filter alert receipts">
+                      <button data-feed-filter="all">All</button><button data-feed-filter="preview">Previews</button
+                      ><button data-feed-filter="filtered">Filtered</button>
+                    </div>
+                    <div id="n-feed" class="news-feed"></div>
+                    <div id="n-preview">
+                      <b id="n-title"></b>
+                      <div id="n-meta"></div>
+                      <div id="n-stage"></div>
+                      <p id="n-detail"></p>
+                    </div>
+                  </div>
+                </div>
+                <p class="sys-foot">All stories and sources are fictional. No notifications leave this browser.</p>
+              </div>
+              <details class="notes">
+                <summary>How a report becomes a notification</summary>
+                <p>
+                  I worked with API and RSS feeds, Python, Node.js and Discord alert formatting. Here the replay
+                  converts two input formats to one timestamp and headline, then removes punctuation and normalizes case
+                  for matching.
+                </p>
+                <p>
+                  The example rejects reports older than a minute, suppresses repeated headlines across sources and
+                  allows one preview per source every six seconds. Filtering the display preserves the original
+                  decisions. <a href="lab/events.html">Test cooldowns and a SQLite restart →</a>
+                </p>
+              </details>
+            </article>
           </div>
           <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
             <div class="sys-intro">
@@ -266,8 +293,7 @@
                 <h3 id="aviation-title">Civilian aircraft tracker</h3>
               </div>
               <p>
-                Pick a flight and move through its altitude profile. The map, flight phase and timestamp follow the
-                same position report.
+                Select a fictional flight to explore its altitude profile. Dots mark the reported positions. The map fills in the movement between them.
               </p>
             </div>
             <div class="aviation-console" id="aviation-demo">
@@ -285,7 +311,7 @@
                     viewBox="0 0 720 378"
                     role="img"
                     aria-label="Fictional civilian tracks over southern New England"
-                    id="a-map"
+                    id="a-map" preserveAspectRatio="xMidYMid meet"
                   >
                     <defs>
                       <filter id="map-shadow">
@@ -315,7 +341,7 @@
                         ATLANTIC OCEAN
                       </text>
                     </g>
-                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></g>
+                    <g id="a-traces" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="none"></g>
                     <g id="a-planes"></g>
                     <g transform="translate(673 28)" fill="#546c75">
                       <path d="M0 0L-5 12 0 9 5 12Z" />
@@ -323,11 +349,11 @@
                     </g>
                   </svg>
                   <div class="aviation-map-label">
-                    <span>✈</span> <span>Position events <b id="a-tick">01 / 12</b></span>
+                    <span>✈</span> <span>Last report <b id="a-tick">01 / 12</b></span>
                   </div>
                 </div>
                 <aside class="aviation-side" aria-label="Select simulated aircraft">
-                  <div class="flight-head"><span>TRACKS IN VIEW</span><b>03</b></div>
+                  <div class="flight-head"><span>CIVIL TRACKS</span><b>03</b></div>
                   <div id="a-flight-list"></div>
                   <div class="flight-detail">
                     <span id="a-flight-id"></span><strong id="a-height"></strong>

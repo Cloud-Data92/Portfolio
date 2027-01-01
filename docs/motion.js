@@ -5,7 +5,7 @@ export function initMotion() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const scrollLinked = CSS.supports("animation-timeline: view()");
   const candidates = document.querySelectorAll(
-    "#projects .sectionhead, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch .band, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
+    "#projects .sectionhead, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch-question, #lineage-teaser, .insight-figure, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
   );
   // Reveal plot geometry once. The data labels stay in place.
   const charts = new IntersectionObserver(
@@ -78,18 +78,32 @@ export function initMotion() {
     .filter((c) => c.section);
   let pending = false,
     active = null;
+  const art = networkDepth(document.getElementById("network"), reduced, queue);
+  const studio = document.querySelector(".workspace-chapter");
+  const map = document.querySelector(".aviation-console");
+  let night = false;
   function update() {
     pending = false;
     const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform =
-      "scaleX(" + Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0)) + ")";
-    const current = chapters
+    const edge = header.offsetHeight / 2;
+    const dark =
+      studio.getBoundingClientRect().top <= edge &&
+      map.getBoundingClientRect().top > edge;
+    const position = chapters
       .filter(
         (c) =>
           c.section.getBoundingClientRect().top <=
           Math.min(220, innerHeight * 0.38),
       )
       .at(-1);
+    art();
+    if (night !== dark) {
+      night = dark;
+      header.toggleAttribute("data-night", dark);
+    }
+    progress.style.transform =
+      "scaleX(" + Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0)) + ")";
+    const current = position;
     if (current === active) return;
     active = current;
     for (const { link } of chapters) {
@@ -105,7 +119,56 @@ export function initMotion() {
   }
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue, { passive: true });
+  reduced.addEventListener("change", queue);
   if ("ResizeObserver" in window)
     new ResizeObserver(queue).observe(document.querySelector("main"));
   update();
+}
+
+// Treat the local SVG as a complete illustration even if its document is unavailable.
+function networkDepth(art, reduced, queue) {
+  let layers = [],
+    signals = [],
+    last = -1;
+  function attach() {
+    const svg = art.contentDocument?.documentElement;
+    if (!svg || svg.localName !== "svg") return;
+    layers = [...svg.querySelectorAll("[data-depth]")];
+    const cables = svg.querySelector("#connections");
+    if (!cables || signals.length) return;
+    signals = [...cables.children].map((line, i) => {
+      const pulse = line.cloneNode(false);
+      pulse.setAttribute("stroke", "#1558ee");
+      pulse.setAttribute("stroke-width", "3");
+      pulse.setAttribute("stroke-linecap", "round");
+      pulse.setAttribute("pathLength", "1");
+      pulse.setAttribute("stroke-dasharray", ".17 1.3");
+      pulse.setAttribute("opacity", "0");
+      cables.append(pulse);
+      return { pulse, delay: (i % 3) * 0.08 };
+    });
+    last = -1;
+    queue();
+  }
+  art.addEventListener("load", attach);
+  attach();
+  return () => {
+    // Only the first viewport drives the exploded stack. No timer is running at rest.
+    const progress = reduced.matches
+      ? 0
+      : Math.min(1, scrollY / Math.max(300, art.offsetHeight * 1.18));
+    if (last === progress) return;
+    last = progress;
+    for (const layer of layers) {
+      layer.setAttribute(
+        "transform",
+        "translate(0 " + progress * Number(layer.dataset.depth) + ")",
+      );
+    }
+    for (const { pulse, delay } of signals) {
+      const t = Math.max(0, Math.min(1, (progress - delay) / 0.76));
+      pulse.setAttribute("stroke-dashoffset", String(0.17 - 1.17 * t));
+      pulse.setAttribute("opacity", String(Math.min(1, t * 8, (1 - t) * 8)));
+    }
+  };
 }

@@ -19,16 +19,17 @@ export function initStory(section, rows) {
   const count = source.length;
   const amounts = [source, target].map((a) => money(sum(a, "cents")));
   let evidence = changes[0];
-  section.innerHTML = `<div class="wrap insight">
+  section.querySelector("#batch-question").innerHTML = `
  <div class="insight-copy">
  <div class="kicker">Data quality &nbsp; / &nbsp; Synthetic batch</div>
  <h2>${count} rows.<br><span>${changes.length} missing IDs.</span></h2>
- <p>Both tables total ${amounts[0]}. Each row represents one event. Matching by transport trace reveals ${changes.length} replaced IDs that a totals check misses.</p>
+ <p>Both tables have ${count} events worth ${amounts[0]}. The totals agree. Matching each event to its source reveals ${changes.length} replaced IDs.</p>
  <p class="batch-decision"><b>Decision</b> Hold this batch for review before refreshing the dashboard.</p>
  <div class="batch-links"><a href="lab/?case=pipeline">Inspect the batch <span>→</span></a>
  <a href="lineage.html#pipeline">How it works <span>→</span></a></div>
- </div>
- <div class="insight-figure">
+ </div>`;
+  section.querySelector("#batch-result").innerHTML =
+    `<div class="insight-figure">
  <div class="insight-tools"><div class="switch" role="group" aria-label="Batch comparison"><button aria-pressed="false">Row counts</button><button aria-pressed="true">Match IDs</button></div><button class="again" aria-label="Replay comparison">↻ &nbsp; Replay</button></div>
  <div class="matrices">${["Source", "Target"]
    .map(
@@ -41,13 +42,13 @@ export function initStory(section, rows) {
      const x = (index % 18) * 12 + 1,
        y = Math.floor(index / 18) * 12 + 1;
      const mismatch = p.source.id !== p.target.id;
-     return `<rect x="${x}" y="${y}" width="9" height="9" rx="2" class="${mismatch ? "different" : ""}"><title>${i ? p.target.id : p.source.id}</title></rect>`;
+     return `<rect x="${x}" y="${y}" width="9" height="9" rx="2" data-row="${index}" class="${mismatch ? "different" : ""}"><title>${i ? p.target.id : p.source.id}</title></rect>`;
    })
    .join("")}</svg><div class="matrix-key" data-key="${i}"></div></div>`,
    )
    .join("")}</div>
  <div class="trace" aria-live="polite"></div><div class="batch-tools">SQL · DuckDB · Python &nbsp; / &nbsp; <a href="#archive">Tableau dashboards →</a></div>
- </div></div>`;
+ </div>`;
   const [totals, ids] = section.querySelectorAll(".switch button");
   const keys = section.querySelectorAll(".matrix-key");
   const trace = section.querySelector(".trace");
@@ -94,6 +95,12 @@ export function initStory(section, rows) {
       if (inspect) {
         played = true;
         setMode(true);
+        section
+          .querySelectorAll(".traced")
+          .forEach((node) => node.classList.remove("traced"));
+        section
+          .querySelectorAll('[data-row="' + pairs.indexOf(pair) + '"]')
+          .forEach((node) => node.classList.add("traced"));
       }
     },
   );
