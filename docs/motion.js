@@ -5,7 +5,7 @@ export function initMotion() {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const scrollLinked = CSS.supports("animation-timeline: view()");
   const candidates = document.querySelectorAll(
-    "#projects .sectionhead, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch-question, #lineage-teaser, .insight-figure, #lab .sectionhead, #cases > *, #services .cap-grid > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
+    "#projects .sectionhead, .system-card .sys-intro, .aviation-console, .market-screen, .news-screen, .story-subheading, .project-card, .project-support, #batch-question, #lineage-teaser, .insight-figure, #lab .sectionhead, #cases > *, #supporting-cases > *, #archive .intro, #originals, .tableau-overview-title, .tableau-overview-card, #contact .wrap, footer .wrap",
   );
   // Reveal plot geometry once. The data labels stay in place.
   const charts = new IntersectionObserver(
@@ -80,7 +80,6 @@ export function initMotion() {
     active = null;
   const art = networkDepth(document.getElementById("network"), reduced, queue);
   const studio = document.querySelector(".workspace-chapter");
-  const map = document.querySelector(".aviation-console");
   let night = false;
   function update() {
     pending = false;
@@ -88,7 +87,7 @@ export function initMotion() {
     const edge = header.offsetHeight / 2;
     const dark =
       studio.getBoundingClientRect().top <= edge &&
-      map.getBoundingClientRect().top > edge;
+      studio.getBoundingClientRect().bottom > edge;
     const position = chapters
       .filter(
         (c) =>

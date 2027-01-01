@@ -21,7 +21,7 @@ export function initStory(section, rows) {
   let evidence = changes[0];
   section.querySelector("#batch-question").innerHTML = `
  <div class="insight-copy">
- <div class="kicker">Data quality &nbsp; / &nbsp; Synthetic batch</div>
+ <div class="kicker">Event lineage &nbsp; / &nbsp; Synthetic batch</div>
  <h2>${count} rows.<br><span>${changes.length} missing IDs.</span></h2>
  <p>Both tables have ${count} events worth ${amounts[0]}. The totals agree. Matching each event to its source reveals ${changes.length} replaced IDs.</p>
  <p class="batch-decision"><b>Decision</b> Hold this batch for review before refreshing the dashboard.</p>
@@ -67,9 +67,7 @@ export function initStory(section, rows) {
       ? `Example · ${evidence.source.id} → ${evidence.target.id} · ${money(evidence.source.cents)}`
       : "Count and value checks pass. Each square represents one row.";
   };
-  let played = false;
   function replay() {
-    played = true;
     if (reduced.matches) {
       setMode(true);
       return;
@@ -78,11 +76,9 @@ export function initStory(section, rows) {
     timer = setTimeout(() => setMode(true), 1550);
   }
   totals.onclick = () => {
-    played = true;
     setMode(false);
   };
   ids.onclick = () => {
-    played = true;
     setMode(true);
   };
   again.onclick = replay;
@@ -93,7 +89,6 @@ export function initStory(section, rows) {
     (pair, inspect) => {
       evidence = pair;
       if (inspect) {
-        played = true;
         setMode(true);
         section
           .querySelectorAll(".traced")
@@ -104,24 +99,8 @@ export function initStory(section, rows) {
       }
     },
   );
-  const auto = !reduced.matches && "IntersectionObserver" in window;
-  setMode(!auto);
-  reduced.addEventListener("change", () => {
-    played = true;
-    setMode(true);
-  });
-  if (auto) {
-    const watch = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.intersectionRatio >= 0.55) {
-          if (!played) replay();
-          watch.disconnect();
-        }
-      },
-      { threshold: 0.55 },
-    );
-    watch.observe(section.querySelector(".insight-figure"));
-  }
+  setMode(true);
+  reduced.addEventListener("change", () => setMode(true));
 }
 
 // Both views use the exact same trace pairs. Ribbon widths encode event counts.

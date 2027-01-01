@@ -12,7 +12,7 @@ import {
   flightReading,
 } from "./replays.js";
 
-// Autoplay gives a single, bounded preview. Manual playback can continue to the end.
+// Start only on request. Scrolling away pauses without resuming on return.
 function player(root, prefix, total, initial, render, interpolate) {
   const find = (id) => root.querySelector("#" + prefix + "-" + id);
   const play = find("play"),
@@ -20,11 +20,9 @@ function player(root, prefix, total, initial, render, interpolate) {
     counter = find("counter");
   const speed = find("speed");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  const previewEnd = prefix === "m" ? 19 : prefix === "n" ? 12 : total;
   let timer = null,
     frame = null,
-    visible = false,
-    manual = false;
+    visible = true;
   let index = initial,
     position = initial;
   seek.max = total;
@@ -38,7 +36,6 @@ function player(root, prefix, total, initial, render, interpolate) {
     root.removeAttribute("data-playing");
   }
   function pause() {
-    manual = true;
     stop();
   }
   function draw(n) {
@@ -60,7 +57,7 @@ function player(root, prefix, total, initial, render, interpolate) {
       position = 1;
       draw(1);
     }
-    const end = manual ? total : previewEnd;
+    const end = total;
     const interval = 2000 / Number(speed?.value ?? 1);
     if (interpolate && !motion.matches) {
       // Keep fractional position on pause. Only observations update the history.
@@ -90,22 +87,19 @@ function player(root, prefix, total, initial, render, interpolate) {
   }
   if (speed)
     speed.onchange = () => {
-      manual = true;
       if (running()) {
         stop();
         start();
       }
     };
   play.onclick = () => {
-    manual = true;
     running() ? stop() : start();
   };
   seek.oninput = () => inspect(+seek.value);
   find("step").onclick = () => inspect((index % total) + 1);
   find("reset").onclick = () => inspect(1);
   function sync() {
-    if (!visible || document.hidden || motion.matches) stop();
-    else if (!manual) start();
+    if (!visible || document.hidden) stop();
   }
   if ("IntersectionObserver" in window)
     new IntersectionObserver(
@@ -116,7 +110,7 @@ function player(root, prefix, total, initial, render, interpolate) {
       { threshold: 0.22 },
     ).observe(root);
   motion.addEventListener("change", () => {
-    sync();
+    stop();
     if (motion.matches && interpolate) {
       position = index;
       interpolate(position);

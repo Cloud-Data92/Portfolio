@@ -4,8 +4,8 @@ import { dashboards, dashboardURL } from "./lab/links.js";
 const findings = {
   pipeline: [
     "Data quality",
-    "Matching totals hid ten wrong records.",
-    "Choose the December 12 Orders load to see five missing IDs and five unexpected ones.",
+    "Ten records were wrong despite matching totals.",
+    "In this separate Tableau dataset, the December 12 Orders load has five missing IDs and five unexpected ones.",
   ],
   contribution: [
     "Unit economics",
@@ -66,7 +66,7 @@ export function initGallery(container) {
   let current = 0,
     visible = false,
     hovering = false,
-    paused = reduced.matches;
+    paused = true;
   let timer, progress;
 
   function schedule() {

@@ -1,4 +1,4 @@
-# Data systems and analytics
+# Matthew Cicco · Data modeling and systems integration
 
 [Portfolio](https://matthewcicco.com/) · [Technical index](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://matthewcicco.com/#lab) · [Tableau dashboards](https://matthewcicco.com/#archive) · [Independent projects](https://matthewcicco.com/#projects) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
@@ -10,7 +10,7 @@
 
 | Explore | Reproduce |
 | --- | --- |
-| [Aircraft, PolyBot and public news](https://matthewcicco.com/#project-demos) | [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
+| [Market data event service, public news and civilian map](https://matthewcicco.com/#project-demos) | [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
 | [Six analytics scenarios](https://matthewcicco.com/#lab) and [transaction triage](https://matthewcicco.com/lab/triage.html) | [Scenario guide](SCENARIOS.md) · [DuckDB models](models/scenarios/) · [Checks](models/validation/) |
 | [Warehouse recovery](https://matthewcicco.com/lab/?case=warehouse) and [metric lineage](https://matthewcicco.com/lineage.html) | [Runbook](warehouse/README.md) · [Load tests](tests/test_load.py) |
 | [Event pipelines and cloud operations](https://matthewcicco.com/lab/events.html) | [SQLite replay](scripts/events.py) · [Restart tests](tests/test_events.py) |
@@ -32,6 +32,8 @@ Open [the preview](http://127.0.0.1:8742/). For just the three browser models, r
 DuckDB is the local default. Snowflake and dbt are personal projects. Snowflake and BigQuery execution remain unverified.
 
 ## Tableau Public
+
+Five dashboards across four workbooks use separate synthetic data from the Scenario Lab.
 
 [Pipeline health](https://public.tableau.com/app/profile/matthew.cicco/viz/Pipelinehealth/Pipelinehealth) · [Contribution margin](https://public.tableau.com/app/profile/matthew.cicco/viz/Contributionmargin_17986000727950/Contributionmargin) · [Commerce margin](https://public.tableau.com/app/profile/matthew.cicco/viz/E-commerceperformance_17985954725420/E-commerceperformance) · [Delivery dashboard](https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Last-miledelivery) · [map](https://public.tableau.com/app/profile/matthew.cicco/viz/Last-miledelivery/Communityheatmap)
 

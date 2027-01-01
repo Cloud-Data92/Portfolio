@@ -38,7 +38,7 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copyfile(f,target)
         if f.suffix == ".html" and origin:
-            target.write_text(target.read_text().replace("https://cloud-data92.github.io/Portfolio/assets/",
+            target.write_text(target.read_text().replace("https://matthewcicco.com/assets/",
                                                          origin.rstrip("/")+"/assets/"))
         if mode != "draft" and relative.as_posix() == "home.js":
             config = ", ".join(json.dumps(x) for x in (site_key, origin.rstrip("/"), mode))

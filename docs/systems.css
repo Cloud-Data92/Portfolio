@@ -1115,3 +1115,29 @@
  #a-places text{font-size:19px}
 }
 @media(prefers-reduced-motion:no-preference){#a-places text{transition:opacity .16s ease-out}}
+
+/* The main service is always visible. The secondary replays open in place. */
+.home .systems-grid {gap:0;grid-template-columns:minmax(0,1fr)}
+.home .workspace-chapter {gap:clamp(26px,3.1vw,48px);padding-bottom:14px}
+.home .workspace-chapter::before {
+  bottom:0;
+  background:linear-gradient(#f2f6fb,#c7d9ed 26%,#7594b8 48%,#263b59 77%,#101927) top / 100% clamp(154px,16vw,256px) no-repeat,#101927;
+}
+.home .market-card .sys-intro h3 {font-size:clamp(24px,2.7vw,38px)}
+.home .market-card .sys-intro {align-items:center}
+.home .workspace-chapter .fold{border-color:#3a4e66}
+.home .workspace-chapter .fold>summary {color:#b4d2ff}
+.home .workspace-chapter .notes summary {padding-block:10px}
+.home .workspace-chapter .notes+.notes {margin-top:0}
+.home .optional-map {padding-inline:calc((100% - var(--page))/2);background:#f5f8fc;border:0}
+.home .optional-map .aviation-card {padding:0}
+.home .aviation-card::before {background:none}
+.home .aviation-card .sys-intro h3 {color:#15263a}
+.home .aviation-card .sys-intro p {color:#415469}
+.home .aviation-card .project-tag {color:#194ba1}
+.home .optional-architecture .project-grid {margin-top:8px}
+@media(max-width:760px){
+ .home .workspace-chapter {padding-top:160px}
+ .home .market-card .sys-intro {gap:12px}
+ .home .optional-news .sys-intro {margin-top:12px}
+}

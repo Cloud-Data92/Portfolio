@@ -28,7 +28,7 @@ export function initContact(container, prepareDelivery) {
    })
    .join("")}
  <input name="_gotcha" type="text" tabindex="-1" hidden autocomplete="off">
- <p class="form-note">Preview only. Email delivery is off. Check your draft here, then copy it into a LinkedIn message.</p>
+ <p class="form-note">Email delivery is off. Check your draft, then copy it into LinkedIn. Leave out sensitive information.</p>
  <div class="links"><button type="submit" class="btn">Check draft <span>→</span></button>
  <button type="button" hidden class="copy-draft">Copy draft</button></div>
  <p role="status" aria-live="polite"></p>

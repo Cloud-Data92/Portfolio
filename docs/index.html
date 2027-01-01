@@ -6,7 +6,7 @@
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <meta
       property="og:image"
-      content="https://cloud-data92.github.io/Portfolio/assets/social-preview.png"
+      content="https://matthewcicco.com/assets/social-preview.png"
     />
     <meta
       property="og:image:alt"
@@ -33,10 +33,10 @@
             <div class="eyebrow">Matthew Cicco &nbsp; / &nbsp; Analytics &amp; BI</div>
             <h1>Data modeling &amp;<br />systems integration.</h1>
             <p>
-              I build SQL models and Tableau dashboards for capacity planning and billing reviews. I also help design BigQuery tables for API events.
+              I use SQL, BigQuery and Tableau to trace data quality issues across systems and help teams decide where a marketplace needs more capacity.
             </p>
             <div class="links">
-              <a href="#batch" class="btn">Trace a batch <span>↓</span></a>
+              <a href="#batch" class="btn">Trace an event <span>↓</span></a>
               <a href="#archive" class="btn light">View Tableau <span>→</span></a>
             </div>
           </div>
@@ -50,11 +50,24 @@
       <section class="wrap proof" id="experience" aria-label="Professional experience">
         <div>
           <h2>Professional experience</h2>
-          <a href="#about">About me →</a>
+          <a href="#career">Career timeline ↓</a>
         </div>
         <div><strong>Nearly 7 years</strong><span>working with SQL</span></div>
         <div><strong>20M+</strong><span>annual deliveries supported</span></div>
-        <div><strong>~$500K</strong><span>one-time billing recovery across six months of charges</span></div>
+        <div><strong>~$500K</strong><span>one-time billing recovery</span></div>
+      </section>
+      <section class="wrap career" id="career" aria-labelledby="career-title">
+        <h2 id="career-title">Four roles at a national retailer</h2>
+        <ol>
+          <li><span>Oct 2024 – Jul 2026</span><h3>Manager, Logistics <small>(Car and Van Delivery)</small></h3>
+            <p>I led network performance analysis and recurring billing audits.</p></li>
+          <li><span>Jan 2022 – Oct 2024</span><h3>Senior Logistics Analyst</h3>
+            <p>I developed SQL reporting and planned capacity across markets.</p></li>
+          <li><span>Dec 2020 – Dec 2021</span><h3>Logistics Analyst</h3>
+            <p>I traced routing errors and coordinated system integrations.</p></li>
+          <li><span>Sep 2019 – Dec 2020</span><h3>Business Analyst <small>(Contractor)</small></h3>
+            <p>I automated routing reports from Oracle and SQL Server.</p></li>
+        </ol>
       </section>
       <section id="batch" aria-label="Batch comparison">
         <div class="wrap insight">
@@ -78,6 +91,59 @@
             <div id="batch-result"></div>
           </div>
         </div>
+      </section>
+      <section id="lab" class="wrap">
+        <div class="sectionhead">
+          <div>
+            <h2>Scenario Lab</h2>
+            <p>Change a rate, a capacity limit or a review threshold. See which records change and why.</p>
+          </div>
+          <span class="badge">All charts use synthetic data</span>
+        </div>
+        <div class="grid" id="cases" role="status">Loading scenarios…</div>
+        <details class="fold" id="more-cases">
+          <summary>Webhook integration, pipeline reliability and margin</summary>
+          <div class="grid" id="supporting-cases"></div>
+        </details>
+        <details class="fold" id="system-labs">
+          <summary>Warehouse recovery and event processing</summary>
+          <a class="warehouse" href="lab/?case=warehouse"><span class="num">SQL</span><b>Warehouse replay</b><span>Trace a failed load to a corrected dashboard.</span><strong>Run walkthrough →</strong></a>
+        <a class="warehouse" id="operations" href="lab/events.html"
+          ><span class="num">Ops</span
+          ><b>Event Pipelines &amp; Cloud Operations</b
+          ><span>Filter duplicate events and preview alerts in a dry run.</span
+          ><strong>Trace events →</strong></a
+        >
+        </details>
+        <p class="code-link"><a href="https://github.com/Cloud-Data92/Portfolio/tree/main/models/scenarios/">View the synthetic models on GitHub ↗</a></p>
+      </section>
+      <section class="wrap" id="archive">
+        <div class="intro">
+          <h2>Tableau dashboards</h2>
+          <p>
+            Five dashboards in four workbooks, each with synthetic data. Select a chart to open it on Tableau Public.
+          </p>
+        </div>
+        <div id="originals"></div>
+        <details class="fold" id="all-dashboards">
+          <summary>Compare all five dashboards</summary>
+        <div id="tableau-overview" class="tableau-overview" aria-label="All five Tableau dashboard previews"></div>
+        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
+        </details>
+        <details class="archive-notes fold" id="archive-notes">
+          <summary>Delivery status and trade log · Synthetic examples</summary>
+          <h3 id="delivery-status">Delivery status</h3>
+          <p>
+            Processing updates as they arrived left 3,417 deliveries open.
+            Sorting by when events happened brought that down to 606.
+            <a href="lab/?case=webhook">Try the webhook simulation →</a>
+          </p>
+          <h3 id="trade-log">Trade log</h3>
+          <p>
+            Removing 49 repeated settlements reduced the synthetic log to 1,423
+            distinct positions.
+          </p>
+        </details>
       </section>
       <section
         class="wrap projects"
@@ -106,25 +172,22 @@
             </svg>
             <div class="sectionhead project-intro" id="project-demos">
               <div>
-                <div class="eyebrow">Independent projects</div>
-                <h2 id="projects-title">From data to working systems.</h2>
-                <p>Explore a write queue, a notification feed and a moving map. Each simulation runs locally with fictional data.</p>
+                <div class="eyebrow">Independent engineering</div>
+                <h2 id="projects-title">Market data event service</h2>
+                <p>Can an API respond while records wait to be saved? This replay lets you step through 36 synthetic events. Resume the writer to see how it clears the backlog.</p>
               </div>
             </div>
             <article class="system-card market-card" aria-labelledby="market-title" id="polybot">
               <div class="sys-intro">
                 <div>
-                  <span class="project-tag">01 &nbsp; / &nbsp; Asynchronous Python on AWS EC2</span>
-                  <h3 id="market-title">PolyBot telemetry</h3>
+                  <span class="project-tag">Personal project &nbsp; / &nbsp; Early 2026</span>
+                  <h3 id="market-title">Python, SQLite &amp; AWS EC2</h3>
                 </div>
-                <p>
-                  I built PolyBot as a personal market-data processor. In this simulation, pause at event 16 to see why
-                  an API can respond while writes fall behind.
-                </p>
+                <p>I designed and tested the service, directed the AI-assisted implementation and deployed it on Ubuntu. The original service is offline. This replay runs entirely in your browser.</p>
               </div>
               <div class="sys-screen market-screen" id="market-demo">
                 <div class="console-top">
-                  <b>PolyBot <span>/ Event processing</span></b
+                  <b>Event processing <span>/ Telemetry</span></b
                   ><span>Synthetic replay</span>
                 </div>
                 <div class="deck">
@@ -135,7 +198,7 @@
                   </div>
                   <input id="m-seek" type="range" aria-label="Seek to market receipt" min="1" max="36" value="1" />
                   <span id="m-counter"></span>
-                  <select id="m-speed" aria-label="PolyBot replay speed">
+                  <select id="m-speed" aria-label="Market data replay speed">
                     <option value="0.5">0.5×</option>
                     <option selected value="1">1×</option>
                     <option value="2">2×</option>
@@ -145,9 +208,9 @@
                 <div class="pipeline-strip" aria-label="Simulated processing stages">
                   <div>API received<strong id="m-received"></strong></div>
                   <div>Validated<strong id="m-normalized"></strong></div>
-                  <div>Write queue<strong id="m-queue"></strong></div>
+                  <div>Waiting to save<strong id="m-queue"></strong></div>
                   <div>SQLite stored<strong id="m-persisted"></strong></div>
-                  <div>API p95<strong id="m-p95"></strong></div>
+                  <div>API time · p95<strong id="m-p95"></strong></div>
                 </div>
                 <div class="writer-bar">
                   <div>
@@ -181,18 +244,17 @@
                   ><button data-tick="16">Writer stall · 16</button><button data-tick="19">Recovery · 19</button
                   ><button data-tick="21">Late event</button>
                 </div>
-                <p class="sys-foot">Offline simulation only. No prices, signals, orders or accounts are connected.</p>
+                <p class="sys-foot">The queue holds events waiting to be saved in the background. At least 95% of API responses took the displayed p95 time or less.</p>
               </div>
               <details class="notes">
-                <summary>Deployment, persistence and replay tests</summary>
+                <summary>How I recovered access to the service</summary>
+                <p>An AI-assisted firewall change locked me out over SSH. I used Systems Manager in the AWS console to restore access. The service restarted under the wrong user, so I worked through process ownership and log permissions with AI assistance. I then restricted access to the dashboard.</p>
+              </details>
+              <details class="notes">
+                <summary>How the replay works</summary>
+                <p>The Python service used typed API adapters and an asynchronous writer to store events in SQLite. I updated it over SSH and checked API health and latency after restarts.</p>
                 <p>
-                  I deployed the original Python service to Ubuntu on AWS EC2. I used SSH and rsync to update the
-                  service, managed its Python environment and checked API health after restarts. The service used HTTPX,
-                  an asynchronous queue and SQLite persistence.
-                </p>
-                <p>
-                  This browser model normalizes 36 synthetic receipts to an ID, timestamp and sample value. The API p95
-                  is the nearest-rank 95th percentile of response times so far. It screens repeated IDs and events more
+                  The replay uses a fixed sequence and calculates p95 by nearest rank. It screens repeated IDs and events more
                   than two seconds old. The simulated writer drains up to two records per tick when available. At every
                   step, received equals screened out plus queued plus stored. Seeking rebuilds that state from the
                   beginning without touching a server. Writer changes apply at the selected receipt. Reset restores the
@@ -200,6 +262,8 @@
                 </p>
               </details>
             </article>
+            <details class="fold optional-news">
+              <summary>Public news monitor · Simulated Discord alerts</summary>
             <article class="system-card news-card" aria-labelledby="news-title" id="news">
               <div class="sys-intro">
                 <div>
@@ -274,9 +338,7 @@
               <details class="notes">
                 <summary>How a report becomes a notification</summary>
                 <p>
-                  I worked with API and RSS feeds, Python, Node.js and Discord alert formatting. Here the replay
-                  converts two input formats to one timestamp and headline, then removes punctuation and normalizes case
-                  for matching.
+                  Inspired by World Monitor, I chose public RSS and GDELT sources, scheduling and alert priorities for a personal Discord project. I directed the AI-assisted implementation. This fictional replay standardizes timestamps and headlines before checking for duplicates and limiting how often alerts appear.
                 </p>
                 <p>
                   The example rejects reports older than a minute, suppresses repeated headlines across sources and
@@ -285,7 +347,10 @@
                 </p>
               </details>
             </article>
+            </details>
           </div>
+          <details class="fold optional-map">
+            <summary>Civilian flight map · Fictional tracks</summary>
           <article class="system-card aviation-card" aria-labelledby="aviation-title" id="aircraft">
             <div class="sys-intro">
               <div>
@@ -395,12 +460,10 @@
               </p>
             </details>
           </article>
+          </details>
         </div>
-        <div class="story-subheading">
-          <span class="eyebrow">More engineering detail</span>
-          <h3>What happens after a restart?</h3>
-          <p>Inspect the architecture, change an alert cooldown or retry a failed warehouse load.</p>
-        </div>
+        <details class="fold optional-architecture">
+          <summary>Architecture, alert timing and restart tests</summary>
         <div class="project-grid">
           <article class="project-card">
             <div class="project-visual cloud-visual">
@@ -424,7 +487,7 @@
                 <div class="cloud-connector"></div>
                 <div class="cloud-branches">
                   <div class="cloud-node">
-                    <b>Async queue</b><small>SQLite history</small>
+                    <b>Write queue</b><small>SQLite history</small>
                   </div>
                   <div class="cloud-node">
                     <b>Health checks</b><small>Telemetry &amp; UI</small>
@@ -441,9 +504,7 @@
               </div>
               <h3>Event processing on AWS</h3>
               <p>
-                Deployed a personal Python service to EC2, configured
-                dependencies, synchronized deployments over SSH and monitored
-                API health and processing latency.
+                The background writer stored events while the API kept responding. I checked API health and processing latency after restarts.
               </p>
               <div class="tech-line">AWS EC2 · Python · HTTPX · SQLite</div>
               <a href="lab/events.html#personal-project"
@@ -493,11 +554,9 @@
             </div>
             <div class="project-copy">
               <div class="project-tag">02 &nbsp; / &nbsp; Event automation</div>
-              <h3>Intelligent notifications</h3>
+              <h3>Notification rules</h3>
               <p>
-                Built personal API/RSS ingestion and Discord alert workflows
-                with normalization, duplicate checks, throttling and structured
-                messages.
+                Change the cooldown to see how duplicate checks and rate limits affect this synthetic feed.
               </p>
               <div class="tech-line">Python · Node.js · RSS/JSON · Discord</div>
               <a href="lab/events.html">Try the alert replay <span>→</span></a>
@@ -555,62 +614,6 @@
             </div>
           </article>
         </div>
-        <div class="project-support">
-          <div>
-            <strong
-              >Also explored: self-hosted AI &amp; workflow
-              infrastructure</strong
-            >
-            <p>
-              Local containerized services, PostgreSQL, API integrations and
-              workflow automation.
-            </p>
-          </div>
-          <div class="tech-line">
-            Docker Compose · PostgreSQL · n8n · Ollama
-          </div>
-        </div>
-      </section>
-      <section id="lab" class="wrap">
-        <div class="sectionhead">
-          <div>
-            <h2>Scenario Lab</h2>
-            <p>Explore six business questions, from reconciling invoices to forecasting capacity. Change an assumption and inspect the affected records.</p>
-          </div>
-          <span class="badge">Synthetic data</span>
-        </div>
-        <div class="grid" id="cases" role="status">Loading scenarios…</div>
-        <a class="warehouse" id="operations" href="lab/events.html"
-          ><span class="num">Ops</span
-          ><b>Event Pipelines &amp; Cloud Operations</b
-          ><span>Filter duplicate events and preview alerts in a dry run.</span
-          ><strong>Trace events →</strong></a
-        >
-      </section>
-      <section class="wrap" id="archive">
-        <div class="intro">
-          <h2>Tableau dashboards</h2>
-          <p>
-            Explore five dashboards built with synthetic data. Select a preview to open the workbook in Tableau Public.
-          </p>
-        </div>
-        <div id="originals"></div>
-        <div class="tableau-overview-title"><h3>All five workbooks</h3></div>
-        <div id="tableau-overview" class="tableau-overview" aria-label="All five Tableau workbook previews"></div>
-        <p><a id="tableau-profile">All workbooks on Tableau Public ↗</a></p>
-        <details class="archive-notes" id="archive-notes">
-          <summary>More case studies</summary>
-          <h3 id="delivery-status">Delivery status</h3>
-          <p>
-            Processing updates as they arrived left 3,417 deliveries open.
-            Sorting by when events happened brought that down to 606.
-            <a href="lab/?case=webhook">Try the webhook simulation →</a>
-          </p>
-          <h3 id="trade-log">Trade log</h3>
-          <p>
-            Removing 49 repeated settlements reduced the synthetic log to 1,423
-            distinct positions.
-          </p>
         </details>
       </section>
       <section
@@ -620,60 +623,24 @@
       >
         <div id="about">
           <div class="eyebrow">About me &nbsp; / &nbsp; Matthew Cicco</div>
-          <h2 id="capabilities-title">What I bring to a team.</h2>
-          <p>
-            When two reports disagree, I follow one record from the source
-            to the dashboard. That approach helped me uncover six months of
-            billing discrepancies and build checks for missing data. I use
-            the same approach in my independent work on cloud services and
-            event pipelines.
-          </p>
+          <h2 id="capabilities-title">How I approach a problem.</h2>
+          <p>I start with the decision someone needs to make. If two reports disagree, I trace one record from the source to the dashboard and find where its meaning changed.</p>
+          <p>For example, I grouped different reason codes into shared categories so teams could compare similar issues across systems.</p>
           <a href="about.html">More about my experience →</a>
-        </div>
-        <div class="cap-grid">
-          <article>
-            <h3>Analytics &amp; BI</h3>
-            <p>
-              Define consistent metrics, model data, validate results and build
-              reporting people can use.
-            </p>
-            <a href="#archive">Explore dashboards →</a>
-          </article>
-          <article>
-            <h3>Data quality &amp; modeling</h3>
-            <p>
-              Trace discrepancies to the record, test assumptions and make
-              complex analysis repeatable.
-            </p>
-            <a href="#batch">See reconciliation →</a>
-          </article>
-          <article>
-            <h3>Systems integration</h3>
-            <p>
-              Understand upstream and downstream events, validate handoffs and
-              automate reliable workflows.
-            </p>
-            <a href="#projects">View projects →</a>
-          </article>
         </div>
       </section>
       <section id="contact" class="contact">
         <div class="wrap">
           <div>
-            <div class="eyebrow">Get in touch</div>
-            <h2>Let’s talk about the work.</h2>
-            <p>
-              I’m open to discussing data, analytics and systems roles,
-              technical collaboration and select independent projects. Please
-              leave out sensitive information.
-            </p>
-            <a href="https://www.linkedin.com/in/matthew-cicco/"
-              >Contact me on LinkedIn ↗</a
-            >
+            <div class="eyebrow">Contact</div>
+            <h2>Get in touch.</h2>
+            <p>I’m open to analytics, BI and systems integration roles. I share my résumé privately on request.</p>
+            <a href="https://www.linkedin.com/in/matthew-cicco/">Request my résumé on LinkedIn ↗</a>
           </div>
-          <div id="inquiry">
-            <p>Email delivery is off. Contact me on LinkedIn.</p>
-          </div>
+          <details class="fold draft">
+            <summary>Draft a LinkedIn message here</summary>
+            <div id="inquiry"><p>Email delivery is off. Contact me on LinkedIn.</p></div>
+          </details>
         </div>
       </section>
     </main>

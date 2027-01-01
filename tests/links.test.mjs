@@ -9,6 +9,8 @@ test("The flagship and technical index are distinct and every Tableau destinatio
   assert(readme.includes("[Technical index](" + portfolio + ")"));
   const urls = Object.keys(dashboards).map(dashboardURL);
   assert.equal(new Set(urls).size, 5);
+  const workbooks = urls.map((url) => new URL(url).pathname.split("/").at(-2));
+  assert.equal(new Set(workbooks).size, 4);
   for (const [key, [, , image]] of Object.entries(dashboards)) {
     const url = new URL(dashboardURL(key));
     assert.equal(url.origin, "https://public.tableau.com");
