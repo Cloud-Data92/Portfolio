@@ -1,6 +1,6 @@
 # Data systems and analytics
 
-[Portfolio](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://cloud-data92.github.io/Portfolio/#lab) · [Tableau dashboards](https://cloud-data92.github.io/Portfolio/#archive) · [Independent projects](https://cloud-data92.github.io/Portfolio/#projects) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
+[Portfolio](https://matthewcicco.com/) · [Technical index](https://cloud-data92.github.io/Portfolio/) · [Scenario Lab](https://matthewcicco.com/#lab) · [Tableau dashboards](https://matthewcicco.com/#archive) · [Independent projects](https://matthewcicco.com/#projects) · [LinkedIn](https://www.linkedin.com/in/matthew-cicco/)
 
 ## Architecture and data contracts
 
@@ -10,10 +10,10 @@
 
 | Explore | Reproduce |
 | --- | --- |
-| [Aircraft, PolyBot and public news](https://cloud-data92.github.io/Portfolio/#project-demos) | [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
-| [Six analytics scenarios](https://cloud-data92.github.io/Portfolio/#lab) and [transaction triage](https://cloud-data92.github.io/Portfolio/lab/triage.html) | [Scenario guide](SCENARIOS.md) · [DuckDB models](models/scenarios/) · [Checks](models/validation/) |
-| [Warehouse recovery](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse) and [metric lineage](https://cloud-data92.github.io/Portfolio/lineage.html) | [Runbook](warehouse/README.md) · [Load tests](tests/test_load.py) |
-| [Event pipelines and cloud operations](https://cloud-data92.github.io/Portfolio/lab/events.html) | [SQLite replay](scripts/events.py) · [Restart tests](tests/test_events.py) |
+| [Aircraft, PolyBot and public news](https://matthewcicco.com/#project-demos) | [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
+| [Six analytics scenarios](https://matthewcicco.com/#lab) and [transaction triage](https://matthewcicco.com/lab/triage.html) | [Scenario guide](SCENARIOS.md) · [DuckDB models](models/scenarios/) · [Checks](models/validation/) |
+| [Warehouse recovery](https://matthewcicco.com/lab/?case=warehouse) and [metric lineage](https://matthewcicco.com/lineage.html) | [Runbook](warehouse/README.md) · [Load tests](tests/test_load.py) |
+| [Event pipelines and cloud operations](https://matthewcicco.com/lab/events.html) | [SQLite replay](scripts/events.py) · [Restart tests](tests/test_events.py) |
 
 ## Run locally
 
@@ -41,6 +41,6 @@ DuckDB is the local default. Snowflake and dbt are personal projects. Snowflake 
 
 ## Hosting
 
-GitHub Pages publishes only `docs/` after validation on `main`. The [technical index migration plan](TECHNICAL-INDEX.md) preserves existing URLs. The [optional contact backend](worker/README.md) stays outside the published directory. The public form creates drafts only.
+GitHub Pages builds the [technical index](TECHNICAL-INDEX.md) after validation on `main`. The [portfolio](https://matthewcicco.com/) has a separate static release step. The [optional mail service](worker/README.md) stays outside both artifacts. Contact creates a local draft for LinkedIn.
 
 The [civilian replay basemap](docs/assets/new-england.svg) uses [Natural Earth public-domain data](https://www.naturalearthdata.com/about/terms-of-use/) at 1:10m. Land, roads, urban areas and state boundaries are clipped to southern New England and projected locally. All routes and observations are fictional screen-space fixtures.

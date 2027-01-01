@@ -4,22 +4,22 @@ I built these independent investigations around a single synthetic order ledger.
 
 | Investigation | What to try |
 | --- | --- |
-| [Pipeline reliability](https://cloud-data92.github.io/Portfolio/lab/?case=pipeline) | Start with 216 rows on both sides. Find the 12 missing IDs and their replacements. |
-| [Webhook integration](https://cloud-data92.github.io/Portfolio/lab/?case=webhook) | Replay an out-of-order update and compare the status by event time and arrival time. |
-| [Capacity planning](https://cloud-data92.github.io/Portfolio/lab/?case=capacity) | Change available capacity and see where demand exceeds supply. |
-| [Risk signals](https://cloud-data92.github.io/Portfolio/lab/?case=risk) | Change the risk threshold and compare the size and precision of the review queue. |
-| [Billing reconciliation](https://cloud-data92.github.io/Portfolio/lab/?case=billing) | Freeze an old rate card and inspect the new exceptions. |
-| [Contribution margin](https://cloud-data92.github.io/Portfolio/lab/?case=commerce) | Compare paid acquisition costs with net contribution by product. |
+| [Pipeline reliability](https://matthewcicco.com/lab/?case=pipeline) | Start with 216 rows on both sides. Find the 12 missing IDs and their replacements. |
+| [Webhook integration](https://matthewcicco.com/lab/?case=webhook) | Replay an out-of-order update and compare the status by event time and arrival time. |
+| [Capacity planning](https://matthewcicco.com/lab/?case=capacity) | Change available capacity and see where demand exceeds supply. |
+| [Risk signals](https://matthewcicco.com/lab/?case=risk) | Change the risk threshold and compare the size and precision of the review queue. |
+| [Billing reconciliation](https://matthewcicco.com/lab/?case=billing) | Freeze an old rate card and inspect the new exceptions. |
+| [Contribution margin](https://matthewcicco.com/lab/?case=commerce) | Compare paid acquisition costs with net contribution by product. |
 
-[Transaction triage](https://cloud-data92.github.io/Portfolio/lab/triage.html) is a companion to Risk signals. Move the review threshold and compare repeated attempts with duplicate receipts. Six illustrative transactions use the shared ledger’s first six seeds for baseline amounts. Missing IDs go to data repair. The scoring examples have no verified fraud labels. [Scoring logic](docs/lab/triage-model.js) · [Tests](tests/triage.test.mjs)
+[Transaction triage](https://matthewcicco.com/lab/triage.html) is a companion to Risk signals. Move the review threshold and compare repeated attempts with duplicate receipts. Six illustrative transactions use the shared ledger’s first six seeds for baseline amounts. Missing IDs go to data repair. The scoring examples have no verified fraud labels. [Scoring logic](docs/lab/triage-model.js) · [Tests](tests/triage.test.mjs)
 
-## [Replay a failed warehouse load](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
+## [Replay a failed warehouse load](https://matthewcicco.com/lab/?case=warehouse)
 
 A late batch fails after the event merge. Follow the rollback, retry and second replay. Delivery totals recover while the fact count stays stable on replay.
 
-[![Recorded DuckDB replay with 5,438 delivered orders and 33,025 unique facts](docs/assets/warehouse-corrected.png)](https://cloud-data92.github.io/Portfolio/lab/?case=warehouse)
+[![Recorded DuckDB replay with 5,438 delivered orders and 33,025 unique facts](docs/assets/warehouse-corrected.png)](https://matthewcicco.com/lab/?case=warehouse)
 
-[Warehouse runbook](warehouse/README.md) · [Metric lineage](https://cloud-data92.github.io/Portfolio/lineage.html) · [Local models](models/scenarios/) · [Tests](tests/)
+[Warehouse runbook](warehouse/README.md) · [Metric lineage](https://matthewcicco.com/lineage.html) · [Local models](models/scenarios/) · [Tests](tests/)
 
 ## Larger local datasets
 
@@ -35,7 +35,7 @@ python -c "from pathlib import Path as P; from warehouse.batches import build; f
 
 Download scenario inputs as CSV. Register the CSVs in DuckDB using the lowercase button names. Local scenario models live in `models/scenarios` and sample verification queries in `models/validation`. The browser shows business rules and outcomes. It never loads query files. CSV times are UTC and monetary inputs are cents. Local tests compare the queries with the JavaScript models using the same synthetic inputs. Snowflake SQL is an unexecuted personal project. BigQuery execution is unverified. dbt and DuckDB here are personal projects.
 
-## [Event Pipelines & Cloud Operations](https://cloud-data92.github.io/Portfolio/lab/events.html)
+## [Event Pipelines & Cloud Operations](https://matthewcicco.com/lab/events.html)
 
 I deployed a personal Python event service to AWS EC2 on Ubuntu and checked API health after restarts. In this separate offline demo, follow fictional API and RSS bulletins through normalization, SQLite persistence and dry-run alert routing.
 

@@ -36,6 +36,6 @@ The SQL has not been run in BigQuery, so cost and speed are unmeasured. It assum
 
 ---
 
-[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://cloud-data92.github.io/Portfolio/) **[Explore the related interactive scenario](https://cloud-data92.github.io/Portfolio/lab/?case=webhook)** · [KPI lineage](https://cloud-data92.github.io/Portfolio/lineage.html#webhook)
+[![Matthew Cicco — Scenario Lab](../docs/assets/mark.svg)](https://matthewcicco.com/) **[Explore the related interactive scenario](https://matthewcicco.com/lab/?case=webhook)** · [KPI lineage](https://matthewcicco.com/lineage.html#webhook)
 
 The interactive lab uses a separate shared synthetic ledger. The original project above retains its own data and results.

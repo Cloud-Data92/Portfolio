@@ -1,8 +1,6 @@
 name: Deploy website
 
-# Publishes docs/ to GitHub Pages on every push to main.
-# configure-pages with enablement:true creates the Pages site automatically,
-# so no manual Settings -> Pages setup is needed.
+# Publish the technical companion only. Cloudflare releases are separate.
 on:
   push:
     branches: [main]
@@ -30,12 +28,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
         with:
-          enablement: true
+          node-version: '22'
+      - run: python3 scripts/pages.py
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: build/pages
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       # Allow the artifact listing API to catch up with the completed upload.
       - name: Wait for Pages artifact metadata
