@@ -1,4 +1,6 @@
 """Prepare public static assets locally. This script has no deployment step."""
+import base64
+import hashlib
 import json
 import os
 import re
@@ -51,4 +53,31 @@ with ZipFile("build/matthew-cicco-analytics.zip","w",ZIP_DEFLATED) as bundle:
             shutil.copyfile("worker/client.js", client)
             bundle.write(client, client.name)
         bundle.write(target,relative.as_posix())
+    if origin == "https://matthewcicco.com" and mode == "draft":
+        # Allow only the two local module initializers. The illustration is an
+        # embedded same-origin SVG, so it must be allowed to frame itself.
+        hashes = sorted({
+            "'sha256-" + base64.b64encode(hashlib.sha256(js.encode()).digest()).decode() + "'"
+            for html in output.rglob("*.html")
+            for js in re.findall(r'<script type="module">(.*?)</script>', html.read_text(), re.S)
+        })
+        headers = """/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=86400
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'self'; form-action 'none'; object-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' """ + " ".join(hashes) + "\n"
+        (output / "_headers").write_text(headers)
+        bundle.write(output / "_headers", "_headers")
+        # Workers Static Assets matches redirects by path. Isolate the alias
+        # so requests to the canonical host never enter a redirect loop.
+        alias = output.parent / "www"
+        if alias.exists():
+            shutil.rmtree(alias)
+        alias.mkdir()
+        (alias / "_redirects").write_text(f"/ {origin}/ 301\n/* {origin}/:splat 301\n")
+        (alias / "index.html").write_text(
+            f'<!doctype html><html lang="en"><title>Matthew Cicco</title>'
+            f'<a href="{origin}/">Open Matthew Cicco’s portfolio</a></html>')
     print(f"{len(bundle.namelist())} public files packaged from docs/")

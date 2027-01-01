@@ -74,6 +74,8 @@ function valid(input) {
       )
     )
       return false;
+    // JSON escapes can encode unpaired surrogates even in a valid UTF-8 body.
+    if (/[\p{Cs}\u061c\u200e\u200f\u2060\ufeff]/u.test(value)) return false;
     if (k !== "message" && /[\n\t]/.test(value)) return false;
   }
   return (

@@ -1,4 +1,4 @@
-// The public portfolio stays on GitHub Pages until a custom domain is live.
+// Permanent GitHub Pages technical index, also linked from the résumé.
 export const portfolio = "https://cloud-data92.github.io/Portfolio/";
 const author = "https://public.tableau.com/app/profile/matthew.cicco/viz/";
 export const dashboards = {

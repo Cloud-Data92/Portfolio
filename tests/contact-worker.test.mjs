@@ -234,3 +234,23 @@ test("Stale test builds cannot send when delivery mode changes", async () => {
   );
   assert.equal(sent.length + checks.length, 0);
 });
+
+test("Reject malformed Unicode, spoofed headers and disguised over-limit data before verification", async () => {
+  const {call, checks, sent} = fixture();
+  for (const fields of [
+    {name: "a\ud800"}, {subject: "\udfff"}, {email: "a\u200f@example.org"},
+    {message: "\u061cspoof"}, {organization: "a\ufeffb"}, {name:"\u202etest"},
+    {message:"test\u2028Bcc: fake"}, {subject:"a\r\nBcc: fake"},
+  ]) assert.equal((await call({data:{...valid,...fields}})).status,400);
+  assert.equal((await call({body: new Uint8Array([0xed,0xa0,0x80])})).status,400);
+  assert.equal((await call({headers:{"content-length":"1"},body:"🟢".repeat(3073)})).status,413);
+  assert.equal(checks.length+sent.length,0);
+});
+test("Normal Unicode, apostrophes and SQL-like strings remain inert message text", async () => {
+  const {call,sent} = fixture();
+  const message = "Résumé — O’Neill 📝\n' OR 1=1 --";
+  assert.equal((await call({data:{...valid,message}})).status,202);
+  assert.ok(sent[0].text.includes(message.replace("\n","\n  ")));
+  assert.equal(sent[0].subject,"Portfolio inquiry");
+  assert.equal(sent[0].html,undefined);
+});
