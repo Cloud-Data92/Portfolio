@@ -3219,11 +3219,16 @@ footer .links.icons {
   line-height: 1.5;
 }
 .mon-slot {
-  min-height: 612px; /* hold the space while it loads */
+  /* Wider than the text, because the map needs the room. */
+  position: relative;
+  left: 50%;
+  width: min(1480px, 95vw);
+  min-height: 860px; /* hold the space while it loads */
+  transform: translateX(-50%);
 }
 @media (max-width: 1000px) {
   .mon-slot {
-    min-height: 698px;
+    min-height: 1028px;
   }
 }
 @media (max-width: 820px) {
@@ -3232,6 +3237,6 @@ footer .links.icons {
     gap: 18px;
   }
   .mon-slot {
-    min-height: 1086px;
+    min-height: 1612px;
   }
 }

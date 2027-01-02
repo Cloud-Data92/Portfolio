@@ -1,6 +1,8 @@
 // The map: land, borders, aircraft, ships, event markers and signals, drawn on one canvas.
 export const COLOR = { al: "#4da3ff", no: "#ff4b4e", ne: "#d9bd62", civ: "#9fb0bd", st: "#ff7043", ir: "#ffd54a", bl: "#c9d3db", si: "#f46bd0", ot: "#9ccc65", heat: "#ffe45c", quake: "#45d6c4", gps: "#b18cff" };
 // Which key row an event belongs to: strikes in Iran, strikes elsewhere, explosions, sirens, or something else.
+// An event as it was known at a moment: "sirens" first, and "strike" only once somebody reported one.
+export const asOf = (e, q) => (q?.kind && q.kind !== e.kind ? { ...e, kind: q.kind } : e);
 export const layerOf = (e) => (e.kind === "strike" ? (e.iran ? "st" : "ir") : { blast: "bl", alert: "si" }[e.kind] || "ot");
 // Orange inside Iran, yellow elsewhere, pink for sirens. Filled means a strike, hollow means explosions or sirens.
 export const colorOf = (e) => (e.kind === "alert" ? COLOR.si : e.kind === "other" ? COLOR.ot : e.iran ? COLOR.st : COLOR.ir);
@@ -119,7 +121,7 @@ const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), 
     if (b) { g.fillStyle = "#b6c3ce"; g.font = `400 12px ${FONT}`; g.fillText(b, X + 6, Y + 28); }
   }
   mark(x, y, e, q) {
-    const g = this.g, c = colorOf(e), solid = e.kind === "strike" || (e.kind === "other" && !q.change), r = 5 + Math.min(8, Math.sqrt(q.sources) * 2.2), age = this.T - q.posts.at(-1).t;
+    const g = this.g, c = colorOf(asOf(e, q)), solid = asOf(e, q).kind === "strike" || (e.kind === "other" && !q.change), r = 5 + Math.min(8, Math.sqrt(q.sources) * 2.2), age = this.T - q.posts.at(-1).t;
     if (solid) { const h = g.createRadialGradient(x, y, 0, x, y, r * 3.2); h.addColorStop(0, c + "66"); h.addColorStop(1, c + "00"); g.fillStyle = h; g.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); }
     if (age < 420 && !this.still) { const k = age / 420; g.globalAlpha = 1 - k; g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 6 + k * 34, 0, 7); g.stroke(); g.globalAlpha = 1; }
     g.strokeStyle = g.fillStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - r * 0.66); g.lineTo(x + r * 0.66, y); g.lineTo(x, y + r * 0.66); g.lineTo(x - r * 0.66, y); g.closePath(); solid ? g.fill() : g.stroke();
@@ -152,13 +154,13 @@ const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), 
       if (me) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, s + 11, 0, 7); g.stroke(); }
       if (me || (a.mil && (!this.still || this.width))) labels.push([x, y, a, p, c, s, me]);
     }
-    if (data.recorded && !this.still) { g.font = `600 12px ${FONT}`; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = "#ffd59acc"; g.fillText(`Recorded ${data.recorded}, ${this.time(T)} ET`, W - 10, H - 10); } // part of the picture, so a screenshot says it too
-    const ev = []; for (const e of data.events) { const q = this.known(e, T); if (!q.posts.length || !on(layerOf(e))) continue; const [x, y] = this.xy(e.la, e.lo); if (out(x, y, 30)) continue; ev.push([e, q, x, y]); }
+    if (data.recorded && !this.still) { g.font = `600 12px ${FONT}`; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = "#ffd59acc"; g.fillText(`Real recording, ${data.recorded}, ${this.time(T)} ET`, W - 10, H - 10); } // part of the picture, so a screenshot says it too
+    const ev = []; for (const e of data.events) { const q = this.known(e, T); if (!q.posts.length || !on(layerOf(asOf(e, q)))) continue; const [x, y] = this.xy(e.la, e.lo); if (out(x, y, 30)) continue; ev.push([e, q, x, y]); }
     if (this.sel && this.around) { const o = this.sel.ev || plane(this.sel.ac, T); if (o) { const [x, y] = this.xy(o.la, o.lo); g.setLineDash([5, 4]); g.strokeStyle = "#c9d6e099"; g.lineWidth = 1.2; for (const r of this.around(this.sel)) { const [u, v] = this.xy(r.la, r.lo); g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); } g.setLineDash([]); } }
     for (const m of ev) { const b = this.mark(m[2], m[3], m[0], m[1]); m.push(b); this.used.push([m[2] - b, m[3] - b, m[2] + b, m[3] + b]); this.hits.push([m[2], m[3], b + 3, "ev", m[0]]); if (this.sel?.ev === m[0]) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(m[2], m[3], b + 7, 0, 7); g.stroke(); } }
     const tagPlane = ([x, y, a, p, c, s, me]) => this.tag(x, y, a.n, p.lost ? "last seen " + this.time(p.seen) : `${a.type || a.from || ""}${p.alt ? ", " + p.alt.toLocaleString() + " ft" : ""}`, c, s + (a.s === "no" ? 8 : 3), me);
     labels.filter((l) => l[6]).forEach(tagPlane);
-    for (const [e, q, x, y, b] of ev.sort((a, c) => (this.sel?.ev === c[0]) - (this.sel?.ev === a[0]) || c[1].sources - a[1].sources)) this.tag(x, y, e.area, `${SAYS[e.kind] || e.name.charAt(0).toLowerCase() + e.name.slice(1).replace(/^ps /, "PS ")}, ${q.change ? "changed " + this.time(q.change.t) : q.news ? q.news + (q.news > 1 ? " outlets" : " outlet") : "unconfirmed"}`.replace("gPS", "GPS"), colorOf(e), b + 2, this.sel?.ev === e);
+    for (const [e, q, x, y, b] of ev.sort((a, c) => (this.sel?.ev === c[0]) - (this.sel?.ev === a[0]) || c[1].sources - a[1].sources)) this.tag(x, y, e.area, `${SAYS[asOf(e, q).kind] || e.name.charAt(0).toLowerCase() + e.name.slice(1).replace(/^ps /, "PS ")}, ${q.change ? "changed " + this.time(q.change.t) : q.news ? q.news + (q.news > 1 ? " outlets" : " outlet") : "unconfirmed"}`.replace("gPS", "GPS"), colorOf(e), b + 2, this.sel?.ev === e);
     labels.filter((l) => !l[6]).forEach(tagPlane);
     g.textBaseline = "middle"; const names = new Set(ev.map((m) => m[0].area.split(" ")[0]));
     for (const c of (this.cities ||= [...this.geo.cities].sort((a, b) => b[4] - a[4] || a[3] - b[3]))) { if (c[3] > (z > 130 ? 8 : z > 65 ? 6 : z > 38 ? 4 : 3) || names.has(c[0].split(" ")[0])) continue; const [x, y] = this.xy(c[1], c[2]); if (out(x, y, -12)) continue; g.font = `${c[4] ? 600 : 400} 12px ${FONT}`; const w = g.measureText(c[0]).width; if (!this.free4([x - 3, y - 8, x + w + 9, y + 8])) continue; g.fillStyle = "#8495a3"; g.fillRect(x - 1.5, y - 1.5, 3, 3); g.fillStyle = c[4] ? "#adbbc6" : "#8394a1"; g.textAlign = "left"; g.fillText(c[0], x + 6, y); }
