@@ -6,7 +6,7 @@ export const findings = {
   status: [
     "Data quality",
     "Delivery status check",
-    "Three feeds disagree about the same orders. In the worst week, the last update says 75.5% were completed. The real rate is 91.1%.",
+    "Three feeds disagree about the same orders. In the worst week, the last update says 75.5% were completed. The reconciled rate is 91.1%.",
   ],
   contribution: [
     "Unit economics",

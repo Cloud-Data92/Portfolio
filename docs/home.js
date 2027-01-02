@@ -28,8 +28,8 @@ new IntersectionObserver(async ([entry], watch) => {
   if (!entry.isIntersecting) return;
   watch.disconnect();
   try {
-    const { embed } = await import("./monitor/monitor.js");
-    await embed(monitor, new URL("monitor/", import.meta.url), { playback, name: "Watchfloor" });
+    const { initNews } = await import("./news/news.js");
+    await initNews(monitor, { playback });
   } catch {
     monitor.parentElement.textContent = "The demo didn’t load. Refresh the page to try again.";
   }

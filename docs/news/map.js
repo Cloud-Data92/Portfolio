@@ -1,12 +1,5 @@
-// The map: land, borders, aircraft, ships, event markers and signals, drawn on one canvas.
-export const COLOR = { al: "#4da3ff", no: "#ff4b4e", ne: "#d9bd62", civ: "#9fb0bd", st: "#ff7043", ir: "#ffd54a", bl: "#c9d3db", si: "#f46bd0", ot: "#9ccc65", heat: "#ffe45c", quake: "#45d6c4", gps: "#b18cff" };
-// Which key row an event belongs to: strikes in Iran, strikes elsewhere, explosions, sirens, or something else.
-// An event as it was known at a moment: "sirens" first, and "strike" only once somebody reported one.
-export const asOf = (e, q) => (q?.kind && q.kind !== e.kind ? { ...e, kind: q.kind } : e);
-export const layerOf = (e) => (e.kind === "strike" ? (e.iran ? "st" : "ir") : { blast: "bl", alert: "si" }[e.kind] || "ot");
-// Orange inside Iran, yellow elsewhere, pink for sirens. Filled means a strike, hollow means explosions or sirens.
-export const colorOf = (e) => (e.kind === "alert" ? COLOR.si : e.kind === "other" ? COLOR.ot : e.iran ? COLOR.st : COLOR.ir);
-const SAYS = { strike: "strike", blast: "blasts heard", alert: "sirens / intercepts" };
+// The map: land, roads, cities, flights and places in the news, drawn on one canvas.
+export const LEVEL = ["", "#93abc4", "#e6c07d", "#74d3ae"], PLANE = "#83b6e6";
 export const VIEWS = { region: ["Region", [21.5, 39.6, 33, 62]], israel: ["Israel", [29.3, 33.9, 32.6, 37.4]], iran: ["Iran", [25, 39.9, 43.8, 62.5]], gulf: ["Gulf", [22.6, 30.6, 46.5, 59]], iraq: ["Iraq and Syria", [29.8, 37.6, 36, 48]], yemen: ["Yemen and Red Sea", [11.5, 21.5, 36, 51]] };
 const TONE = { Iran: "#202a34", Israel: "#26323e", Iraq: "#1a232c", "Saudi Arabia": "#182029", Turkey: "#19222a", Syria: "#1d262f", Jordan: "#1b242d", Kuwait: "#1f2932", Qatar: "#1e2831", Bahrain: "#1f2932", "United Arab Emirates": "#1c252e", Oman: "#1a222b", Yemen: "#1c252d", Afghanistan: "#1a222a", Pakistan: "#1c242c", Turkmenistan: "#19212a", Azerbaijan: "#1c252e", Armenia: "#19222a", Georgia: "#1b242c", Egypt: "#1b242c", Lebanon: "#202a34" };
 const WATER = [["Persian Gulf", 27.2, 51.2, 24], ["Strait of Hormuz", 26.35, 56.55, 110], ["Gulf of Oman", 24.7, 58.9, 30], ["Red Sea", 20.6, 38.4, 14], ["Gulf of Aden", 12.6, 47.6, 18], ["Arabian Sea", 17.5, 60.5, 14], ["Caspian Sea", 39.4, 51, 18], ["Mediterranean Sea", 33.4, 31.6, 18], ["Black Sea", 42.6, 36, 14], ["Gulf of Aqaba", 28.7, 34.75, 110], ["Lake Urmia", 37.65, 45.4, 120]];
@@ -18,18 +11,15 @@ const iy = (y) => (Math.atan(Math.exp((y * Math.PI) / 180)) * 360) / Math.PI - 9
 const rad = Math.PI / 180;
 export const km = (a, b) => 12742 * Math.asin(Math.sqrt(Math.sin(((b.la - a.la) * rad) / 2) ** 2 + Math.cos(a.la * rad) * Math.cos(b.la * rad) * Math.sin(((b.lo - a.lo) * rad) / 2) ** 2));
 const heading = (a, b) => Math.atan2((b[1] - a[1]) * Math.cos(a[0] * rad), b[0] - a[0]) / rad;
-const JET = [[0, -1.4], [0.22, -0.5], [1.15, 0.55], [0.3, 0.5], [0.45, 1.1], [0, 0.85], [-0.45, 1.1], [-0.3, 0.5], [-1.15, 0.55], [-0.22, -0.5]];
 const LINER = [[0, -1.2], [0.16, -0.8], [0.16, -0.25], [1, 0.3], [1, 0.5], [0.16, 0.25], [0.12, 0.8], [0.4, 1.05], [0.4, 1.2], [0, 1.1], [-0.4, 1.2], [-0.4, 1.05], [-0.12, 0.8], [-0.16, 0.25], [-1, 0.5], [-1, 0.3], [-0.16, -0.25], [-0.16, -0.8]];
-// Position of an aircraft at a moment, from the points it reported. Between two points a few minutes apart it moves in a
-// straight line. After 25 minutes of silence it stays at its last known position, and after three hours it's gone.
-export function plane(a, t) {
-  const P = a.pts; if (!P.length || t < P[0][0]) return null;
-  let i = P.findIndex((p) => p[0] > t); if (i < 0) i = P.length;
-  const p = P[i - 1], q = P[i], r = P[i - 2] || q || p, still = { la: p[1], lo: p[2], h: a.h ?? heading(P[i - 2] ? [r[1], r[2]] : [p[1], p[2]], P[i - 2] ? [p[1], p[2]] : [r[1], r[2]]), alt: p[3], seen: p[0] };
-  if (q && q[0] - p[0] <= 1500) { const f = (t - p[0]) / (q[0] - p[0] || 1); return { la: p[1] + (q[1] - p[1]) * f, lo: p[2] + (q[2] - p[2]) * f, h: heading([p[1], p[2]], [q[1], q[2]]), alt: Math.round(p[3] + (q[3] - p[3]) * f), seen: t }; }
-  return t - p[0] > 10800 ? null : { ...still, lost: t - p[0] > (a.gone ? 240 : 1500) };
+// Where a flight was at a moment, moving in a straight line between the points it reported. It is dropped after 25 minutes of silence.
+export function plane(P, t) {
+  let i = P.findIndex((p) => p[0] > t);
+  if (i === 0 || (i < 0 && t - P.at(-1)[0] > 1500)) return null;
+  const q = P[i < 0 ? P.length - 1 : i], p = P[i < 0 ? P.length - 2 : i - 1], f = Math.min(1, (t - p[0]) / (q[0] - p[0] || 1));
+  return q[0] - p[0] > 1500 ? null : { la: p[1] + (q[1] - p[1]) * f, lo: p[2] + (q[2] - p[2]) * f, h: heading([p[1], p[2]], [q[1], q[2]]) };
 }
-const trail = (a, t, back) => { const out = []; for (let s = back; s >= 0; s -= 150) { const p = plane(a, t - s); if (p) out.push([p.la, p.lo]); } return out; };
+const trail = (P, t, back) => { const out = []; for (let s = back; s >= 0; s -= 150) { const p = plane(P, t - s); if (p) out.push([p.la, p.lo]); } return out; };
 
 // Roads, built-up areas and sea depth. Each layer is built once as a shape and then only moved and scaled, so it stays quick.
 export function unpack(d) {
@@ -39,7 +29,7 @@ export function unpack(d) {
 
 export class WorldMap {
   constructor(canvas, geo, data, state) {
-    Object.assign(this, { cv: canvas, g: canvas.getContext("2d"), geo, data, T: data.now, sel: null, hide: new Set(), pad: () => [0, 0, 0, 0], c: [25, 47], z: 20, hits: [], box: VIEWS.region[1], ...state });
+    Object.assign(this, { cv: canvas, g: canvas.getContext("2d"), geo, data, T: data.now, sel: -1, hide: new Set(), pad: () => [0, 0, 0, 0], c: [25, 47], z: 20, hits: [], box: VIEWS.region[1], ...state });
     if (!this.still) { new ResizeObserver(() => this.size()).observe(canvas); this.input(); }
     this.size();
   }
@@ -149,49 +139,29 @@ const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), 
     g.fillStyle = "#0a0e13e6"; g.fillRect(X, Y, w, h); g.textAlign = "left"; g.textBaseline = "alphabetic"; g.fillStyle = c; g.font = `650 12.5px ${FONT}`; g.fillText(a, X + 6, Y + 14);
     if (b) { g.fillStyle = "#b6c3ce"; g.font = `400 12px ${FONT}`; g.fillText(b, X + 6, Y + 28); }
   }
-  mark(x, y, e, q) {
-    const g = this.g, c = colorOf(asOf(e, q)), solid = asOf(e, q).kind === "strike" || (e.kind === "other" && !q.change), r = 5 + Math.min(8, Math.sqrt(q.sources) * 2.2), age = this.T - q.posts.at(-1).t;
-    if (solid) { const h = g.createRadialGradient(x, y, 0, x, y, r * 3.2); h.addColorStop(0, c + "66"); h.addColorStop(1, c + "00"); g.fillStyle = h; g.fillRect(x - r * 3.2, y - r * 3.2, r * 6.4, r * 6.4); }
-    if (age < 420 && !this.still) { const k = age / 420; g.globalAlpha = 1 - k; g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.arc(x, y, r + 6 + k * 34, 0, 7); g.stroke(); g.globalAlpha = 1; }
-    g.strokeStyle = g.fillStyle = c; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - r * 0.66); g.lineTo(x + r * 0.66, y); g.lineTo(x, y + r * 0.66); g.lineTo(x - r * 0.66, y); g.closePath(); solid ? g.fill() : g.stroke();
-    const b = r + 4, t = b * 0.5; g.lineWidth = 1.5; g.beginPath(); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { g.moveTo(x + i * b, y + j * (b - t)); g.lineTo(x + i * b, y + j * b); g.lineTo(x + i * (b - t), y + j * b); } g.stroke(); return b;
+  // A soft dot. It grows with the number of sources, and a slow ring shows something new.
+  dot(x, y, q) {
+    const g = this.g, c = LEVEL[q.level], r = 4 + Math.min(7, Math.sqrt(q.sources) * 1.8), age = this.T - q.last;
+    const h = g.createRadialGradient(x, y, 0, x, y, r * 2.6); h.addColorStop(0, c + "55"); h.addColorStop(1, c + "00"); g.fillStyle = h; g.beginPath(); g.arc(x, y, r * 2.6, 0, 7); g.fill();
+    if (age < 420 && !this.still) for (const lag of [0, 0.35]) { const k = age / 420 - lag; if (k < 0) continue; g.globalAlpha = (1 - k) * 0.75; g.strokeStyle = c; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r + 3 + k * 30, 0, 7); g.stroke(); }
+    g.globalAlpha = 1; g.fillStyle = c; g.beginPath(); g.arc(x, y, r * 0.62, 0, 7); g.fill(); g.globalAlpha = 0.7; g.strokeStyle = c; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, r + 2, 0, 7); g.stroke(); g.globalAlpha = 1; return r + 2;
   }
   draw() {
     if (!this.W) return;
     this.hold();
-    const { g, W, H, z, T, data, hide } = this, on = (k) => !hide.has(k); g.setTransform(this.R, 0, 0, this.R, 0, 0); this.hits = []; this.used = this.blocked ? this.blocked() : []; if (!this.still) this.used.push([0, 0, 155, 44]);
+    const { g, W, H, z, T, data, hide } = this; g.setTransform(this.R, 0, 0, this.R, 0, 0); this.hits = []; this.used = this.still ? [] : [[0, 0, 155, 44], [W - 285, H - 30, W, H]];
     this.land();
     const big = Math.min(1.45, Math.max(0.85, Math.sqrt(z / 26))), out = (x, y, m = 12) => x < -m || x > W + m || y < -m || y > H + m;
-    if (on("sf")) { // the latest wave stays bright, and earlier ones from the last three hours stay as faint dots
-      const W3 = data.sirens.filter((s) => s.t <= T && s.end > T - 10800), last = Math.max(0, ...W3.map((s) => Math.min(T, s.end))), near = z > 60;
-      for (const now of [false, true]) for (const s of W3.filter((s) => s.end >= last - 1200 === now)) { g.fillStyle = COLOR.si; for (const p of s.pts) { const [x, y] = this.xy(...p); if (x < -9 || x > W + 9 || y < -9 || y > H + 9) continue; if (now) { g.globalAlpha = 0.2; g.beginPath(); g.arc(x, y, near ? 9 : 5, 0, 7); g.fill(); } g.globalAlpha = now ? 0.9 : 0.28; g.beginPath(); g.arc(x, y, now ? (near ? 2.6 : 1.6) : near ? 2 : 1.2, 0, 7); g.fill(); } }
-      g.globalAlpha = 1;
+    if (!hide.has("air")) for (const f of data.flights) {
+      const p = plane(f, T); if (!p) continue; const [x, y] = this.xy(p.la, p.lo), P = trail(f, T, 1500).map((q) => this.xy(...q)); if (out(x, y, 40)) continue;
+      for (let i = 1; i < P.length; i++) { g.globalAlpha = 0.45 * (i / P.length); g.strokeStyle = PLANE; g.lineWidth = 1.2; g.beginPath(); g.moveTo(...P[i - 1]); g.lineTo(...P[i]); g.stroke(); }
+      g.globalAlpha = 1; this.shape(LINER, x, y, p.h, 5.8 * big, PLANE);
     }
-    if (on("heat") && T >= data.heat.pass) for (const p of data.heat.pts) { const [x, y] = this.xy(...p); g.fillStyle = COLOR.heat; g.fillRect(x - 3, y - 3, 6, 6); }
-    if (on("quakes")) for (const [la, lo, m, t] of data.quakes) { if (T < t) continue; const [x, y] = this.xy(la, lo); if (out(x, y)) continue; g.strokeStyle = COLOR.quake; g.lineWidth = 1.6; g.beginPath(); [[-10, 0], [-5, 0], [-2, -8], [3, 8], [5, 0], [10, 0]].forEach((p, i) => (i ? g.lineTo(x + p[0], y + p[1]) : g.moveTo(x + p[0], y + p[1]))); g.stroke(); this.tag(x, y, "M" + m.toFixed(1), "", COLOR.quake, 9); }
-    const air = data.ac.map((a) => [a, plane(a, T)]).filter(([a, p]) => p && on((a.mil ? "m" : "c") + a.s) && (!p.lost || on("lost"))).sort(([a], [b]) => a.mil - b.mil), labels = [];
-    for (const [a, p] of air) {
-      const me = this.sel?.ac === a, c = a.s === "ne" && !a.mil ? COLOR.civ : COLOR[a.s]; if (!on("trails") && !me) continue;
-      const P = trail(a, T, me ? 7200 : a.mil ? 2700 : 1500).map((q) => this.xy(...q)); if (P.length < 2 || P.every(([x, y]) => out(x, y))) continue;
-      for (let i = 1; i < P.length; i++) { g.globalAlpha = (me ? 1 : a.mil ? 0.8 : 0.45) * (i / P.length) * (p.lost ? 0.5 : 1); g.strokeStyle = c; g.lineWidth = me || a.mil ? 2 : 1.2; g.beginPath(); g.moveTo(...P[i - 1]); g.lineTo(...P[i]); g.stroke(); } g.globalAlpha = 1;
-    }
-    for (const [a, p] of air) {
-      const [x, y] = this.xy(p.la, p.lo); if (out(x, y)) continue; const c = a.s === "ne" && !a.mil ? COLOR.civ : COLOR[a.s], s = (a.mil ? 9 : 5.8) * big, me = this.sel?.ac === a;
-      if (on("gps") && !p.lost && a.gps) { g.strokeStyle = COLOR.gps; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, s + 5, 0, 7); g.stroke(); }
-      if (a.mil && a.s === "no") { g.strokeStyle = c; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, s + 7, 0, 7); g.stroke(); }
-      g.globalAlpha = p.lost ? 0.75 : 1; this.shape(a.mil ? JET : LINER, x, y, p.h, s, c, p.lost); g.globalAlpha = 1; this.hits.push([x, y, s + 3, "ac", a]);
-      if (me) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, s + 11, 0, 7); g.stroke(); }
-      if (me || (a.mil && (!this.still || this.width))) labels.push([x, y, a, p, c, s, me]);
-    }
-    if (data.recorded && !this.still) { g.font = `600 12px ${FONT}`; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = "#ffd59acc"; g.fillText(`Real recording, ${data.recorded}, ${this.time(T)} ET`, W - 10, H - 10); } // part of the picture, so a screenshot says it too
-    const ev = []; for (const e of data.events) { const q = this.known(e, T); if (!q.posts.length || !on(layerOf(asOf(e, q)))) continue; const [x, y] = this.xy(e.la, e.lo); if (out(x, y, 30)) continue; ev.push([e, q, x, y]); }
-    if (this.sel && this.around) { const o = this.sel.ev || plane(this.sel.ac, T); if (o) { const [x, y] = this.xy(o.la, o.lo); g.setLineDash([5, 4]); g.strokeStyle = "#c9d6e099"; g.lineWidth = 1.2; for (const r of this.around(this.sel)) { const [u, v] = this.xy(r.la, r.lo); g.beginPath(); g.moveTo(x, y); g.lineTo(u, v); g.stroke(); } g.setLineDash([]); } }
-    for (const m of ev) { const b = this.mark(m[2], m[3], m[0], m[1]); m.push(b); this.used.push([m[2] - b, m[3] - b, m[2] + b, m[3] + b]); this.hits.push([m[2], m[3], b + 3, "ev", m[0]]); if (this.sel?.ev === m[0]) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(m[2], m[3], b + 7, 0, 7); g.stroke(); } }
-    const tagPlane = ([x, y, a, p, c, s, me]) => this.tag(x, y, a.n, p.lost ? "last seen " + this.time(p.seen) : `${a.type || a.from || ""}${p.alt ? ", " + p.alt.toLocaleString() + " ft" : ""}`, c, s + (a.s === "no" ? 8 : 3), me);
-    labels.filter((l) => l[6]).forEach(tagPlane);
-    for (const [e, q, x, y, b] of ev.sort((a, c) => (this.sel?.ev === c[0]) - (this.sel?.ev === a[0]) || c[1].sources - a[1].sources)) this.tag(x, y, e.area, `${SAYS[asOf(e, q).kind] || e.name.charAt(0).toLowerCase() + e.name.slice(1).replace(/^ps /, "PS ")}, ${q.change ? "changed " + this.time(q.change.t) : q.news ? q.news + (q.news > 1 ? " outlets" : " outlet") : "unconfirmed"}`.replace("gPS", "GPS"), colorOf(e), b + 2, this.sel?.ev === e);
-    labels.filter((l) => !l[6]).forEach(tagPlane);
-    g.textBaseline = "middle"; const names = new Set(ev.map((m) => m[0].area.split(" ")[0]));
+    if (data.recorded && !this.still) { g.font = `600 12px ${FONT}`; g.textAlign = "right"; g.textBaseline = "alphabetic"; g.fillStyle = "#ffd59acc"; g.fillText(`Real recording, ${data.recorded}, ${this.time(T)} ET`, W - 10, H - 10); }
+    const ev = []; data.places.forEach(([name, la, lo], i) => { const q = this.known(i, T); if (!q.n || hide.has("l" + q.level)) return; const [x, y] = this.xy(la, lo); if (!out(x, y, 30)) ev.push([i, q, x, y, name]); });
+    for (const m of ev) { const b = this.dot(m[2], m[3], m[1]); m.push(b); this.used.push([m[2] - b, m[3] - b, m[2] + b, m[3] + b]); this.hits.push([m[2], m[3], b + 3, "place", m[0]]); if (this.sel === m[0]) { g.strokeStyle = "#fff"; g.lineWidth = 1.5; g.beginPath(); g.arc(m[2], m[3], b + 7, 0, 7); g.stroke(); } }
+    for (const [i, q, x, y, name, b] of ev.sort((a, c) => (this.sel === c[0]) - (this.sel === a[0]) || c[1].sources - a[1].sources)) this.tag(x, y, name, q.news ? q.news + (q.news > 1 ? " news outlets" : " news outlet") : "channels only", LEVEL[q.level], b + 2, this.sel === i);
+    g.textBaseline = "middle"; const names = new Set(ev.map((m) => m[4].split(" ")[0]));
     for (const c of (this.cities ||= [...this.geo.cities].sort((a, b) => b[4] - a[4] || a[3] - b[3]))) { if (c[3] > (z > 130 ? 10 : z > 65 ? 8 : z > 45 ? 7 : z > 30 ? 5 : 3) || names.has(c[0].split(" ")[0])) continue; const [x, y] = this.xy(c[1], c[2]); if (out(x, y, -12)) continue; g.font = `${c[4] ? 600 : 400} ${c[3] < 6 ? 12 : 11.5}px ${FONT}`; const w = g.measureText(c[0]).width; if (!this.free4([x - 3, y - 8, x + w + 9, y + 8])) continue; g.fillStyle = c[4] ? "#c3d0da" : c[3] < 6 ? "#98aab7" : "#7b8d9a"; g.textAlign = "left"; g.strokeStyle = "#0d141bcc"; g.lineWidth = 3; g.strokeText(c[0], x + 6, y); g.fillText(c[0], x + 6, y); }
     if (geo1(this) && z > 42) {
       // Airports by their code, then ports. Only where there's room.

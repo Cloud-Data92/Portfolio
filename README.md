@@ -10,7 +10,7 @@
 
 | Explore | Reproduce |
 | --- | --- |
-| [Watchfloor](https://matthewcicco.com/#event-monitor), a breaking news map that also runs as a Mac and Windows app, and [PolyBot](https://matthewcicco.com/#polybot) | [Watchfloor map](docs/monitor/monitor.js) · [PolyBot simulation](docs/polybot.js) · [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
+| [Watchfloor](https://matthewcicco.com/#event-monitor) and [PolyBot](https://matthewcicco.com/#polybot) | [Ranking and alert rules](docs/news/news.js) · [PolyBot simulation](docs/polybot.js) · [Replay models](docs/replays.js) · [State tests](tests/systems.test.mjs) |
 | [Six analytics scenarios](https://matthewcicco.com/#lab) and [transaction triage](https://matthewcicco.com/lab/triage.html) | [Scenario guide](SCENARIOS.md) · [DuckDB models](models/scenarios/) · [Checks](models/validation/) |
 | [Warehouse recovery](https://matthewcicco.com/lab/?case=warehouse) and [metric lineage](https://matthewcicco.com/lineage.html) | [Runbook](warehouse/README.md) · [Load tests](tests/test_load.py) |
 | [Event pipelines and cloud operations](https://matthewcicco.com/lab/events.html) | [SQLite replay](scripts/events.py) · [Restart tests](tests/test_events.py) |
