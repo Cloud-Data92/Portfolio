@@ -9,7 +9,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: clip;
   border: 1px solid var(--edge);
   border-radius: 14px;
   color: #dfe7ee;
@@ -45,7 +45,7 @@
 .mon .meter.l1 i:nth-child(-n + 1), .mon .meter.l2 i:nth-child(-n + 2), .mon .meter.l3 i { background: currentColor; }
 .mon .said a { color: inherit; } .mon .areas-strip small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .mon .rank { margin-top: 3px; color: #b9c6d0; }
-.mon .areas-strip { display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid var(--edge); background: var(--solid); }
+.mon .areas-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--edge); background: var(--solid); }
 .mon .areas-strip button { padding: 7px 12px 8px; border-left: 1px solid var(--edge); } .mon .areas-strip button:first-child { border: 0; } .mon .areas-strip button:hover { background: var(--raise); }
 .mon .areas-strip :is(b, span) { display: block; } .mon .areas-strip b { color: #fff; font-size: 13.5px; } .mon .areas-strip small { margin-top: 1px; } .mon .areas-strip .meter { display: inline-flex; margin-right: 3px; }
 .mon .rankrow .bar { display: flex; gap: 1px; height: 7px; margin: 5px 0 4px; } .mon .rankrow .bar i { flex: none; width: auto; height: 7px; margin: 0; border: 0; border-radius: 1px; } .mon .n { background: #5fb0ff; } .mon .c { background: #8b9dab; } .mon .s { background: #55646f; }
@@ -215,8 +215,8 @@
 .mon .out.good { border-color: #2f8f6c; color: inherit; }
 .mon-fail { padding: 40px; }
 @media (max-width: 1180px) {
-  .mon .counts { grid-template-columns: repeat(6, 1fr); } .mon .counts div:nth-child(7) { border-left: 0; } .mon .counts div:nth-child(n + 7) { border-top: 1px solid var(--edge); }
-  .mon .areas-strip { grid-template-columns: repeat(3, 1fr); } .mon .areas-strip button:nth-child(4) { border-left: 0; } .mon .areas-strip button:nth-child(n + 4) { border-top: 1px solid var(--edge); }
+  .mon .counts { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mon .counts div:nth-child(7) { border-left: 0; } .mon .counts div:nth-child(n + 7) { border-top: 1px solid var(--edge); }
+  .mon .areas-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mon .areas-strip button:nth-child(4) { border-left: 0; } .mon .areas-strip button:nth-child(n + 4) { border-top: 1px solid var(--edge); }
   .mon .dock { flex-wrap: wrap; }
   .mon .views { flex-wrap: wrap; }
 }
@@ -226,8 +226,8 @@
 }
 @media (max-width: 820px) {
   .mon .title { width: 100%; }
-  .mon .counts { grid-template-columns: repeat(3, 1fr); } .mon .counts div:nth-child(n) { border-left: 1px solid var(--edge); } .mon .counts div:nth-child(3n + 1) { border-left: 0; } .mon .counts div:nth-child(n + 4) { border-top: 1px solid var(--edge); }
-  .mon .areas-strip { grid-template-columns: 1fr 1fr; } .mon .areas-strip button:nth-child(n) { border-left: 1px solid var(--edge); } .mon .areas-strip button:nth-child(odd) { border-left: 0; } .mon .areas-strip button:nth-child(n + 3) { border-top: 1px solid var(--edge); }
+  .mon .counts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mon .counts div:nth-child(n) { border-left: 1px solid var(--edge); } .mon .counts div:nth-child(3n + 1) { border-left: 0; } .mon .counts div:nth-child(n + 4) { border-top: 1px solid var(--edge); }
+  .mon .areas-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mon .areas-strip button:nth-child(n) { border-left: 1px solid var(--edge); } .mon .areas-strip button:nth-child(odd) { border-left: 0; } .mon .areas-strip button:nth-child(n + 3) { border-top: 1px solid var(--edge); }
   .mon .clock { flex-wrap: wrap; } .mon .clock > div { order: 3; flex-basis: 100%; } .mon .clock button { min-height: 42px; }
   .mon .switch { width: 100%; overflow-x: auto; }
   .mon .switch button { flex: 1 0 auto; min-height: 42px; text-align: center; }

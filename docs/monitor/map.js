@@ -8,6 +8,9 @@ export const layerOf = (e) => (e.kind === "strike" ? (e.iran ? "st" : "ir") : { 
 export const colorOf = (e) => (e.kind === "alert" ? COLOR.si : e.kind === "other" ? COLOR.ot : e.iran ? COLOR.st : COLOR.ir);
 const SAYS = { strike: "strike", blast: "blasts heard", alert: "sirens / intercepts" };
 export const VIEWS = { region: ["Region", [21.5, 39.6, 33, 62]], israel: ["Israel", [29.3, 33.9, 32.6, 37.4]], iran: ["Iran", [25, 39.9, 43.8, 62.5]], gulf: ["Gulf", [22.6, 30.6, 46.5, 59]], iraq: ["Iraq and Syria", [29.8, 37.6, 36, 48]], yemen: ["Yemen and Red Sea", [11.5, 21.5, 36, 51]] };
+const TONE = { Iran: "#202a34", Israel: "#26323e", Iraq: "#1a232c", "Saudi Arabia": "#182029", Turkey: "#19222a", Syria: "#1d262f", Jordan: "#1b242d", Kuwait: "#1f2932", Qatar: "#1e2831", Bahrain: "#1f2932", "United Arab Emirates": "#1c252e", Oman: "#1a222b", Yemen: "#1c252d", Afghanistan: "#1a222a", Pakistan: "#1c242c", Turkmenistan: "#19212a", Azerbaijan: "#1c252e", Armenia: "#19222a", Georgia: "#1b242c", Egypt: "#1b242c", Lebanon: "#202a34" };
+const WATER = [["Persian Gulf", 27.2, 51.2, 24], ["Strait of Hormuz", 26.35, 56.55, 110], ["Gulf of Oman", 24.7, 58.9, 30], ["Red Sea", 20.6, 38.4, 14], ["Gulf of Aden", 12.6, 47.6, 18], ["Arabian Sea", 17.5, 60.5, 14], ["Caspian Sea", 39.4, 51, 18], ["Mediterranean Sea", 33.4, 31.6, 18], ["Black Sea", 42.6, 36, 14], ["Gulf of Aqaba", 28.7, 34.75, 110], ["Lake Urmia", 37.65, 45.4, 120]];
+const geo1 = (map) => map.geo.more;
 const EDGE = [11.15, 45.85, 22.15, 71.85];
 const FONT = '-apple-system,"SF Pro Text","Helvetica Neue",Inter,Arial,sans-serif';
 const my = (a) => (Math.log(Math.tan(Math.PI / 4 + (a * Math.PI) / 360)) * 180) / Math.PI;
@@ -27,6 +30,12 @@ export function plane(a, t) {
   return t - p[0] > 10800 ? null : { ...still, lost: t - p[0] > (a.gone ? 240 : 1500) };
 }
 const trail = (a, t, back) => { const out = []; for (let s = back; s >= 0; s -= 150) { const p = plane(a, t - s); if (p) out.push([p.la, p.lo]); } return out; };
+
+// Roads, built-up areas and sea depth. Each layer is built once as a shape and then only moved and scaled, so it stays quick.
+export function unpack(d) {
+  const draw = (lines, close, from = 0) => { const p = new Path2D(); for (const l of lines) { let x = l[from], y = l[from + 1]; p.moveTo(x / 1000, -my(y / 1000)); for (let i = from + 2; i < l.length; i += 2) { x += l[i]; y += l[i + 1]; p.lineTo(x / 1000, -my(y / 1000)); } if (close) p.closePath(); } return p; };
+  return { roads: d.roads.map((r) => draw(r)), deep: d.deep.map((r) => draw(r, true)), urban: [draw(d.urban.filter((u) => u[0] <= 60), true, 1), draw(d.urban.filter((u) => u[0] > 60), true, 1)], airports: d.airports, ports: d.ports };
+}
 
 export class WorldMap {
   constructor(canvas, geo, data, state) {
@@ -91,17 +100,37 @@ export class WorldMap {
     const key = [this.W, this.H, this.R, this.z, ...this.c].join();
     if (key === this.key) return this.g.drawImage(this.base, 0, 0, this.W, this.H);
     const { g, geo, W, H, z } = this;
-    g.fillStyle = "#080c11"; g.fillRect(0, 0, W, H); g.lineJoin = "round";
-    for (const l of geo.land) { this.path(l.r, true); g.fillStyle = { Iran: "#1b232c", Israel: "#1e2934" }[l.n] || "#141a21"; g.fill("evenodd"); }
-    g.lineWidth = 0.8; g.strokeStyle = "#212b35"; this.path(geo.admin); g.stroke(); g.strokeStyle = "#182734"; g.lineWidth = 1; this.path(geo.rivers); g.stroke();
-    this.path(geo.lakes, true); g.fillStyle = "#070b10"; g.fill();
-    for (const l of geo.land) { const k = l.n === "Iran" || l.n === "Israel"; g.strokeStyle = k ? "#6b7f90" : "#3a4855"; g.lineWidth = k ? 1.5 : 1; this.path(l.r, true); g.stroke(); }
+    g.fillStyle = "#070d14"; g.fillRect(0, 0, W, H); g.lineJoin = "round";
+    if (geo.more) { g.fillStyle = "#0b1722"; g.fillRect(0, 0, W, H); g.save(); g.setTransform(this.R * z, 0, 0, this.R * z, this.R * (W / 2 - this.c[1] * z), this.R * (H / 2 + my(this.c[0]) * z)); geo.more.deep.forEach((d, i) => { g.fillStyle = ["#081019", "#050a10"][i]; g.fill(d, "evenodd"); }); g.restore(); } // shallow, past 200 m, past 1,000 m
+    // Lighter water near the coast, so the shoreline reads at a glance.
+    for (const [w, c] of [[z > 55 ? 26 : 13, "#0d1b28"], [z > 55 ? 12 : 6, "#102331"]]) { g.lineWidth = w; g.strokeStyle = c; for (const l of geo.land) { this.path(l.r, true); g.stroke(); } }
+    // Neighbors get slightly different shades, so borders show without bright lines.
+    for (const l of geo.land) { this.path(l.r, true); g.fillStyle = TONE[l.n] || "#171f27"; g.fill("evenodd"); }
+    const more = geo.more, layer = (fn) => { g.save(); g.setTransform(this.R * z, 0, 0, this.R * z, this.R * (W / 2 - this.c[1] * z), this.R * (H / 2 + my(this.c[0]) * z)); fn((shape, px, c) => { g.lineWidth = px / z; g.strokeStyle = c; g.stroke(shape); }, (shape, c) => { g.fillStyle = c; g.fill(shape, "evenodd"); }); g.restore(); };
+    if (more) layer((line, area) => {
+      const up = Math.min(1, Math.max(0, (z - 18) / 60)), h = (v) => Math.round(v).toString(16).padStart(2, "0");
+      area(more.urban[0], "#7d90a0" + h(70 + up * 50)); if (z > 32) area(more.urban[1], "#7d90a0" + h(55 + up * 50));
+      if (z > 75) line(more.roads[2], 0.7, "#57697799"); if (z > 34) line(more.roads[1], 0.6 + up * 0.5, "#5f7383" + h(90 + up * 90)); line(more.roads[0], 0.7 + up * 0.8, "#7b8f9f" + h(75 + up * 110));
+    });
+    const near = Math.min(1, Math.max(0, (z - 25) / 45)), hex = (v) => Math.round(v).toString(16).padStart(2, "0");
+    g.lineWidth = 0.8 + near * 0.3; g.strokeStyle = "#5b7285" + hex(70 + near * 75); this.path(geo.admin); g.stroke();
+    g.strokeStyle = "#3f86ad" + hex(110 + near * 80); g.lineWidth = 0.9 + near * 0.6; this.path(geo.rivers); g.stroke();
+    this.path(geo.lakes, true); g.fillStyle = "#0b1a26"; g.fill(); g.strokeStyle = "#35627d"; g.lineWidth = 0.9; g.stroke();
+    for (const l of geo.land) { const k = l.n === "Iran" || l.n === "Israel"; g.strokeStyle = k ? "#8ba0b1" : "#5a6d7c"; g.lineWidth = k ? 1.5 : 1; this.path(l.r, true); g.stroke(); }
+    // Every known city gets a dot. Names are added later, where there is room.
+    for (const c of geo.cities) { if (c[3] > (z > 130 ? 10 : z > 55 ? 8 : z > 30 ? 7 : 4)) continue; const [x, y] = this.xy(c[1], c[2]), r = c[3] < 3 ? 1.9 : c[3] < 6 ? 1.5 : 1.1; if (x < 0 || y < 0 || x > W || y > H) continue; g.fillStyle = c[3] < 6 ? "#9fb1be" : "#6c7f8d"; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
     const st = z > 150 ? 1 : z > 55 ? 2 : 5; g.strokeStyle = "#8fa3b312"; g.fillStyle = "#5d6e7c"; g.font = `11px ${FONT}`; g.beginPath();
     for (let o = 20; o < 74; o += st) { const [x] = this.xy(30, o); if (x > 0 && x < W) { g.moveTo(x, 0); g.lineTo(x, H); } }
     for (let a = 10; a < 48; a += st) { const [, y] = this.xy(a, 40); if (y > 0 && y < H) { g.moveTo(0, y); g.lineTo(W, y); } } g.stroke();
 const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), bg = "#070b10"; // fade out where the map data ends
     for (const [x0, y0, x1, y1, box] of [[L, 0, L + 60, 0, [0, 0, L + 60, H]], [Rt, 0, Rt - 60, 0, [Rt - 60, 0, W - Rt + 60, H]], [0, Tp, 0, Tp + 60, [0, 0, W, Tp + 60]], [0, B, 0, B - 60, [0, B - 60, W, H - B + 60]]]) { if (box[2] <= 60 && box[0] === 0 || box[2] <= 60 && box[0] > 0 || box[3] <= 60) continue; const f = g.createLinearGradient(x0, y0, x1, y1); f.addColorStop(0, bg); f.addColorStop(1, bg + "00"); g.fillStyle = f; g.fillRect(...box); }
     if (!this.still) { this.base ||= document.createElement("canvas"); this.base.width = W * this.R; this.base.height = H * this.R; this.base.getContext("2d").drawImage(this.cv, 0, 0); this.key = key; }
+  }
+  // Distance, top left. Measured at the middle of the view.
+  ruler() {
+    const g = this.g, lat = this.c[0], one = this.xy(lat, 45)[0], mile = (this.xy(lat, 46)[0] - one) / (69.17 * Math.cos((lat * Math.PI) / 180)), n = [500, 250, 200, 100, 50, 25, 10, 5].find((m) => m * mile < 130) || 5, w = n * mile, x = 14, y = 14;
+    g.save(); g.fillStyle = "#0a0e13cc"; g.fillRect(x - 6, y - 7, Math.max(w, 92) + 12, 32); g.strokeStyle = "#b6c3ce"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y - 2); g.lineTo(x, y + 3); g.lineTo(x + w, y + 3); g.lineTo(x + w, y - 2); g.stroke();
+    g.fillStyle = "#b6c3ce"; g.textAlign = "left"; g.textBaseline = "middle"; g.font = `400 12px ${FONT}`; g.fillText(`${n} mi, ${Math.round(n * 1.609)} km`, x, y + 14); g.restore();
   }
   shape(S, x, y, h, s, c, hollow) {
     const g = this.g; g.save(); g.translate(x, y); g.rotate((h || 0) * rad); g.beginPath(); S.forEach((p, i) => (i ? g.lineTo(p[0] * s, p[1] * s) : g.moveTo(p[0] * s, p[1] * s))); g.closePath();
@@ -130,7 +159,7 @@ const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), 
   draw() {
     if (!this.W) return;
     this.hold();
-    const { g, W, H, z, T, data, hide } = this, on = (k) => !hide.has(k); g.setTransform(this.R, 0, 0, this.R, 0, 0); this.hits = []; this.used = this.blocked ? this.blocked() : [];
+    const { g, W, H, z, T, data, hide } = this, on = (k) => !hide.has(k); g.setTransform(this.R, 0, 0, this.R, 0, 0); this.hits = []; this.used = this.blocked ? this.blocked() : []; if (!this.still) this.used.push([0, 0, 155, 44]);
     this.land();
     const big = Math.min(1.45, Math.max(0.85, Math.sqrt(z / 26))), out = (x, y, m = 12) => x < -m || x > W + m || y < -m || y > H + m;
     if (on("sf")) { // the latest wave stays bright, and earlier ones from the last three hours stay as faint dots
@@ -163,7 +192,16 @@ const [L, B] = this.xy(EDGE[0], EDGE[2]), [Rt, Tp] = this.xy(EDGE[1], EDGE[3]), 
     for (const [e, q, x, y, b] of ev.sort((a, c) => (this.sel?.ev === c[0]) - (this.sel?.ev === a[0]) || c[1].sources - a[1].sources)) this.tag(x, y, e.area, `${SAYS[asOf(e, q).kind] || e.name.charAt(0).toLowerCase() + e.name.slice(1).replace(/^ps /, "PS ")}, ${q.change ? "changed " + this.time(q.change.t) : q.news ? q.news + (q.news > 1 ? " outlets" : " outlet") : "unconfirmed"}`.replace("gPS", "GPS"), colorOf(e), b + 2, this.sel?.ev === e);
     labels.filter((l) => !l[6]).forEach(tagPlane);
     g.textBaseline = "middle"; const names = new Set(ev.map((m) => m[0].area.split(" ")[0]));
-    for (const c of (this.cities ||= [...this.geo.cities].sort((a, b) => b[4] - a[4] || a[3] - b[3]))) { if (c[3] > (z > 130 ? 8 : z > 65 ? 6 : z > 38 ? 4 : 3) || names.has(c[0].split(" ")[0])) continue; const [x, y] = this.xy(c[1], c[2]); if (out(x, y, -12)) continue; g.font = `${c[4] ? 600 : 400} 12px ${FONT}`; const w = g.measureText(c[0]).width; if (!this.free4([x - 3, y - 8, x + w + 9, y + 8])) continue; g.fillStyle = "#8495a3"; g.fillRect(x - 1.5, y - 1.5, 3, 3); g.fillStyle = c[4] ? "#adbbc6" : "#8394a1"; g.textAlign = "left"; g.fillText(c[0], x + 6, y); }
+    for (const c of (this.cities ||= [...this.geo.cities].sort((a, b) => b[4] - a[4] || a[3] - b[3]))) { if (c[3] > (z > 130 ? 10 : z > 65 ? 8 : z > 45 ? 7 : z > 30 ? 5 : 3) || names.has(c[0].split(" ")[0])) continue; const [x, y] = this.xy(c[1], c[2]); if (out(x, y, -12)) continue; g.font = `${c[4] ? 600 : 400} ${c[3] < 6 ? 12 : 11.5}px ${FONT}`; const w = g.measureText(c[0]).width; if (!this.free4([x - 3, y - 8, x + w + 9, y + 8])) continue; g.fillStyle = c[4] ? "#c3d0da" : c[3] < 6 ? "#98aab7" : "#7b8d9a"; g.textAlign = "left"; g.strokeStyle = "#0d141bcc"; g.lineWidth = 3; g.strokeText(c[0], x + 6, y); g.fillText(c[0], x + 6, y); }
+    if (geo1(this) && z > 42) {
+      // Airports by their code, then ports. Only where there's room.
+      g.textAlign = "left"; g.font = `500 11.5px ${FONT}`;
+      for (const [, code, la, lo, rank] of geo1(this).airports) { if (rank > (z > 90 ? 9 : z > 60 ? 7 : 5)) continue; const [x, y] = this.xy(la, lo), w = g.measureText(code).width; if (out(x, y, -12) || x + w + 12 > W || !this.free4([x - 6, y - 7, x + w + 11, y + 7])) continue; g.strokeStyle = "#86b6d2"; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, 4, 0, 7); g.moveTo(x - 2.6, y + 2.6); g.lineTo(x + 2.6, y - 2.6); g.stroke(); g.fillStyle = "#86b6d2"; g.fillText(code, x + 8, y); }
+      if (z > 70) for (const [name, la, lo] of geo1(this).ports) { const [x, y] = this.xy(la, lo), t = name + " port", w = g.measureText(t).width; if (out(x, y, -12) || x + w + 12 > W || !this.free4([x - 5, y - 7, x + w + 10, y + 7])) continue; g.fillStyle = "#6fa39b"; g.fillRect(x - 3, y - 3, 6, 6); g.fillText(t, x + 8, y); }
+    }
+    g.textAlign = "center"; g.letterSpacing = "1px"; g.font = `italic 400 12px ${FONT}`; // seas and straits
+    for (const [n, la, lo, from] of WATER) { if (z < from) continue; const [x, y] = this.xy(la, lo), w = g.measureText(n).width; if (!out(x, y, -40) && this.free4([x - w / 2, y - 8, x + w / 2, y + 8])) { g.fillStyle = "#5f93b3"; g.fillText(n, x, y); } }
+    g.letterSpacing = "0px"; if (!this.still) this.ruler();
     g.textAlign = "center"; for (const n of this.geo.names) { if (n[3] < (z > 60 ? 1 : 6)) continue; const [x, y] = this.xy(n[1], n[2]), t = n[0].toUpperCase(); g.font = `600 12px ${FONT}`; g.letterSpacing = "3px"; const w = g.measureText(t).width; if (!out(x, y, -30) && this.free4([x - w / 2, y - 9, x + w / 2, y + 9])) { g.fillStyle = "#5b6d7c"; g.fillText(t, x, y); } g.letterSpacing = "0px"; }
   }
 }

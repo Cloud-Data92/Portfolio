@@ -1,4 +1,4 @@
-import { COLOR, VIEWS, WorldMap, asOf, colorOf, km, layerOf, plane } from "./map.js";
+import { COLOR, VIEWS, WorldMap, asOf, unpack, colorOf, km, layerOf, plane } from "./map.js";
 
 const $ = (s, el) => el.querySelector(s), $$ = (s, el) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -24,7 +24,12 @@ const stem = (w) => { w = w.toLowerCase(); for (const [r, s] of WORDS) if (r.tes
 const marked = (p, words = p.words) => p.txt.split(/([^\w'’-]+)/).map((w) => (words.includes(stem(w)) ? `<mark>${esc(w)}</mark>` : esc(w))).join("");
 
 const read = async (u) => { const r = await fetch(u); if (!r.ok) throw new Error("No data"); return r.json(); };
-export const loadMap = (base) => read(new URL("map.json", base));
+export const loadMap = async (base) => {
+  const geo = await read(new URL("map.json", base));
+  // Roads and cities arrive a moment later, so the map shows up right away.
+  geo.later = read(new URL("detail.json", base)).then((d) => { geo.more = unpack(d); }).catch(() => {});
+  return geo;
+};
 
 const layout = (o) => `
   <header class="top"><div class="title"><b>${o.name}</b><span class="badge" data-m="badge"></span><p data-m="sub"></p></div>
@@ -352,6 +357,7 @@ const net = data.nets ? data.nets.filter((n) => n.t <= T).at(-1) : data.net;
     return added.length;
   }
   ui.fresh.onclick = () => { ui.fresh.hidden = true; T = data.now; sel = null; if (view === "trace") show("map"); map.fly(VIEWS.region[1]); paint("top"); control.sync(); };
+  geo.later?.then(() => { map.key = ""; map.draw(); });
   root.dataset.view = view; paint("top"); document.fonts?.ready.then(() => { map.key = ""; map.draw(); });
   return { show, refresh, stop() { pause(); watch.disconnect(); eye.disconnect(); } };
 }
@@ -359,7 +365,7 @@ const net = data.nets ? data.nets.filter((n) => n.t <= T).at(-1) : data.net;
 // Draws one picture for a Discord post and returns it as JPEG data.
 export async function picture(geo, source, want) {
   const data = { ...source, start: source.now - source.span * 60, events: source.events.map((e) => ({ ...e, posts: source.posts.filter((p) => p.ev === e.id) })) }, t = data.now, c = document.createElement("canvas"), time = (v) => new Date(v * 1000).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
-  await document.fonts?.ready;
+  await Promise.all([document.fonts?.ready, geo.later]);
   {
     const known = (e) => { const n = (k) => new Set(e.posts.filter((p) => p.type === k).map((p) => p.src)).size; return { posts: e.posts, sources: n("news") + n("channel"), change: e.posts.find((p) => p.act === "change") }; }, ev = data.events.find((e) => e.id === want.ev), ac = want.ac && data.ac.find((a) => a.n === want.ac);
     const air = data.ac.map((a) => [a, plane(a, t)]).filter(([, p]) => p && !p.lost), W = 1200, H = 750, block = [16, 16, 16 + Math.max(330, want.title.length * 13 + 40), 84];
