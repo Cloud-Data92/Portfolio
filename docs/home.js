@@ -1,5 +1,4 @@
-import { initFlights, playback } from "./systems.js";
-import { initNewsroom } from "./newsroom.js";
+import { playback } from "./systems.js";
 import { initTabs } from "./tabs.js";
 import { initNetwork } from "./network.js";
 import { initPolyBot } from "./polybot.js";
@@ -23,10 +22,19 @@ initContact(document.querySelector("#inquiry"));
 initGallery(document.querySelector("#originals"));
 initNetwork(document.querySelector("#network"));
 initPolyBot(document.querySelector("#polybot"));
-initFlights(document.querySelector("#aviation-demo"));
-initNewsroom(document.querySelector("#news-demo"), { playback });
+// The map is large, so it loads when a visitor gets close to it.
+const monitor = document.querySelector("#monitor-demo");
+new IntersectionObserver(async ([entry], watch) => {
+  if (!entry.isIntersecting) return;
+  watch.disconnect();
+  try {
+    const { embed } = await import("./monitor/monitor.js");
+    await embed(monitor, new URL("monitor/", import.meta.url), { playback, name: "Watchfloor" });
+  } catch {
+    monitor.parentElement.textContent = "The demo didn’t load. Refresh the page to try again.";
+  }
+}, { rootMargin: "900px 0px" }).observe(monitor.parentElement);
 initTabs(document.querySelector("#pb-notes"));
-initTabs(document.querySelector("#news-notes"));
 try {
   initSlotDemo(await read("../slot-map.json", "json"));
 } catch (e) {

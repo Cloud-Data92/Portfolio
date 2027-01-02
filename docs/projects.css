@@ -3158,3 +3158,64 @@ footer .links.icons {
     display: none;
   }
 }
+
+/* Event monitor. Its own styles are in monitor/monitor.css. */
+#event-monitor {
+  position: relative;
+  margin: 34px 0 clamp(54px, 6vw, 84px);
+  scroll-margin-top: 32px;
+}
+#event-monitor > span {
+  position: absolute;
+  top: 0;
+}
+#event-monitor > p {
+  max-width: 760px;
+}
+#event-monitor > .mon-when {
+  max-width: 760px;
+  padding-left: 14px;
+  border-left: 3px solid #ffb454;
+  font-size: 15px;
+}
+.mon-when b {
+  color: #ffd59a;
+}
+.mon-skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 34px;
+  margin: 30px 0 0;
+}
+.mon-skills dt {
+  color: #fff;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.mon-skills dd {
+  margin: 4px 0 0;
+  color: #b9c7db;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mon-skills dd b {
+  color: #e3ebf7;
+}
+.mon-slot {
+  min-height: 612px; /* hold the space while it loads */
+}
+@media (max-width: 1000px) {
+  .mon-slot {
+    min-height: 698px;
+  }
+}
+@media (max-width: 820px) {
+  .mon-skills {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .mon-slot {
+    min-height: 1086px;
+  }
+}

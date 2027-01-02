@@ -165,6 +165,33 @@
                 fix.
               </p>
 
+              <article class="tile" id="event-monitor" aria-labelledby="monitor-title">
+                <span id="news"></span><span id="aircraft"></span>
+                <h3 id="monitor-title">Watchfloor</h3>
+                <p>
+                  Breaking news from the Middle East, on a live map and in Discord.
+                  I built it to stay informed and to help with my own trading,
+                  because news from the Strait of Hormuz can move oil and shipping
+                  stocks.
+                </p>
+                <p class="mon-when">
+                  <b>This is a recording of a real run, not live.</b> January 1, 2027,
+                  8:22:16 to 10:22:15 PM ET. Reports were unverified at the time. Some
+                  posts are left out, including any about deaths or injuries.
+                </p>
+                <div class="mon-slot"><div id="monitor-demo"></div></div>
+                <dl class="mon-skills">
+                  <div><dt>Combines sources</dt><dd>News, public channels, aircraft and sirens arrive in different formats. Python brings them together.</dd></div>
+                  <div><dt>Matches records</dt><dd>Posts about the same event are joined, even in different words. <b>Sources</b> shows why.</dd></div>
+                  <div><dt>Checks the data</dt><dd>Old aircraft positions are dropped, and a feed that stops answering is flagged.</dd></div>
+                </dl>
+                <p class="note">
+                  Aircraft: adsb.lol, adsb.fi and the <a href="https://opensky-network.org">OpenSky Network</a>
+                  (Schäfer et al., “Bringing Up OpenSky: A Large-scale ADS-B Sensor Network for Research”,
+                  IPSN 2014). Sirens: Tzeva Adom. Map: Natural Earth. I found several of these while researching
+                  <a href="https://github.com/koala73/worldmonitor">World Monitor</a>.
+                </p>
+              </article>
               <section class="pbx" id="polybot">
                 <h2>PolyBot</h2>
                 <p>
@@ -323,124 +350,6 @@
                 </div>
               </section>
             </div>
-            <article class="tile" id="news" aria-labelledby="news-title">
-              <h3 id="news-title">News monitor</h3>
-              <p>
-                I built this to follow geopolitical news and what it could mean for
-                the stock market. It helped me keep up with the Strait of Hormuz
-                news in 2026, with alerts sent to my own Discord channel through
-                the day.
-              </p>
-              <div class="newsroom" id="news-demo">
-                <div class="news-bar">
-                  <b>NEWS MONITOR</b><span class="sim">SIMULATION</span>
-                  <span class="stat">TIME <b data-w="clock"></b></span>
-                  <span class="stat">SEEN <b data-w="seen"></b></span>
-                  <span class="stat">SENT <b data-w="sent"></b></span>
-                  <button type="button" class="play" data-w="play">Play</button>
-                </div>
-                <div class="news-map">
-                  <svg data-w="map" viewBox="0 0 900 391" preserveAspectRatio="xMidYMid slice" role="group" aria-label="Map of sample stories, centered on the current one">
-                    <image href="assets/trouble-areas.svg" width="900" height="887" />
-                    <g data-w="life" aria-hidden="true"></g>
-                    <g data-w="pins"></g>
-                    <text class="place" data-w="place" y="7"></text>
-                  </svg>
-                  <ul class="levels" aria-label="Sample activity"><li>High</li><li>Elevated</li><li>Watch</li></ul>
-                  <ul class="topics" aria-label="Topics">
-                    <li data-topic="Geopolitics">Geopolitics</li>
-                    <li data-topic="Shipping">Shipping</li>
-                    <li data-topic="Energy">Energy</li>
-                    <li data-topic="Markets">Markets</li>
-                    <li data-topic="Culture">Culture</li>
-                  </ul>
-                </div>
-                <div class="scorecard">
-                  <p class="from"><span data-w="from"></span><b data-w="topic"></b></p>
-                  <p class="headline" data-w="title"></p>
-                  <p class="affects">Could affect <b data-w="affects"></b></p>
-                  <ol data-w="checks"><li></li><li></li><li></li><li></li></ol>
-                  <p class="result" data-w="result"></p>
-                </div>
-                <div class="headlines" data-w="wire" aria-label="Headlines by area"></div>
-                <div class="discord">
-                  <p class="channel"><span aria-hidden="true">#</span> geopolitics</p>
-                  <ol class="feed" data-w="feed" aria-label="Alerts sent"></ol>
-                </div>
-                <div class="timeline">
-                  <div data-w="ticks" class="ticks" aria-hidden="true"></div>
-                  <input data-w="seek" type="range" min="1" value="1" aria-label="Choose an incoming story" />
-                </div>
-              </div>
-              <p class="note">
-                The areas are real 2026 trouble spots. Sources, stories, activity,
-                traffic and market tags are fictional. The age, match and wait limits come from the
-                original scripts. Scoring is simplified.
-              </p>
-              <div class="notes-tabs" id="news-notes">
-                <div role="tablist" aria-label="About the news monitor">
-                  <button role="tab" id="t-alerts" aria-controls="p-alerts">How alerts reached me</button>
-                  <button role="tab" id="t-public" aria-controls="p-public">Public data only</button>
-                </div>
-                <div role="tabpanel" id="p-alerts" aria-labelledby="t-alerts">
-                  <ol class="steps">
-                    <li><b>Check</b>Every 15 minutes, a scheduled job looked for new stories.</li>
-                    <li><b>Filter</b>It dropped old stories and repeats, then scored the rest by keywords and source.</li>
-                    <li><b>Post</b>An AI model wrote a short alert. One last check ran before it posted to Discord.</li>
-                    <li><b>Follow up</b>Aircraft maps went to the same channel, along with a summary twice a day.</li>
-                  </ol>
-                </div>
-                <div role="tabpanel" id="p-public" aria-labelledby="t-public">
-                  <ul class="steps two">
-                    <li><b>News*</b>17 public RSS feeds, the open GDELT news database and DuckDuckGo News.</li>
-                    <li><b>Aircraft*</b>Public position broadcasts from Airplanes.live, with ADSB.lol and adsb.fi as backups.</li>
-                  </ul>
-                  <p class="note">* I found these free sources while researching World Monitor <a class="inline" data-icon="github" href="https://github.com/koala73/worldmonitor">World Monitor on GitHub</a>. None of its code is used here.</p>
-                </div>
-              </div>
-            </article>
-            <article class="tile flight-tile" id="aircraft" aria-labelledby="flight-title">
-              <div class="flights" id="aviation-demo">
-                <div class="tile-bar">
-                  <div data-f="regions" role="group" aria-label="Choose a region"></div>
-                  <button type="button" class="play" data-f="play">Play</button>
-                </div>
-                <ul class="legend-sides" data-f="legend" aria-label="Legend"></ul>
-                <svg class="flight-map" viewBox="40 0 600 378" preserveAspectRatio="xMidYMid slice" role="group">
-                  <image data-f="base" width="720" height="378" />
-                  <g class="places" data-f="places"></g>
-                  <g data-f="routes" fill="none"></g>
-                  <g class="others" data-f="others" aria-hidden="true"></g>
-                  <g data-f="planes"></g>
-                </svg>
-                <div class="flight-panel">
-                    <p><b data-f="name"></b><span data-f="phase"></span></p>
-                    <p><small>Altitude</small><b><span data-f="height"></span> ft</b></p>
-                    <p class="bearing"><small>Heading</small><b data-f="heading"></b></p>
-                    <svg data-f="spark" viewBox="0 0 200 60" role="img" aria-label="Altitude along the route">
-                      <path class="area" /><path class="line" />
-                      <circle data-f="cursor" r="4.5" />
-                    </svg>
-                  </div>
-                </div>
-              <div class="flight-copy">
-                <h3 id="flight-title">Flight watch</h3>
-                <p>
-                  I used this with the news monitor. It read public aircraft
-                  broadcasts around the Middle East and the U.S. East Coast, and
-                  marked allied and non-allied aircraft.
-                </p>
-                <dl>
-                  <div><dt>3 public data sources</dt><dd>If one failed, it tried the next.</dd></div>
-                  <div><dt>5-minute limit</dt><dd>Aircraft not heard from were dropped.</dd></div>
-                  <div><dt>12 regions</dt><dd>Four are shown here. Maps went to Discord.</dd></div>
-                </dl>
-                <p class="note">
-                  Simulated. Every flight and label here is fictional.
-                  Maps: Natural Earth.
-                </p>
-              </div>
-            </article>
           </div>
         </div>
       </section>
