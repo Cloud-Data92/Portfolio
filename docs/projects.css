@@ -3202,6 +3202,22 @@ footer .links.icons {
 .mon-skills dd b {
   color: #e3ebf7;
 }
+.mon-sources {
+  max-width: 760px;
+  margin-top: 24px;
+  color: #93a5c0;
+  font-size: 13px;
+}
+.mon-sources summary {
+  width: fit-content;
+  padding: 6px 0;
+  cursor: pointer;
+}
+.mon-sources p {
+  margin: 2px 0 0;
+  color: inherit;
+  line-height: 1.5;
+}
 .mon-slot {
   min-height: 612px; /* hold the space while it loads */
 }
